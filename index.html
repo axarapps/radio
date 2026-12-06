@@ -305,6 +305,10 @@
     .pv-back { display: none !important; }
     /* the details pane continues the page background, like the tablet app (no blurred cover) */
     .pbgimg, .pbgfade { display: none; }
+    /* both panels share one flat background (no page glow, no orange hero glow) */
+    #glow { display: none; }
+    .hero { background: none; }
+    .pview { background: var(--bg); }
   }
   @media (min-width: 600px) and (max-width: 899px) and (orientation: portrait) {
     /* portrait tablet: the list on top, the player as a strip at the bottom (cover on the left) */
