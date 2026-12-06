@@ -193,16 +193,18 @@
   .install .acts { display: flex; flex-direction: column; gap: 6px; }
   .btn { all: unset; cursor: pointer; text-align: center; padding: 9px 14px; border-radius: 999px; font-weight: 700; font-size: 14px; }
   .btn.main { background: var(--accent); color: var(--on-accent); } .btn.ghost { color: var(--muted); font-weight: 500; font-size: 13px; padding: 4px 10px; }
-  .sleepbtn { all: unset; cursor: pointer; flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--chip); position: relative; }
-  .sleepbtn svg { width: 20px; height: 20px; } .sleepbtn.on { color: var(--accent); }
-  .sleepbtn small { position: absolute; bottom: -3px; right: -5px; font-size: 10px; font-weight: 700; background: var(--accent); color: #000; border-radius: 999px; padding: 1px 5px; display: none; }
-  .sleepbtn.on small { display: block; }
-  .sleepbtn:focus-visible, .sleepmenu button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .sleepmenu { position: absolute; right: 12px; bottom: calc(100% + 8px); background: #222226; border: 1px solid var(--border); border-radius: 18px; padding: 8px; display: grid; min-width: 180px; box-shadow: 0 18px 50px rgba(0,0,0,.6); }
-  .sleepmenu[hidden] { display: none; }
-  .sleepmenu b { padding: 8px 12px 6px; font-size: 12px; letter-spacing: .6px; text-transform: uppercase; color: var(--muted); }
-  .sleepmenu button { all: unset; cursor: pointer; padding: 11px 12px; border-radius: 10px; font-weight: 600; font-size: 15px; }
-  .sleepmenu button:hover { background: var(--chip); } .sleepmenu .off { color: var(--muted); }
+  .morebtn { all: unset; cursor: pointer; flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--chip); position: relative; }
+  .morebtn svg { width: 20px; height: 20px; } .morebtn.on { color: var(--accent); }
+  .morebtn small { position: absolute; bottom: -3px; right: -5px; font-size: 10px; font-weight: 700; background: var(--accent); color: #000; border-radius: 999px; padding: 1px 5px; display: none; }
+  .morebtn.on small { display: block; }
+  .morebtn:focus-visible, .moremenu button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .moremenu { position: absolute; right: 12px; bottom: calc(100% + 8px); background: #222226; border: 1px solid var(--border); border-radius: 18px; padding: 8px; display: grid; min-width: 260px; box-shadow: 0 18px 50px rgba(0,0,0,.6); }
+  .moremenu[hidden] { display: none; }
+  .moremenu b { padding: 8px 12px 6px; font-size: 12px; letter-spacing: .6px; text-transform: uppercase; color: var(--muted); }
+  .moremenu button, .moremenu a { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; gap: 14px; min-height: 48px; padding: 0 14px; border-radius: 12px; font-weight: 600; font-size: 15px; color: var(--text); }
+  .moremenu button:hover, .moremenu a:hover { background: var(--chip); } .moremenu .off { color: var(--muted); }
+  .moremenu svg { width: 20px; height: 20px; flex: none; color: var(--muted); }
+  .moremenu a:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
   /* light behind the page: calm when idle, drifting while a station plays */
   #glow { position: fixed; inset: 0; z-index: 0; pointer-events: none; transition: opacity .9s;
     background: radial-gradient(70% 38% at 18% -4%, rgba(76,100,255,.24), transparent 70%), radial-gradient(60% 34% at 92% 2%, rgba(125,105,255,.18), transparent 68%); }
@@ -255,7 +257,6 @@
   /* player view: a page on narrow screens, a pane on the right on wide screens */
   .pview { position: fixed; inset: 0; z-index: 35; background: var(--bg); transform: translateX(100%); visibility: hidden; transition: transform .38s cubic-bezier(.2,.8,.2,1), visibility 0s .38s; overflow: hidden; }
   .pview.show { transform: none; visibility: visible; transition: transform .38s cubic-bezier(.2,.8,.2,1); }
-  html.pv-open, html.pv-open body { overflow: hidden; }
   .pbgimg { position: absolute; left: -20%; top: -20%; width: 140%; height: 140%; object-fit: cover; filter: blur(50px) saturate(1.3); opacity: .5; }
   .pbgfade { position: absolute; inset: 0; background: linear-gradient(rgba(10,16,32,.25), rgba(10,16,32,.9)); }
   .pscroll { position: absolute; inset: 0; overflow-y: auto; display: flex; justify-content: center; }
@@ -302,7 +303,6 @@
     .pview { left: 54%; z-index: 5; transform: none; visibility: visible; border-left: 1px solid var(--border); background: transparent; }
     .player { display: none !important; }
     body:has(#player.show) .wrap { padding-bottom: calc(20px + env(safe-area-inset-bottom)); }
-    .pv-back { display: none !important; }
     /* the details pane continues the page background, like the tablet app (no blurred cover) */
     .pbgimg, .pbgfade { display: none; }
     /* both panels share one flat background (no page glow, no orange hero glow) */
@@ -315,7 +315,6 @@
     .pview { top: auto; left: 0; right: 0; bottom: 0; height: 390px; z-index: 5; transform: none; visibility: visible; border-top: 1px solid var(--border); background: var(--bg); border-radius: 28px 28px 0 0; box-shadow: 0 -12px 40px rgba(0,0,0,.45); }
     .player { display: none !important; }
     .wrap { padding-bottom: 410px !important; }
-    .pv-back { display: none !important; }
     .pin { width: 100%; max-width: none; display: grid; grid-template-columns: 230px 1fr; grid-template-rows: auto auto auto 1fr auto; column-gap: 24px; padding: 10px 24px 12px; }
     .pcov { grid-column: 1; grid-row: 1 / 6; width: 200px; height: 200px; margin: auto; }
     .ptopr { grid-column: 2; grid-row: 1; min-height: 0; }
@@ -371,21 +370,16 @@
 </head>
 <body>
 <div id="glow" aria-hidden="true"></div>
-<div class="wrap" id="view"><!--prerender--><div class="prerender"><h1>TUNO</h1><p>Listen to live radio from 191 countries, free and without ads.</p><ul><li><a href="afghanistan/">Radio Afghanistan</a> (50 stations)</li><li><a href="albania/">Radio Albania</a> (93 stations)</li><li><a href="algeria/">Radio Algeria</a> (94 stations)</li><li><a href="american-samoa/">Radio American Samoa</a> (12 stations)</li><li><a href="andorra/">Radio Andorra</a> (15 stations)</li><li><a href="angola/">Radio Angola</a> (61 stations)</li><li><a href="antarctica/">Radio Antarctica</a> (8 stations)</li><li><a href="antigua-barbuda/">Radio Antigua &amp; Barbuda</a> (11 stations)</li><li><a href="argentina/">Radio Argentina</a> (254 stations)</li><li><a href="armenia/">Radio Armenia</a> (21 stations)</li><li><a href="aruba/">Radio Aruba</a> (19 stations)</li><li><a href="australia/">Radio Australia</a> (161 stations)</li><li><a href="austria/">Radio Austria</a> (229 stations)</li><li><a href="azerbaijan/">Radio Azerbaijan</a> (38 stations)</li><li><a href="bahamas/">Radio Bahamas</a> (12 stations)</li><li><a href="bahrain/">Radio Bahrain</a> (16 stations)</li><li><a href="bangladesh/">Radio Bangladesh</a> (23 stations)</li><li><a href="barbados/">Radio Barbados</a> (7 stations)</li><li><a href="belarus/">Radio Belarus</a> (43 stations)</li><li><a href="belgium/">Radio Belgium</a> (191 stations)</li><li><a href="belize/">Radio Belize</a> (10 stations)</li><li><a href="benin/">Radio Benin</a> (22 stations)</li><li><a href="bolivia/">Radio Bolivia</a> (134 stations)</li><li><a href="bosnia/">Radio Bosnia</a> (92 stations)</li><li><a href="brazil/">Radio Brazil</a> (266 stations)</li><li><a href="british-indian-ocean-territory/">Radio British Indian Ocean Territory</a> (2 stations)</li><li><a href="brunei/">Radio Brunei</a> (11 stations)</li><li><a href="bulgaria/">Radio Bulgaria</a> (179 stations)</li><li><a href="burkina-faso/">Radio Burkina Faso</a> (11 stations)</li><li><a href="cambodia/">Radio Cambodia</a> (10 stations)</li><li><a href="canada/">Radio Canada</a> (222 stations)</li><li><a href="cape-verde/">Radio Cape Verde</a> (24 stations)</li><li><a href="caribbean-netherlands/">Radio Caribbean Netherlands</a> (16 stations)</li><li><a href="cayman-islands/">Radio Cayman Islands</a> (16 stations)</li><li><a href="central-african-republic/">Radio Central African Republic</a> (6 stations)</li><li><a href="chile/">Radio Chile</a> (236 stations)</li><li><a href="china/">Radio China</a> (146 stations)</li><li><a href="colombia/">Radio Colombia</a> (267 stations)</li><li><a href="costa-rica/">Radio Costa Rica</a> (47 stations)</li><li><a href="croatia/">Radio Croatia</a> (110 stations)</li><li><a href="cuba/">Radio Cuba</a> (19 stations)</li><li><a href="curacao/">Radio Curaçao</a> (29 stations)</li><li><a href="cyprus/">Radio Cyprus</a> (52 stations)</li><li><a href="czechia/">Radio Czechia</a> (176 stations)</li><li><a href="cote-divoire/">Radio Côte d’Ivoire</a> (57 stations)</li><li><a href="dr-congo/">Radio DR Congo</a> (27 stations)</li><li><a href="denmark/">Radio Denmark</a> (157 stations)</li><li><a href="dominica/">Radio Dominica</a> (16 stations)</li><li><a href="dominican-republic/">Radio Dominican Republic</a> (114 stations)</li><li><a href="ecuador/">Radio Ecuador</a> (235 stations)</li><li><a href="egypt/">Radio Egypt</a> (50 stations)</li><li><a href="el-salvador/">Radio El Salvador</a> (67 stations)</li><li><a href="eritrea/">Radio Eritrea</a> (5 stations)</li><li><a href="estonia/">Radio Estonia</a> (81 stations)</li><li><a href="ethiopia/">Radio Ethiopia</a> (28 stations)</li><li><a href="falkland-islands/">Radio Falkland Islands</a> (4 stations)</li><li><a href="faroe-islands/">Radio Faroe Islands</a> (9 stations)</li><li><a href="finland/">Radio Finland</a> (102 stations)</li><li><a href="france/">Radio France</a> (178 stations)</li><li><a href="french-guiana/">Radio French Guiana</a> (15 stations)</li><li><a href="french-polynesia/">Radio French Polynesia</a> (16 stations)</li><li><a href="georgia/">Radio Georgia</a> (31 stations)</li><li><a href="germany/">Radio Germany</a> (208 stations)</li><li><a href="ghana/">Radio Ghana</a> (161 stations)</li><li><a href="gibraltar/">Radio Gibraltar</a> (8 stations)</li><li><a href="greece/">Radio Greece</a> (206 stations)</li><li><a href="greenland/">Radio Greenland</a> (7 stations)</li><li><a href="grenada/">Radio Grenada</a> (18 stations)</li><li><a href="guadeloupe/">Radio Guadeloupe</a> (30 stations)</li><li><a href="guam/">Radio Guam</a> (12 stations)</li><li><a href="guatemala/">Radio Guatemala</a> (77 stations)</li><li><a href="guinea/">Radio Guinea</a> (9 stations)</li><li><a href="guyana/">Radio Guyana</a> (18 stations)</li><li><a href="haiti/">Radio Haiti</a> (41 stations)</li><li><a href="honduras/">Radio Honduras</a> (112 stations)</li><li><a href="hong-kong/">Radio Hong Kong</a> (18 stations)</li><li><a href="hungary/">Radio Hungary</a> (192 stations)</li><li><a href="iceland/">Radio Iceland</a> (29 stations)</li><li><a href="india/">Radio India</a> (252 stations)</li><li><a href="indonesia/">Radio Indonesia</a> (251 stations)</li><li><a href="iran/">Radio Iran</a> (24 stations)</li><li><a href="iraq/">Radio Iraq</a> (27 stations)</li><li><a href="ireland/">Radio Ireland</a> (158 stations)</li><li><a href="isle-of-man/">Radio Isle of Man</a> (12 stations)</li><li><a href="israel/">Radio Israel</a> (137 stations)</li><li><a href="italy/">Radio Italy</a> (188 stations)</li><li><a href="jamaica/">Radio Jamaica</a> (51 stations)</li><li><a href="japan/">Radio Japan</a> (78 stations)</li><li><a href="jordan/">Radio Jordan</a> (24 stations)</li><li><a href="kazakhstan/">Radio Kazakhstan</a> (28 stations)</li><li><a href="kenya/">Radio Kenya</a> (120 stations)</li><li><a href="kosovo/">Radio Kosovo</a> (17 stations)</li><li><a href="kuwait/">Radio Kuwait</a> (197 stations)</li><li><a href="kyrgyzstan/">Radio Kyrgyzstan</a> (14 stations)</li><li><a href="laos/">Radio Laos</a> (3 stations)</li><li><a href="latvia/">Radio Latvia</a> (94 stations)</li><li><a href="lebanon/">Radio Lebanon</a> (93 stations)</li><li><a href="libya/">Radio Libya</a> (11 stations)</li><li><a href="lithuania/">Radio Lithuania</a> (70 stations)</li><li><a href="luxembourg/">Radio Luxembourg</a> (36 stations)</li><li><a href="macau/">Radio Macau</a> (18 stations)</li><li><a href="macedonia/">Radio Macedonia</a> (105 stations)</li><li><a href="madagascar/">Radio Madagascar</a> (31 stations)</li><li><a href="malawi/">Radio Malawi</a> (58 stations)</li><li><a href="malaysia/">Radio Malaysia</a> (65 stations)</li><li><a href="maldives/">Radio Maldives</a> (5 stations)</li><li><a href="mali/">Radio Mali</a> (21 stations)</li><li><a href="malta/">Radio Malta</a> (26 stations)</li><li><a href="marshall-islands/">Radio Marshall Islands</a> (4 stations)</li><li><a href="martinique/">Radio Martinique</a> (29 stations)</li><li><a href="mauritius/">Radio Mauritius</a> (15 stations)</li><li><a href="mayotte/">Radio Mayotte</a> (20 stations)</li><li><a href="mexico/">Radio Mexico</a> (288 stations)</li><li><a href="moldova/">Radio Moldova</a> (84 stations)</li><li><a href="monaco/">Radio Monaco</a> (19 stations)</li><li><a href="mongolia/">Radio Mongolia</a> (13 stations)</li><li><a href="montenegro/">Radio Montenegro</a> (44 stations)</li><li><a href="morocco/">Radio Morocco</a> (59 stations)</li><li><a href="mozambique/">Radio Mozambique</a> (20 stations)</li><li><a href="myanmar/">Radio Myanmar</a> (11 stations)</li><li><a href="namibia/">Radio Namibia</a> (21 stations)</li><li><a href="nepal/">Radio Nepal</a> (38 stations)</li><li><a href="netherlands/">Radio Netherlands</a> (209 stations)</li><li><a href="new-caledonia/">Radio New Caledonia</a> (6 stations)</li><li><a href="new-zealand/">Radio New Zealand</a> (143 stations)</li><li><a href="nicaragua/">Radio Nicaragua</a> (69 stations)</li><li><a href="nigeria/">Radio Nigeria</a> (110 stations)</li><li><a href="north-korea/">Radio North Korea</a> (7 stations)</li><li><a href="norway/">Radio Norway</a> (150 stations)</li><li><a href="oman/">Radio Oman</a> (12 stations)</li><li><a href="pakistan/">Radio Pakistan</a> (36 stations)</li><li><a href="palestine/">Radio Palestine</a> (6 stations)</li><li><a href="panama/">Radio Panama</a> (65 stations)</li><li><a href="paraguay/">Radio Paraguay</a> (102 stations)</li><li><a href="peru/">Radio Peru</a> (267 stations)</li><li><a href="philippines/">Radio Philippines</a> (157 stations)</li><li><a href="poland/">Radio Poland</a> (159 stations)</li><li><a href="portugal/">Radio Portugal</a> (209 stations)</li><li><a href="puerto-rico/">Radio Puerto Rico</a> (43 stations)</li><li><a href="qatar/">Radio Qatar</a> (20 stations)</li><li><a href="romania/">Radio Romania</a> (237 stations)</li><li><a href="russia/">Radio Russia</a> (164 stations)</li><li><a href="rwanda/">Radio Rwanda</a> (24 stations)</li><li><a href="reunion/">Radio Réunion</a> (47 stations)</li><li><a href="san-marino/">Radio San Marino</a> (7 stations)</li><li><a href="saudi-arabia/">Radio Saudi Arabia</a> (32 stations)</li><li><a href="senegal/">Radio Senegal</a> (58 stations)</li><li><a href="serbia/">Radio Serbia</a> (169 stations)</li><li><a href="seychelles/">Radio Seychelles</a> (10 stations)</li><li><a href="singapore/">Radio Singapore</a> (36 stations)</li><li><a href="slovakia/">Radio Slovakia</a> (81 stations)</li><li><a href="slovenia/">Radio Slovenia</a> (62 stations)</li><li><a href="somalia/">Radio Somalia</a> (5 stations)</li><li><a href="south-africa/">Radio South Africa</a> (179 stations)</li><li><a href="south-korea/">Radio South Korea</a> (34 stations)</li><li><a href="south-sudan/">Radio South Sudan</a> (5 stations)</li><li><a href="spain/">Radio Spain</a> (233 stations)</li><li><a href="sri-lanka/">Radio Sri Lanka</a> (36 stations)</li><li><a href="st-helena/">Radio St. Helena</a> (2 stations)</li><li><a href="st-lucia/">Radio St. Lucia</a> (18 stations)</li><li><a href="st-vincent-grenadines/">Radio St. Vincent &amp; Grenadines</a> (25 stations)</li><li><a href="sudan/">Radio Sudan</a> (15 stations)</li><li><a href="suriname/">Radio Suriname</a> (30 stations)</li><li><a href="sweden/">Radio Sweden</a> (136 stations)</li><li><a href="switzerland/">Radio Switzerland</a> (152 stations)</li><li><a href="syria/">Radio Syria</a> (14 stations)</li><li><a href="taiwan/">Radio Taiwan</a> (37 stations)</li><li><a href="tanzania/">Radio Tanzania</a> (73 stations)</li><li><a href="thailand/">Radio Thailand</a> (97 stations)</li><li><a href="togo/">Radio Togo</a> (18 stations)</li><li><a href="tonga/">Radio Tonga</a> (4 stations)</li><li><a href="trinidad-tobago/">Radio Trinidad &amp; Tobago</a> (28 stations)</li><li><a href="tunisia/">Radio Tunisia</a> (24 stations)</li><li><a href="turkey/">Radio Turkey</a> (216 stations)</li><li><a href="turkmenistan/">Radio Turkmenistan</a> (6 stations)</li><li><a href="u-s-outlying-islands/">Radio U.S. Outlying Islands</a> (21 stations)</li><li><a href="u-s-virgin-islands/">Radio U.S. Virgin Islands</a> (10 stations)</li><li><a href="uganda/">Radio Uganda</a> (121 stations)</li><li><a href="ukraine/">Radio Ukraine</a> (126 stations)</li><li><a href="united-arab-emirates/">Radio United Arab Emirates</a> (279 stations)</li><li><a href="united-kingdom/">Radio United Kingdom</a> (181 stations)</li><li><a href="united-states/">Radio United States</a> (200 stations)</li><li><a href="uruguay/">Radio Uruguay</a> (132 stations)</li><li><a href="uzbekistan/">Radio Uzbekistan</a> (20 stations)</li><li><a href="vanuatu/">Radio Vanuatu</a> (6 stations)</li><li><a href="vatican-city/">Radio Vatican City</a> (16 stations)</li><li><a href="venezuela/">Radio Venezuela</a> (264 stations)</li><li><a href="vietnam/">Radio Vietnam</a> (30 stations)</li><li><a href="yemen/">Radio Yemen</a> (4 stations)</li><li><a href="zambia/">Radio Zambia</a> (68 stations)</li><li><a href="zimbabwe/">Radio Zimbabwe</a> (29 stations)</li></ul></div><!--/prerender--></div>
+<div class="wrap" id="view"><!--prerender--><div class="prerender"><h1>TUNO</h1><p>Listen to live radio from 191 countries, free and without ads.</p><ul><li><a href="afghanistan/">Radio Afghanistan</a> (50 stations)</li><li><a href="albania/">Radio Albania</a> (93 stations)</li><li><a href="algeria/">Radio Algeria</a> (94 stations)</li><li><a href="american-samoa/">Radio American Samoa</a> (12 stations)</li><li><a href="andorra/">Radio Andorra</a> (15 stations)</li><li><a href="angola/">Radio Angola</a> (61 stations)</li><li><a href="antarctica/">Radio Antarctica</a> (8 stations)</li><li><a href="antigua-barbuda/">Radio Antigua &amp; Barbuda</a> (11 stations)</li><li><a href="argentina/">Radio Argentina</a> (254 stations)</li><li><a href="armenia/">Radio Armenia</a> (21 stations)</li><li><a href="aruba/">Radio Aruba</a> (19 stations)</li><li><a href="australia/">Radio Australia</a> (161 stations)</li><li><a href="austria/">Radio Austria</a> (229 stations)</li><li><a href="azerbaijan/">Radio Azerbaijan</a> (38 stations)</li><li><a href="bahamas/">Radio Bahamas</a> (12 stations)</li><li><a href="bahrain/">Radio Bahrain</a> (16 stations)</li><li><a href="bangladesh/">Radio Bangladesh</a> (23 stations)</li><li><a href="barbados/">Radio Barbados</a> (7 stations)</li><li><a href="belarus/">Radio Belarus</a> (43 stations)</li><li><a href="belgium/">Radio Belgium</a> (191 stations)</li><li><a href="belize/">Radio Belize</a> (10 stations)</li><li><a href="benin/">Radio Benin</a> (22 stations)</li><li><a href="bolivia/">Radio Bolivia</a> (134 stations)</li><li><a href="bosnia/">Radio Bosnia</a> (92 stations)</li><li><a href="brazil/">Radio Brazil</a> (266 stations)</li><li><a href="british-indian-ocean-territory/">Radio British Indian Ocean Territory</a> (2 stations)</li><li><a href="brunei/">Radio Brunei</a> (11 stations)</li><li><a href="bulgaria/">Radio Bulgaria</a> (179 stations)</li><li><a href="burkina-faso/">Radio Burkina Faso</a> (11 stations)</li><li><a href="cambodia/">Radio Cambodia</a> (10 stations)</li><li><a href="canada/">Radio Canada</a> (222 stations)</li><li><a href="cape-verde/">Radio Cape Verde</a> (24 stations)</li><li><a href="caribbean-netherlands/">Radio Caribbean Netherlands</a> (16 stations)</li><li><a href="cayman-islands/">Radio Cayman Islands</a> (16 stations)</li><li><a href="central-african-republic/">Radio Central African Republic</a> (6 stations)</li><li><a href="chile/">Radio Chile</a> (236 stations)</li><li><a href="china/">Radio China</a> (146 stations)</li><li><a href="colombia/">Radio Colombia</a> (267 stations)</li><li><a href="costa-rica/">Radio Costa Rica</a> (47 stations)</li><li><a href="croatia/">Radio Croatia</a> (110 stations)</li><li><a href="cuba/">Radio Cuba</a> (19 stations)</li><li><a href="curacao/">Radio Curaçao</a> (29 stations)</li><li><a href="cyprus/">Radio Cyprus</a> (52 stations)</li><li><a href="czechia/">Radio Czechia</a> (176 stations)</li><li><a href="cote-divoire/">Radio Côte d’Ivoire</a> (57 stations)</li><li><a href="dr-congo/">Radio DR Congo</a> (27 stations)</li><li><a href="denmark/">Radio Denmark</a> (157 stations)</li><li><a href="dominica/">Radio Dominica</a> (16 stations)</li><li><a href="dominican-republic/">Radio Dominican Republic</a> (114 stations)</li><li><a href="ecuador/">Radio Ecuador</a> (235 stations)</li><li><a href="egypt/">Radio Egypt</a> (50 stations)</li><li><a href="el-salvador/">Radio El Salvador</a> (67 stations)</li><li><a href="eritrea/">Radio Eritrea</a> (5 stations)</li><li><a href="estonia/">Radio Estonia</a> (81 stations)</li><li><a href="ethiopia/">Radio Ethiopia</a> (28 stations)</li><li><a href="falkland-islands/">Radio Falkland Islands</a> (4 stations)</li><li><a href="faroe-islands/">Radio Faroe Islands</a> (9 stations)</li><li><a href="finland/">Radio Finland</a> (102 stations)</li><li><a href="france/">Radio France</a> (178 stations)</li><li><a href="french-guiana/">Radio French Guiana</a> (15 stations)</li><li><a href="french-polynesia/">Radio French Polynesia</a> (16 stations)</li><li><a href="georgia/">Radio Georgia</a> (31 stations)</li><li><a href="germany/">Radio Germany</a> (208 stations)</li><li><a href="ghana/">Radio Ghana</a> (161 stations)</li><li><a href="gibraltar/">Radio Gibraltar</a> (8 stations)</li><li><a href="greece/">Radio Greece</a> (206 stations)</li><li><a href="greenland/">Radio Greenland</a> (7 stations)</li><li><a href="grenada/">Radio Grenada</a> (18 stations)</li><li><a href="guadeloupe/">Radio Guadeloupe</a> (30 stations)</li><li><a href="guam/">Radio Guam</a> (12 stations)</li><li><a href="guatemala/">Radio Guatemala</a> (77 stations)</li><li><a href="guinea/">Radio Guinea</a> (9 stations)</li><li><a href="guyana/">Radio Guyana</a> (18 stations)</li><li><a href="haiti/">Radio Haiti</a> (41 stations)</li><li><a href="honduras/">Radio Honduras</a> (112 stations)</li><li><a href="hong-kong/">Radio Hong Kong</a> (18 stations)</li><li><a href="hungary/">Radio Hungary</a> (192 stations)</li><li><a href="iceland/">Radio Iceland</a> (29 stations)</li><li><a href="india/">Radio India</a> (252 stations)</li><li><a href="indonesia/">Radio Indonesia</a> (251 stations)</li><li><a href="iran/">Radio Iran</a> (24 stations)</li><li><a href="iraq/">Radio Iraq</a> (27 stations)</li><li><a href="ireland/">Radio Ireland</a> (158 stations)</li><li><a href="isle-of-man/">Radio Isle of Man</a> (12 stations)</li><li><a href="israel/">Radio Israel</a> (137 stations)</li><li><a href="italy/">Radio Italy</a> (188 stations)</li><li><a href="jamaica/">Radio Jamaica</a> (51 stations)</li><li><a href="japan/">Radio Japan</a> (78 stations)</li><li><a href="jordan/">Radio Jordan</a> (24 stations)</li><li><a href="kazakhstan/">Radio Kazakhstan</a> (28 stations)</li><li><a href="kenya/">Radio Kenya</a> (120 stations)</li><li><a href="kosovo/">Radio Kosovo</a> (17 stations)</li><li><a href="kuwait/">Radio Kuwait</a> (197 stations)</li><li><a href="kyrgyzstan/">Radio Kyrgyzstan</a> (14 stations)</li><li><a href="laos/">Radio Laos</a> (3 stations)</li><li><a href="latvia/">Radio Latvia</a> (94 stations)</li><li><a href="lebanon/">Radio Lebanon</a> (93 stations)</li><li><a href="libya/">Radio Libya</a> (11 stations)</li><li><a href="lithuania/">Radio Lithuania</a> (70 stations)</li><li><a href="luxembourg/">Radio Luxembourg</a> (36 stations)</li><li><a href="macau/">Radio Macau</a> (18 stations)</li><li><a href="macedonia/">Radio Macedonia</a> (110 stations)</li><li><a href="madagascar/">Radio Madagascar</a> (31 stations)</li><li><a href="malawi/">Radio Malawi</a> (58 stations)</li><li><a href="malaysia/">Radio Malaysia</a> (65 stations)</li><li><a href="maldives/">Radio Maldives</a> (5 stations)</li><li><a href="mali/">Radio Mali</a> (21 stations)</li><li><a href="malta/">Radio Malta</a> (26 stations)</li><li><a href="marshall-islands/">Radio Marshall Islands</a> (4 stations)</li><li><a href="martinique/">Radio Martinique</a> (29 stations)</li><li><a href="mauritius/">Radio Mauritius</a> (15 stations)</li><li><a href="mayotte/">Radio Mayotte</a> (20 stations)</li><li><a href="mexico/">Radio Mexico</a> (288 stations)</li><li><a href="moldova/">Radio Moldova</a> (84 stations)</li><li><a href="monaco/">Radio Monaco</a> (19 stations)</li><li><a href="mongolia/">Radio Mongolia</a> (13 stations)</li><li><a href="montenegro/">Radio Montenegro</a> (44 stations)</li><li><a href="morocco/">Radio Morocco</a> (59 stations)</li><li><a href="mozambique/">Radio Mozambique</a> (20 stations)</li><li><a href="myanmar/">Radio Myanmar</a> (11 stations)</li><li><a href="namibia/">Radio Namibia</a> (21 stations)</li><li><a href="nepal/">Radio Nepal</a> (38 stations)</li><li><a href="netherlands/">Radio Netherlands</a> (209 stations)</li><li><a href="new-caledonia/">Radio New Caledonia</a> (6 stations)</li><li><a href="new-zealand/">Radio New Zealand</a> (143 stations)</li><li><a href="nicaragua/">Radio Nicaragua</a> (69 stations)</li><li><a href="nigeria/">Radio Nigeria</a> (110 stations)</li><li><a href="north-korea/">Radio North Korea</a> (7 stations)</li><li><a href="norway/">Radio Norway</a> (150 stations)</li><li><a href="oman/">Radio Oman</a> (12 stations)</li><li><a href="pakistan/">Radio Pakistan</a> (36 stations)</li><li><a href="palestine/">Radio Palestine</a> (6 stations)</li><li><a href="panama/">Radio Panama</a> (65 stations)</li><li><a href="paraguay/">Radio Paraguay</a> (102 stations)</li><li><a href="peru/">Radio Peru</a> (267 stations)</li><li><a href="philippines/">Radio Philippines</a> (157 stations)</li><li><a href="poland/">Radio Poland</a> (159 stations)</li><li><a href="portugal/">Radio Portugal</a> (209 stations)</li><li><a href="puerto-rico/">Radio Puerto Rico</a> (43 stations)</li><li><a href="qatar/">Radio Qatar</a> (20 stations)</li><li><a href="romania/">Radio Romania</a> (237 stations)</li><li><a href="russia/">Radio Russia</a> (164 stations)</li><li><a href="rwanda/">Radio Rwanda</a> (24 stations)</li><li><a href="reunion/">Radio Réunion</a> (47 stations)</li><li><a href="san-marino/">Radio San Marino</a> (7 stations)</li><li><a href="saudi-arabia/">Radio Saudi Arabia</a> (32 stations)</li><li><a href="senegal/">Radio Senegal</a> (58 stations)</li><li><a href="serbia/">Radio Serbia</a> (169 stations)</li><li><a href="seychelles/">Radio Seychelles</a> (10 stations)</li><li><a href="singapore/">Radio Singapore</a> (36 stations)</li><li><a href="slovakia/">Radio Slovakia</a> (81 stations)</li><li><a href="slovenia/">Radio Slovenia</a> (62 stations)</li><li><a href="somalia/">Radio Somalia</a> (5 stations)</li><li><a href="south-africa/">Radio South Africa</a> (179 stations)</li><li><a href="south-korea/">Radio South Korea</a> (34 stations)</li><li><a href="south-sudan/">Radio South Sudan</a> (5 stations)</li><li><a href="spain/">Radio Spain</a> (233 stations)</li><li><a href="sri-lanka/">Radio Sri Lanka</a> (36 stations)</li><li><a href="st-helena/">Radio St. Helena</a> (2 stations)</li><li><a href="st-lucia/">Radio St. Lucia</a> (18 stations)</li><li><a href="st-vincent-grenadines/">Radio St. Vincent &amp; Grenadines</a> (25 stations)</li><li><a href="sudan/">Radio Sudan</a> (15 stations)</li><li><a href="suriname/">Radio Suriname</a> (30 stations)</li><li><a href="sweden/">Radio Sweden</a> (136 stations)</li><li><a href="switzerland/">Radio Switzerland</a> (152 stations)</li><li><a href="syria/">Radio Syria</a> (14 stations)</li><li><a href="taiwan/">Radio Taiwan</a> (37 stations)</li><li><a href="tanzania/">Radio Tanzania</a> (73 stations)</li><li><a href="thailand/">Radio Thailand</a> (97 stations)</li><li><a href="togo/">Radio Togo</a> (18 stations)</li><li><a href="tonga/">Radio Tonga</a> (4 stations)</li><li><a href="trinidad-tobago/">Radio Trinidad &amp; Tobago</a> (28 stations)</li><li><a href="tunisia/">Radio Tunisia</a> (24 stations)</li><li><a href="turkey/">Radio Turkey</a> (216 stations)</li><li><a href="turkmenistan/">Radio Turkmenistan</a> (6 stations)</li><li><a href="u-s-outlying-islands/">Radio U.S. Outlying Islands</a> (21 stations)</li><li><a href="u-s-virgin-islands/">Radio U.S. Virgin Islands</a> (10 stations)</li><li><a href="uganda/">Radio Uganda</a> (121 stations)</li><li><a href="ukraine/">Radio Ukraine</a> (126 stations)</li><li><a href="united-arab-emirates/">Radio United Arab Emirates</a> (279 stations)</li><li><a href="united-kingdom/">Radio United Kingdom</a> (181 stations)</li><li><a href="united-states/">Radio United States</a> (200 stations)</li><li><a href="uruguay/">Radio Uruguay</a> (132 stations)</li><li><a href="uzbekistan/">Radio Uzbekistan</a> (20 stations)</li><li><a href="vanuatu/">Radio Vanuatu</a> (6 stations)</li><li><a href="vatican-city/">Radio Vatican City</a> (16 stations)</li><li><a href="venezuela/">Radio Venezuela</a> (264 stations)</li><li><a href="vietnam/">Radio Vietnam</a> (30 stations)</li><li><a href="yemen/">Radio Yemen</a> (4 stations)</li><li><a href="zambia/">Radio Zambia</a> (68 stations)</li><li><a href="zimbabwe/">Radio Zimbabwe</a> (29 stations)</li></ul></div><!--/prerender--></div>
 
 <div class="player" id="player" aria-live="polite">
   <div class="in">
     <div class="logo" id="p-logo"></div>
     <div class="t"><b id="p-name"></b><small id="p-sub"></small></div>
-    <button class="sleepbtn" id="p-sleep" type="button" aria-label="Sleep timer" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><small id="p-sleep-t"></small></button>
+    <button class="morebtn" id="p-more" type="button" aria-label="More options" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg><small id="p-sleep-t"></small></button>
     <button class="pp" id="p-btn" type="button" aria-label="Play"></button>
   </div>
-  <div class="sleepmenu" id="sleepmenu" hidden>
-    <b>Sleep timer</b>
-    <button type="button" data-min="15">15 minutes</button><button type="button" data-min="30">30 minutes</button>
-    <button type="button" data-min="45">45 minutes</button><button type="button" data-min="60">1 hour</button>
-    <button type="button" data-min="90">90 minutes</button><button type="button" data-min="0" class="off">Turn off</button>
-  </div>
+  <div class="moremenu" id="moremenu" role="menu" hidden></div>
 </div>
 
 <div class="pview" id="pview" role="dialog" aria-label="Player"></div>
@@ -933,7 +927,7 @@ let sleepTick = null;
 function sleepLabel() {
   const left = Math.ceil((sleepEnd - Date.now()) / 60000);
   $('p-sleep-t').textContent = sleepEnd ? left + 'm' : '';
-  $('p-sleep').classList.toggle('on', !!sleepEnd);
+  $('p-more').classList.toggle('on', !!sleepEnd);
   const pt = $('pv-timer');
   if (pt) pt.classList.toggle('on', !!sleepEnd);
 }
@@ -954,21 +948,50 @@ function setSleep(min) {
     toast('Radio stops in ' + min + ' min');
   }
   sleepLabel();
-  closeSleepMenu();
+  closeMore();
 }
-function closeSleepMenu() { $('sleepmenu').hidden = true; $('p-sleep').setAttribute('aria-expanded', 'false'); }
-$('p-sleep').addEventListener('click', (e) => {
+// ---------- the player bar's menu: favorite, sleep timer, share, website (the same items as the Android app) ----------
+let moreView = 'main';
+function renderMore() {
+  const st = current;
+  if (!st) return;
+  const row = (act, icon, text) => `<button type="button" role="menuitem" data-act="${act}">${icon}<span>${text}</span></button>`;
+  if (moreView === 'sleep') {
+    $('moremenu').innerHTML = '<b>Sleep timer</b>' + [15, 30, 45, 60, 90].map((m) => `<button type="button" data-min="${m}"><span>${m === 60 ? '1 hour' : m + ' minutes'}</span></button>`).join('')
+      + '<button type="button" data-min="0" class="off"><span>Turn off</span></button>';
+    return;
+  }
+  const left = sleepEnd ? ' · ' + Math.ceil((sleepEnd - Date.now()) / 60000) + ' min' : '';
+  $('moremenu').innerHTML = row('fav', HEART(isFav(st.id)), isFav(st.id) ? 'Remove from favorites' : 'Add to favorites')
+    + row('sleep', MOON, 'Sleep timer' + left) + row('share', SHARE, 'Share')
+    + (st.website ? `<a role="menuitem" href="${esc(st.website)}" target="_blank" rel="noopener noreferrer">${LINK}<span>Website</span></a>` : '');
+}
+function closeMore() {
+  $('moremenu').hidden = true;
+  $('p-more').setAttribute('aria-expanded', 'false');
+  moreView = 'main';
+}
+$('p-more').addEventListener('click', (e) => {
   e.stopPropagation();
-  const menu = $('sleepmenu');
-  menu.hidden = !menu.hidden;
-  $('p-sleep').setAttribute('aria-expanded', String(!menu.hidden));
+  const menu = $('moremenu');
+  if (!menu.hidden) { closeMore(); return; }
+  moreView = 'main';
+  renderMore();
+  menu.hidden = false;
+  $('p-more').setAttribute('aria-expanded', 'true');
 });
-$('sleepmenu').addEventListener('click', (e) => {
+$('moremenu').addEventListener('click', (e) => {
   e.stopPropagation();
-  const b = e.target.closest('button');
-  if (b) setSleep(Number(b.dataset.min));
+  const min = e.target.closest('[data-min]');
+  if (min) { setSleep(Number(min.dataset.min)); return; }
+  const act = e.target.closest('[data-act]');
+  if (!act) { if (e.target.closest('a')) closeMore(); return; }
+  if (act.dataset.act === 'sleep') { moreView = 'sleep'; renderMore(); return; }
+  if (act.dataset.act === 'fav' && current) toggleFavCurrent();
+  else if (act.dataset.act === 'share' && current) shareStation(current);
+  closeMore();
 });
-document.addEventListener('click', closeSleepMenu);
+document.addEventListener('click', closeMore);
 audio.addEventListener('playing', () => { setBtn('pause'); showPlayer(); redrawRows(); document.body.classList.add('playing'); });
 audio.addEventListener('waiting', () => setBtn('loading'));
 audio.addEventListener('pause', () => { setBtn('play'); redrawRows(); });
@@ -984,7 +1007,6 @@ function mediaSession(s) {
 
 // ---------- player view ----------
 let nbr = { prev: null, next: null };
-let pvOpen = false;
 let pvSleepOpen = false;
 async function computeNeighbors(st) {
   nbr = { prev: null, next: null };
@@ -1001,12 +1023,20 @@ const SHARE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 const LINK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
 const CHEV_L = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>';
 const CHEV_R = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>';
+function toggleFavCurrent() {
+  toggleFav(current);
+  toast(isFav(current.id) ? 'Added to favorites' : 'Removed from favorites');
+  if (!route.code && homeDraw) homeDraw();
+  else if (route.code && listState.cat === 'fav' && countryDraw) countryDraw();
+  redrawRows();
+  renderPv();
+}
 function renderPv() {
   const el = $('pview');
   if (!el) return;
   const st = current;
   if (!st) {
-    el.innerHTML = `<div class="pscroll"><div class="pin"><div class="ptopr"><button class="pbtn pv-back" type="button" data-pv="close" aria-label="Back">${ICON.back}</button></div><div class="pempty">${LOGO}<b>Pick a station</b><span>It opens here, next to the list.</span></div></div></div>`;
+    el.innerHTML = `<div class="pscroll"><div class="pin"><div class="ptopr"></div><div class="pempty">${LOGO}<b>Pick a station</b><span>It opens here, next to the list.</span></div></div></div>`;
     return;
   }
   const url = st.logoUrl ? st.logoUrl.replace(/^http:/, 'https:') : '';
@@ -1020,7 +1050,7 @@ function renderPv() {
   const bigIcon = btnState === 'loading' ? '<span class="spin"></span>' : playing ? ICON.pause : ICON.play;
   const sleepMenu = pvSleepOpen ? `<div class="pvsleep" id="pv-sleepmenu"><b>Sleep timer</b>${[15, 30, 45, 60, 90].map((m) => `<button type="button" data-min="${m}">${m === 60 ? '1 hour' : m + ' minutes'}</button>`).join('')}<button type="button" class="off" data-min="0">Turn off</button></div>` : '';
   el.innerHTML = `${bg}<div class="pbgfade"></div><div class="pscroll"><div class="pin">
-    <div class="ptopr"><button class="pbtn pv-back" type="button" data-pv="close" aria-label="Back">${ICON.back}</button>
+    <div class="ptopr">
       <div class="grp"><button class="pbtn" type="button" data-pv="share" aria-label="Share">${SHARE}</button>${st.website ? `<a class="pbtn" href="${esc(st.website)}" target="_blank" rel="noopener noreferrer" aria-label="Website">${LINK}</a>` : ''}</div></div>
     <div class="pcov">${cover}</div>
     <h2 class="pname">${esc(st.name)}</h2>
@@ -1031,22 +1061,6 @@ function renderPv() {
       <div class="pctl">${chip(nbr.prev, false)}<button class="pbig" type="button" data-pv="play" aria-label="${playing ? 'Pause' : 'Play'}">${bigIcon}</button>${chip(nbr.next, true)}</div></div>
     <div class="pvlogo">${LOGO}</div>
   </div></div>`;
-}
-function openPv() {
-  if (!current || matchMedia('(min-width: 900px), (min-width: 600px) and (orientation: portrait)').matches) return;
-  renderPv();
-  pvOpen = true;
-  $('pview').classList.add('show');
-  document.documentElement.classList.add('pv-open');
-  history.pushState({ app: 1, pv: 1 }, '', location.href);
-}
-function closePv(pop = true) {
-  if (!pvOpen) return;
-  pvOpen = false;
-  pvSleepOpen = false;
-  $('pview').classList.remove('show');
-  document.documentElement.classList.remove('pv-open');
-  if (pop && history.state && history.state.pv) history.back();
 }
 function shareStation(st) {
   const url = location.origin + BASE + (st.country ? slugOf(st.country) + '/' : '');
@@ -1060,23 +1074,13 @@ $('pview').addEventListener('click', (e) => {
   const b = e.target.closest('[data-pv]');
   if (!b) { if (pvSleepOpen) { pvSleepOpen = false; renderPv(); } return; }
   const act = b.dataset.pv;
-  if (act === 'close') closePv();
-  else if (act === 'play') togglePlay();
+  if (act === 'play') togglePlay();
   else if (act === 'prev' && nbr.prev) play(nbr.prev);
   else if (act === 'next' && nbr.next) play(nbr.next);
   else if (act === 'share' && current) shareStation(current);
   else if (act === 'timer') { pvSleepOpen = !pvSleepOpen; renderPv(); }
-  else if (act === 'fav' && current) {
-    toggleFav(current);
-    toast(isFav(current.id) ? 'Added to favorites' : 'Removed from favorites');
-    if (!route.code && homeDraw) homeDraw();
-    else if (route.code && listState.cat === 'fav' && countryDraw) countryDraw();
-    redrawRows();
-    renderPv();
-  }
+  else if (act === 'fav' && current) toggleFavCurrent();
 });
-$('player').addEventListener('click', (e) => { if (!e.target.closest('button')) openPv(); });
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && pvOpen) closePv(); });
 renderPv();
 
 // ---------- support ----------
@@ -1169,7 +1173,7 @@ async function routeNow() {
   const c = slug && COUNTRIES.find((x) => x.slug === slug);
   if (c) renderCountry(c.code); else renderHome();
 }
-window.addEventListener('popstate', () => { if (pvOpen) { closePv(false); return; } routeNow(); });
+window.addEventListener('popstate', routeNow);
 routeNow();
 
 // ---------- install ----------

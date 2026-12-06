@@ -194,16 +194,18 @@
   .install .acts { display: flex; flex-direction: column; gap: 6px; }
   .btn { all: unset; cursor: pointer; text-align: center; padding: 9px 14px; border-radius: 999px; font-weight: 700; font-size: 14px; }
   .btn.main { background: var(--accent); color: var(--on-accent); } .btn.ghost { color: var(--muted); font-weight: 500; font-size: 13px; padding: 4px 10px; }
-  .sleepbtn { all: unset; cursor: pointer; flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--chip); position: relative; }
-  .sleepbtn svg { width: 20px; height: 20px; } .sleepbtn.on { color: var(--accent); }
-  .sleepbtn small { position: absolute; bottom: -3px; right: -5px; font-size: 10px; font-weight: 700; background: var(--accent); color: #000; border-radius: 999px; padding: 1px 5px; display: none; }
-  .sleepbtn.on small { display: block; }
-  .sleepbtn:focus-visible, .sleepmenu button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .sleepmenu { position: absolute; right: 12px; bottom: calc(100% + 8px); background: #222226; border: 1px solid var(--border); border-radius: 18px; padding: 8px; display: grid; min-width: 180px; box-shadow: 0 18px 50px rgba(0,0,0,.6); }
-  .sleepmenu[hidden] { display: none; }
-  .sleepmenu b { padding: 8px 12px 6px; font-size: 12px; letter-spacing: .6px; text-transform: uppercase; color: var(--muted); }
-  .sleepmenu button { all: unset; cursor: pointer; padding: 11px 12px; border-radius: 10px; font-weight: 600; font-size: 15px; }
-  .sleepmenu button:hover { background: var(--chip); } .sleepmenu .off { color: var(--muted); }
+  .morebtn { all: unset; cursor: pointer; flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--chip); position: relative; }
+  .morebtn svg { width: 20px; height: 20px; } .morebtn.on { color: var(--accent); }
+  .morebtn small { position: absolute; bottom: -3px; right: -5px; font-size: 10px; font-weight: 700; background: var(--accent); color: #000; border-radius: 999px; padding: 1px 5px; display: none; }
+  .morebtn.on small { display: block; }
+  .morebtn:focus-visible, .moremenu button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .moremenu { position: absolute; right: 12px; bottom: calc(100% + 8px); background: #222226; border: 1px solid var(--border); border-radius: 18px; padding: 8px; display: grid; min-width: 260px; box-shadow: 0 18px 50px rgba(0,0,0,.6); }
+  .moremenu[hidden] { display: none; }
+  .moremenu b { padding: 8px 12px 6px; font-size: 12px; letter-spacing: .6px; text-transform: uppercase; color: var(--muted); }
+  .moremenu button, .moremenu a { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; gap: 14px; min-height: 48px; padding: 0 14px; border-radius: 12px; font-weight: 600; font-size: 15px; color: var(--text); }
+  .moremenu button:hover, .moremenu a:hover { background: var(--chip); } .moremenu .off { color: var(--muted); }
+  .moremenu svg { width: 20px; height: 20px; flex: none; color: var(--muted); }
+  .moremenu a:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
   /* light behind the page: calm when idle, drifting while a station plays */
   #glow { position: fixed; inset: 0; z-index: 0; pointer-events: none; transition: opacity .9s;
     background: radial-gradient(70% 38% at 18% -4%, rgba(76,100,255,.24), transparent 70%), radial-gradient(60% 34% at 92% 2%, rgba(125,105,255,.18), transparent 68%); }
@@ -256,7 +258,6 @@
   /* player view: a page on narrow screens, a pane on the right on wide screens */
   .pview { position: fixed; inset: 0; z-index: 35; background: var(--bg); transform: translateX(100%); visibility: hidden; transition: transform .38s cubic-bezier(.2,.8,.2,1), visibility 0s .38s; overflow: hidden; }
   .pview.show { transform: none; visibility: visible; transition: transform .38s cubic-bezier(.2,.8,.2,1); }
-  html.pv-open, html.pv-open body { overflow: hidden; }
   .pbgimg { position: absolute; left: -20%; top: -20%; width: 140%; height: 140%; object-fit: cover; filter: blur(50px) saturate(1.3); opacity: .5; }
   .pbgfade { position: absolute; inset: 0; background: linear-gradient(rgba(10,16,32,.25), rgba(10,16,32,.9)); }
   .pscroll { position: absolute; inset: 0; overflow-y: auto; display: flex; justify-content: center; }
@@ -303,7 +304,6 @@
     .pview { left: 54%; z-index: 5; transform: none; visibility: visible; border-left: 1px solid var(--border); background: transparent; }
     .player { display: none !important; }
     body:has(#player.show) .wrap { padding-bottom: calc(20px + env(safe-area-inset-bottom)); }
-    .pv-back { display: none !important; }
     /* the details pane continues the page background, like the tablet app (no blurred cover) */
     .pbgimg, .pbgfade { display: none; }
     /* both panels share one flat background (no page glow, no orange hero glow) */
@@ -316,7 +316,6 @@
     .pview { top: auto; left: 0; right: 0; bottom: 0; height: 390px; z-index: 5; transform: none; visibility: visible; border-top: 1px solid var(--border); background: var(--bg); border-radius: 28px 28px 0 0; box-shadow: 0 -12px 40px rgba(0,0,0,.45); }
     .player { display: none !important; }
     .wrap { padding-bottom: 410px !important; }
-    .pv-back { display: none !important; }
     .pin { width: 100%; max-width: none; display: grid; grid-template-columns: 230px 1fr; grid-template-rows: auto auto auto 1fr auto; column-gap: 24px; padding: 10px 24px 12px; }
     .pcov { grid-column: 1; grid-row: 1 / 6; width: 200px; height: 200px; margin: auto; }
     .ptopr { grid-column: 2; grid-row: 1; min-height: 0; }
@@ -379,15 +378,10 @@
   <div class="in">
     <div class="logo" id="p-logo"></div>
     <div class="t"><b id="p-name"></b><small id="p-sub"></small></div>
-    <button class="sleepbtn" id="p-sleep" type="button" aria-label="Sleep timer" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><small id="p-sleep-t"></small></button>
+    <button class="morebtn" id="p-more" type="button" aria-label="More options" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg><small id="p-sleep-t"></small></button>
     <button class="pp" id="p-btn" type="button" aria-label="Play"></button>
   </div>
-  <div class="sleepmenu" id="sleepmenu" hidden>
-    <b>Sleep timer</b>
-    <button type="button" data-min="15">15 minutes</button><button type="button" data-min="30">30 minutes</button>
-    <button type="button" data-min="45">45 minutes</button><button type="button" data-min="60">1 hour</button>
-    <button type="button" data-min="90">90 minutes</button><button type="button" data-min="0" class="off">Turn off</button>
-  </div>
+  <div class="moremenu" id="moremenu" role="menu" hidden></div>
 </div>
 
 <div class="pview" id="pview" role="dialog" aria-label="Player"></div>
@@ -935,7 +929,7 @@ let sleepTick = null;
 function sleepLabel() {
   const left = Math.ceil((sleepEnd - Date.now()) / 60000);
   $('p-sleep-t').textContent = sleepEnd ? left + 'm' : '';
-  $('p-sleep').classList.toggle('on', !!sleepEnd);
+  $('p-more').classList.toggle('on', !!sleepEnd);
   const pt = $('pv-timer');
   if (pt) pt.classList.toggle('on', !!sleepEnd);
 }
@@ -956,21 +950,50 @@ function setSleep(min) {
     toast('Radio stops in ' + min + ' min');
   }
   sleepLabel();
-  closeSleepMenu();
+  closeMore();
 }
-function closeSleepMenu() { $('sleepmenu').hidden = true; $('p-sleep').setAttribute('aria-expanded', 'false'); }
-$('p-sleep').addEventListener('click', (e) => {
+// ---------- the player bar's menu: favorite, sleep timer, share, website (the same items as the Android app) ----------
+let moreView = 'main';
+function renderMore() {
+  const st = current;
+  if (!st) return;
+  const row = (act, icon, text) => `<button type="button" role="menuitem" data-act="${act}">${icon}<span>${text}</span></button>`;
+  if (moreView === 'sleep') {
+    $('moremenu').innerHTML = '<b>Sleep timer</b>' + [15, 30, 45, 60, 90].map((m) => `<button type="button" data-min="${m}"><span>${m === 60 ? '1 hour' : m + ' minutes'}</span></button>`).join('')
+      + '<button type="button" data-min="0" class="off"><span>Turn off</span></button>';
+    return;
+  }
+  const left = sleepEnd ? ' · ' + Math.ceil((sleepEnd - Date.now()) / 60000) + ' min' : '';
+  $('moremenu').innerHTML = row('fav', HEART(isFav(st.id)), isFav(st.id) ? 'Remove from favorites' : 'Add to favorites')
+    + row('sleep', MOON, 'Sleep timer' + left) + row('share', SHARE, 'Share')
+    + (st.website ? `<a role="menuitem" href="${esc(st.website)}" target="_blank" rel="noopener noreferrer">${LINK}<span>Website</span></a>` : '');
+}
+function closeMore() {
+  $('moremenu').hidden = true;
+  $('p-more').setAttribute('aria-expanded', 'false');
+  moreView = 'main';
+}
+$('p-more').addEventListener('click', (e) => {
   e.stopPropagation();
-  const menu = $('sleepmenu');
-  menu.hidden = !menu.hidden;
-  $('p-sleep').setAttribute('aria-expanded', String(!menu.hidden));
+  const menu = $('moremenu');
+  if (!menu.hidden) { closeMore(); return; }
+  moreView = 'main';
+  renderMore();
+  menu.hidden = false;
+  $('p-more').setAttribute('aria-expanded', 'true');
 });
-$('sleepmenu').addEventListener('click', (e) => {
+$('moremenu').addEventListener('click', (e) => {
   e.stopPropagation();
-  const b = e.target.closest('button');
-  if (b) setSleep(Number(b.dataset.min));
+  const min = e.target.closest('[data-min]');
+  if (min) { setSleep(Number(min.dataset.min)); return; }
+  const act = e.target.closest('[data-act]');
+  if (!act) { if (e.target.closest('a')) closeMore(); return; }
+  if (act.dataset.act === 'sleep') { moreView = 'sleep'; renderMore(); return; }
+  if (act.dataset.act === 'fav' && current) toggleFavCurrent();
+  else if (act.dataset.act === 'share' && current) shareStation(current);
+  closeMore();
 });
-document.addEventListener('click', closeSleepMenu);
+document.addEventListener('click', closeMore);
 audio.addEventListener('playing', () => { setBtn('pause'); showPlayer(); redrawRows(); document.body.classList.add('playing'); });
 audio.addEventListener('waiting', () => setBtn('loading'));
 audio.addEventListener('pause', () => { setBtn('play'); redrawRows(); });
@@ -986,7 +1009,6 @@ function mediaSession(s) {
 
 // ---------- player view ----------
 let nbr = { prev: null, next: null };
-let pvOpen = false;
 let pvSleepOpen = false;
 async function computeNeighbors(st) {
   nbr = { prev: null, next: null };
@@ -1003,12 +1025,20 @@ const SHARE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 const LINK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
 const CHEV_L = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>';
 const CHEV_R = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>';
+function toggleFavCurrent() {
+  toggleFav(current);
+  toast(isFav(current.id) ? 'Added to favorites' : 'Removed from favorites');
+  if (!route.code && homeDraw) homeDraw();
+  else if (route.code && listState.cat === 'fav' && countryDraw) countryDraw();
+  redrawRows();
+  renderPv();
+}
 function renderPv() {
   const el = $('pview');
   if (!el) return;
   const st = current;
   if (!st) {
-    el.innerHTML = `<div class="pscroll"><div class="pin"><div class="ptopr"><button class="pbtn pv-back" type="button" data-pv="close" aria-label="Back">${ICON.back}</button></div><div class="pempty">${LOGO}<b>Pick a station</b><span>It opens here, next to the list.</span></div></div></div>`;
+    el.innerHTML = `<div class="pscroll"><div class="pin"><div class="ptopr"></div><div class="pempty">${LOGO}<b>Pick a station</b><span>It opens here, next to the list.</span></div></div></div>`;
     return;
   }
   const url = st.logoUrl ? st.logoUrl.replace(/^http:/, 'https:') : '';
@@ -1022,7 +1052,7 @@ function renderPv() {
   const bigIcon = btnState === 'loading' ? '<span class="spin"></span>' : playing ? ICON.pause : ICON.play;
   const sleepMenu = pvSleepOpen ? `<div class="pvsleep" id="pv-sleepmenu"><b>Sleep timer</b>${[15, 30, 45, 60, 90].map((m) => `<button type="button" data-min="${m}">${m === 60 ? '1 hour' : m + ' minutes'}</button>`).join('')}<button type="button" class="off" data-min="0">Turn off</button></div>` : '';
   el.innerHTML = `${bg}<div class="pbgfade"></div><div class="pscroll"><div class="pin">
-    <div class="ptopr"><button class="pbtn pv-back" type="button" data-pv="close" aria-label="Back">${ICON.back}</button>
+    <div class="ptopr">
       <div class="grp"><button class="pbtn" type="button" data-pv="share" aria-label="Share">${SHARE}</button>${st.website ? `<a class="pbtn" href="${esc(st.website)}" target="_blank" rel="noopener noreferrer" aria-label="Website">${LINK}</a>` : ''}</div></div>
     <div class="pcov">${cover}</div>
     <h2 class="pname">${esc(st.name)}</h2>
@@ -1033,22 +1063,6 @@ function renderPv() {
       <div class="pctl">${chip(nbr.prev, false)}<button class="pbig" type="button" data-pv="play" aria-label="${playing ? 'Pause' : 'Play'}">${bigIcon}</button>${chip(nbr.next, true)}</div></div>
     <div class="pvlogo">${LOGO}</div>
   </div></div>`;
-}
-function openPv() {
-  if (!current || matchMedia('(min-width: 900px), (min-width: 600px) and (orientation: portrait)').matches) return;
-  renderPv();
-  pvOpen = true;
-  $('pview').classList.add('show');
-  document.documentElement.classList.add('pv-open');
-  history.pushState({ app: 1, pv: 1 }, '', location.href);
-}
-function closePv(pop = true) {
-  if (!pvOpen) return;
-  pvOpen = false;
-  pvSleepOpen = false;
-  $('pview').classList.remove('show');
-  document.documentElement.classList.remove('pv-open');
-  if (pop && history.state && history.state.pv) history.back();
 }
 function shareStation(st) {
   const url = location.origin + BASE + (st.country ? slugOf(st.country) + '/' : '');
@@ -1062,23 +1076,13 @@ $('pview').addEventListener('click', (e) => {
   const b = e.target.closest('[data-pv]');
   if (!b) { if (pvSleepOpen) { pvSleepOpen = false; renderPv(); } return; }
   const act = b.dataset.pv;
-  if (act === 'close') closePv();
-  else if (act === 'play') togglePlay();
+  if (act === 'play') togglePlay();
   else if (act === 'prev' && nbr.prev) play(nbr.prev);
   else if (act === 'next' && nbr.next) play(nbr.next);
   else if (act === 'share' && current) shareStation(current);
   else if (act === 'timer') { pvSleepOpen = !pvSleepOpen; renderPv(); }
-  else if (act === 'fav' && current) {
-    toggleFav(current);
-    toast(isFav(current.id) ? 'Added to favorites' : 'Removed from favorites');
-    if (!route.code && homeDraw) homeDraw();
-    else if (route.code && listState.cat === 'fav' && countryDraw) countryDraw();
-    redrawRows();
-    renderPv();
-  }
+  else if (act === 'fav' && current) toggleFavCurrent();
 });
-$('player').addEventListener('click', (e) => { if (!e.target.closest('button')) openPv(); });
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && pvOpen) closePv(); });
 renderPv();
 
 // ---------- support ----------
@@ -1171,7 +1175,7 @@ async function routeNow() {
   const c = slug && COUNTRIES.find((x) => x.slug === slug);
   if (c) renderCountry(c.code); else renderHome();
 }
-window.addEventListener('popstate', () => { if (pvOpen) { closePv(false); return; } routeNow(); });
+window.addEventListener('popstate', routeNow);
 routeNow();
 
 // ---------- install ----------
