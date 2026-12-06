@@ -11,8 +11,8 @@
 })();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Radio Paraguay: listen to 32 live stations online | TUNO</title>
-<meta name="description" content="Listen to 32 live radio stations from Paraguay online, free and without ads. Music, news, talk and sports: search, tap and play.">
+<title>Radio Paraguay: listen to 102 live stations online | TUNO</title>
+<meta name="description" content="Listen to 102 live radio stations from Paraguay online, free and without ads. Music, news, talk and sports: search, tap and play.">
 <meta name="theme-color" content="#0A1020">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="canonical" href="https://axarapps.github.io/radio/paraguay/">
@@ -22,8 +22,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="TUNO">
-<meta property="og:title" content="Radio Paraguay: listen to 32 live stations online | TUNO">
-<meta property="og:description" content="Listen to 32 live radio stations from Paraguay online, free and without ads. Music, news, talk and sports: search, tap and play.">
+<meta property="og:title" content="Radio Paraguay: listen to 102 live stations online | TUNO">
+<meta property="og:description" content="Listen to 102 live radio stations from Paraguay online, free and without ads. Music, news, talk and sports: search, tap and play.">
 <meta property="og:image" content="https://axarapps.github.io/radio/icons/og.png">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://axarapps.github.io/radio/paraguay/">
@@ -299,12 +299,13 @@
   .pempty b { font: 700 20px 'Sora', sans-serif; color: var(--text); }
   .pempty .tmark { transform: scale(2.4); margin: 0 0 10px; }
   @media (min-width: 900px) {
-    .wrap { max-width: none; margin: 0; width: 56%; }
-    .pview { left: 56%; z-index: 5; transform: none; visibility: visible; border-left: 1px solid var(--border); background: transparent; }
+    .wrap { max-width: none; margin: 0; width: 54%; }
+    .pview { left: 54%; z-index: 5; transform: none; visibility: visible; border-left: 1px solid var(--border); background: transparent; }
     .player { display: none !important; }
     body:has(#player.show) .wrap { padding-bottom: calc(20px + env(safe-area-inset-bottom)); }
     .pv-back { display: none !important; }
-    .pbgfade { background: linear-gradient(rgba(10,16,32,.5), rgba(10,16,32,.92)); }
+    /* the details pane continues the page background, like the tablet app (no blurred cover) */
+    .pbgimg, .pbgfade { display: none; }
   }
   @media (min-width: 600px) and (max-width: 899px) and (orientation: portrait) {
     /* portrait tablet: the list on top, the player as a strip at the bottom (cover on the left) */
@@ -322,6 +323,36 @@
     .pvlogo .tmark { transform: scale(1.3); }
     .pempty { grid-column: 1 / 3; }
   }
+  /* merged home: the search bar starts with the country chip */
+  .search.merged { display: flex; align-items: center; height: 50px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); padding: 0 6px; }
+  .search.merged:focus-within { border-color: var(--accent); }
+  .search.merged input { flex: 1; min-width: 0; height: 100%; border: 0; border-radius: 0; background: transparent; padding: 0 16px 0 12px; outline: 0; }
+  .cchip { all: unset; cursor: pointer; display: flex; align-items: center; gap: 6px; height: 38px; padding: 0 8px 0 4px; border-radius: 999px; background: var(--chip); flex: none; }
+  .cchip img { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; }
+  .cchip svg { position: static; width: 16px; height: 16px; color: var(--muted); }
+  .cchip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .sdiv { width: 1px; height: 24px; background: var(--border); margin-left: 8px; flex: none; }
+  .tlogo { position: relative; display: block; width: calc(var(--s) * 1px); height: calc(var(--s) * 1px); }
+  .tlogo .logo { width: 100%; height: 100%; }
+  .tlogo .fb { position: absolute; top: -4px; right: -4px; width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--bg); object-fit: cover; background: var(--tile); }
+  .label small { text-transform: none; letter-spacing: 0; font-weight: 600; color: var(--dim); margin-left: 8px; }
+  .labrow { display: flex; align-items: baseline; justify-content: space-between; }
+  .labrow .label small { text-transform: none; letter-spacing: 0; font-weight: 600; color: var(--dim); margin-left: 8px; }
+  .labrow a { color: var(--accent); font: 700 14px 'Figtree', sans-serif; text-decoration: none; margin-top: 22px; }
+  .csheet { position: fixed; inset: 0; z-index: 60; display: none; background: rgba(5,8,18,.62); }
+  .csheet.show { display: flex; align-items: flex-end; justify-content: center; }
+  .csheet .card { width: 100%; max-width: 560px; max-height: 86vh; display: flex; flex-direction: column; background: var(--bg); border: 1px solid var(--border); border-radius: 28px 28px 0 0; padding: 18px 16px 0; }
+  .csheet h3 { margin: 0 0 12px; font-size: 20px; }
+  .csheet .csearch { height: 46px; width: 100%; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text); padding: 0 16px; font: inherit; outline: 0; margin-bottom: 8px; }
+  .csheet .csearch:focus { border-color: var(--accent); }
+  .csheet .clist { overflow-y: auto; margin: 0 -8px; padding: 0 8px 16px; }
+  .crow { all: unset; cursor: pointer; display: flex; align-items: center; gap: 12px; width: 100%; box-sizing: border-box; padding: 9px 8px; border-radius: 14px; }
+  .crow:hover, .crow:focus-visible { background: var(--chip); }
+  .crow img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; flex: none; }
+  .crow b { flex: 1; font-weight: 700; }
+  .crow small { color: var(--dim); }
+  .crow.on b { color: var(--accent); }
+  @media (min-width: 600px) { .csheet.show { align-items: center; } .csheet .card { border-radius: 28px; max-height: 80vh; } }
   .btn.play { display: flex; align-items: center; justify-content: center; gap: 8px; background: var(--chip); }
   .btn.play svg { width: 18px; height: 18px; flex: none; }
   .shim { background: linear-gradient(90deg, rgba(255,255,255,.06), rgba(255,255,255,.15), rgba(255,255,255,.06)); background-size: 200% 100%; animation: shim 1.3s linear infinite; border-radius: 14px; }
@@ -334,11 +365,11 @@
   .toast.show { opacity: 1; }
   @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TUNO", "item": "https://axarapps.github.io/radio/"}, {"@type": "ListItem", "position": 2, "name": "Radio Paraguay", "item": "https://axarapps.github.io/radio/paraguay/"}]}, {"@type": "ItemList", "name": "Radio stations in Paraguay", "numberOfItems": 32, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Radio Aspen Paraguay"}, {"@type": "ListItem", "position": 2, "name": "Tereré Mix Paraguay"}, {"@type": "ListItem", "position": 3, "name": "Aspen FM 102.7 Paraguay"}, {"@type": "ListItem", "position": 4, "name": "Tropicalia 93.9FM"}, {"@type": "ListItem", "position": 5, "name": "Monumental 1080 AM"}, {"@type": "ListItem", "position": 6, "name": "Radio ABC FM 98.5 (Asunción)"}, {"@type": "ListItem", "position": 7, "name": "FM POPULAR 103.1"}, {"@type": "ListItem", "position": 8, "name": "La Clave 103.9"}, {"@type": "ListItem", "position": 9, "name": "Educación FM 99.7"}, {"@type": "ListItem", "position": 10, "name": "Radio Aspen 102.7 FM"}, {"@type": "ListItem", "position": 11, "name": "Radio Amor 95.9FM"}, {"@type": "ListItem", "position": 12, "name": "Radio Disney Paraguay FM 96.5"}, {"@type": "ListItem", "position": 13, "name": "Radio Canal 100.1 FM"}, {"@type": "ListItem", "position": 14, "name": "Rock&Pop Paraguay"}, {"@type": "ListItem", "position": 15, "name": "GO Radio"}, {"@type": "ListItem", "position": 16, "name": "Radio Arasuncion"}, {"@type": "ListItem", "position": 17, "name": "Radio Impacto 95.3"}, {"@type": "ListItem", "position": 18, "name": "Radio Vibras 92.7FM"}, {"@type": "ListItem", "position": 19, "name": "Emisoras Paraguay 106.1"}, {"@type": "ListItem", "position": 20, "name": "Emisoras Paraguay 106.1 FM"}, {"@type": "ListItem", "position": 21, "name": "Fabulosa FM 104.5"}, {"@type": "ListItem", "position": 22, "name": "super radio"}, {"@type": "ListItem", "position": 23, "name": "Vibras 92.7FM"}, {"@type": "ListItem", "position": 24, "name": "Exclusiva FM 103.7 FM"}, {"@type": "ListItem", "position": 25, "name": "Radio Tapiracuai 88.7 FM"}, {"@type": "ListItem", "position": 26, "name": "Radio Concierto 89.1"}, {"@type": "ListItem", "position": 27, "name": "Radio 1000 AM"}, {"@type": "ListItem", "position": 28, "name": "Radio Mix 90.1 FM"}, {"@type": "ListItem", "position": 29, "name": "Radio OBEDIRA Online"}, {"@type": "ListItem", "position": 30, "name": "Exa FM"}, {"@type": "ListItem", "position": 31, "name": "Golden Classic Radio PY"}, {"@type": "ListItem", "position": 32, "name": "Radio ABC Cardinal 730 AM (Asunción)"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TUNO", "item": "https://axarapps.github.io/radio/"}, {"@type": "ListItem", "position": 2, "name": "Radio Paraguay", "item": "https://axarapps.github.io/radio/paraguay/"}]}, {"@type": "ItemList", "name": "Radio stations in Paraguay", "numberOfItems": 100, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Tereré Mix Paraguay"}, {"@type": "ListItem", "position": 2, "name": "24/7 Deep Sleep Music Relaxing"}, {"@type": "ListItem", "position": 3, "name": "Cumbia Villera (la vieja escuela) Radio"}, {"@type": "ListItem", "position": 4, "name": "Musica Para tomar y Recordar entre Cumbia y Vallenatos Radio"}, {"@type": "ListItem", "position": 5, "name": "100% Reggaeton Radio"}, {"@type": "ListItem", "position": 6, "name": "Esto es KchaK con Monchi Bogarin Radio"}, {"@type": "ListItem", "position": 7, "name": "Urbana"}, {"@type": "ListItem", "position": 8, "name": "MAS FULL MUSIC"}, {"@type": "ListItem", "position": 9, "name": "Adult contemporary music relaxing"}, {"@type": "ListItem", "position": 10, "name": "Polca Paraguaya Online"}, {"@type": "ListItem", "position": 11, "name": "Romanticas Del Ayer Radio"}, {"@type": "ListItem", "position": 12, "name": "Cumbia Gruperas exitos inmortales Radio"}, {"@type": "ListItem", "position": 13, "name": "Tereré Mix Radio Online"}, {"@type": "ListItem", "position": 14, "name": "TOP 100 Reggaeton Exitos del Momento Radio"}, {"@type": "ListItem", "position": 15, "name": "24horasmusica"}, {"@type": "ListItem", "position": 16, "name": "Reggaeton Exitos de Antes Radio"}, {"@type": "ListItem", "position": 17, "name": "Reggaeton Exitos de Hoy"}, {"@type": "ListItem", "position": 18, "name": "Vallenatos Romanticos con Monchi Bogarin Radio"}, {"@type": "ListItem", "position": 19, "name": "Satelital FM"}, {"@type": "ListItem", "position": 20, "name": "Cardinal Romance 98.5 FM"}, {"@type": "ListItem", "position": 21, "name": "Cumbia Para Recordar con Monchi Bogarin"}, {"@type": "ListItem", "position": 22, "name": "Radio Aspen 102.7 FM"}, {"@type": "ListItem", "position": 23, "name": "Stereo Pop"}, {"@type": "ListItem", "position": 24, "name": "GO Radio"}, {"@type": "ListItem", "position": 25, "name": "Today's Hits Top 40 Music"}, {"@type": "ListItem", "position": 26, "name": "Radio HitMix"}, {"@type": "ListItem", "position": 27, "name": "Top Milenium"}, {"@type": "ListItem", "position": 28, "name": "Radio Caacupé RSM"}, {"@type": "ListItem", "position": 29, "name": "Paraguay Kape"}, {"@type": "ListItem", "position": 30, "name": "Fananpy Radio"}, {"@type": "ListItem", "position": 31, "name": "La Calentona Radio"}, {"@type": "ListItem", "position": 32, "name": "Amazing 90s Music"}, {"@type": "ListItem", "position": 33, "name": "Educación FM 99.7"}, {"@type": "ListItem", "position": 34, "name": "Radio Mix 90.1 FM"}, {"@type": "ListItem", "position": 35, "name": "Radio Expresso Minga Guazú"}, {"@type": "ListItem", "position": 36, "name": "Yeshua Online"}, {"@type": "ListItem", "position": 37, "name": "Radio Canal 100.1 FM"}, {"@type": "ListItem", "position": 38, "name": "Musica de Bad Bunny Radio"}, {"@type": "ListItem", "position": 39, "name": "Radio Neuland"}, {"@type": "ListItem", "position": 40, "name": "Radio Urundey 103.3"}, {"@type": "ListItem", "position": 41, "name": "Radio Friesland"}, {"@type": "ListItem", "position": 42, "name": "Hits Classic Rock,Pop & Disco"}, {"@type": "ListItem", "position": 43, "name": "Radio Web Clasicos"}, {"@type": "ListItem", "position": 44, "name": "Radio Guaira FM 103.5"}, {"@type": "ListItem", "position": 45, "name": "Golden Classic Radio PY"}, {"@type": "ListItem", "position": 46, "name": "Oasis FM"}, {"@type": "ListItem", "position": 47, "name": "Radio Capiata Music"}, {"@type": "ListItem", "position": 48, "name": "Radio Ita Pora"}, {"@type": "ListItem", "position": 49, "name": "Radio Itakaru FM"}, {"@type": "ListItem", "position": 50, "name": "Radio Centenario"}, {"@type": "ListItem", "position": 51, "name": "La Rockola"}, {"@type": "ListItem", "position": 52, "name": "super radio"}, {"@type": "ListItem", "position": 53, "name": "Manantial 96.1 Fm"}, {"@type": "ListItem", "position": 54, "name": "Radio Las Buenas Nuevas"}, {"@type": "ListItem", "position": 55, "name": "Radio Concierto 89.1"}, {"@type": "ListItem", "position": 56, "name": "Portal Radio TV"}, {"@type": "ListItem", "position": 57, "name": "Radio Mangore"}, {"@type": "ListItem", "position": 58, "name": "Radio Sonica Paraguay"}, {"@type": "ListItem", "position": 59, "name": "Radio 1000 AM"}, {"@type": "ListItem", "position": 60, "name": "Radio Soy"}, {"@type": "ListItem", "position": 61, "name": "Radio Chacho Boreal"}, {"@type": "ListItem", "position": 62, "name": "Radio Metro"}, {"@type": "ListItem", "position": 63, "name": "NetRadio"}, {"@type": "ListItem", "position": 64, "name": "Radio Naranjaty"}, {"@type": "ListItem", "position": 65, "name": "La Voz de la Policia Nacional"}, {"@type": "ListItem", "position": 66, "name": "Radio Pa'i García"}, {"@type": "ListItem", "position": 67, "name": "Radio Yacare"}, {"@type": "ListItem", "position": 68, "name": "Radio ZP30"}, {"@type": "ListItem", "position": 69, "name": "Radio Arasuncion"}, {"@type": "ListItem", "position": 70, "name": "Radio Pionero 97.3 Fm Stereo"}, {"@type": "ListItem", "position": 71, "name": "Radio Conquistador 89.1 FM"}, {"@type": "ListItem", "position": 72, "name": "Monte Horeb Fm"}, {"@type": "ListItem", "position": 73, "name": "OH Radio - OrlandoHugo"}, {"@type": "ListItem", "position": 74, "name": "ABC Cardinal 730AM"}, {"@type": "ListItem", "position": 75, "name": "Palma FM"}, {"@type": "ListItem", "position": 76, "name": "Radio Disney Paraguay Latin"}, {"@type": "ListItem", "position": 77, "name": "Del Este"}, {"@type": "ListItem", "position": 78, "name": "FM Popular"}, {"@type": "ListItem", "position": 79, "name": "Radio Pop"}, {"@type": "ListItem", "position": 80, "name": "Farra"}, {"@type": "ListItem", "position": 81, "name": "Radio Amor 95.9FM"}, {"@type": "ListItem", "position": 82, "name": "Radio Maria"}, {"@type": "ListItem", "position": 83, "name": "Tropicalia 93.9FM"}, {"@type": "ListItem", "position": 84, "name": "Radio OBEDIRA"}, {"@type": "ListItem", "position": 85, "name": "Radio Aspen Paraguay"}, {"@type": "ListItem", "position": 86, "name": "Estacion 40"}, {"@type": "ListItem", "position": 87, "name": "Radio Vibras 92.7FM"}, {"@type": "ListItem", "position": 88, "name": "Radio Universo"}, {"@type": "ListItem", "position": 89, "name": "Rock&Pop Paraguay"}, {"@type": "ListItem", "position": 90, "name": "Monumental 1080 AM"}, {"@type": "ListItem", "position": 91, "name": "Radio Tapiracuai 88.7 FM"}, {"@type": "ListItem", "position": 92, "name": "Emisoras Paraguay 106.1"}, {"@type": "ListItem", "position": 93, "name": "Radio Montecarlo"}, {"@type": "ListItem", "position": 94, "name": "Radio Colmenar"}, {"@type": "ListItem", "position": 95, "name": "Radio Suceso"}, {"@type": "ListItem", "position": 96, "name": "Fabulosa FM 104.5"}, {"@type": "ListItem", "position": 97, "name": "Radio Ñanduti"}, {"@type": "ListItem", "position": 98, "name": "Disney Latinoamérica"}, {"@type": "ListItem", "position": 99, "name": "Exclusiva FM 103.7"}, {"@type": "ListItem", "position": 100, "name": "Amabmay FM 100.5"}]}]}</script>
 </head>
 <body>
 <div id="glow" aria-hidden="true"></div>
-<div class="wrap" id="view"><!--prerender--><div class="prerender"><h1>Radio Paraguay</h1><p>32 live radio stations from Paraguay, free and without ads. <a href="./">All countries</a></p><ul><li>Radio Aspen Paraguay · music</li><li>Tereré Mix Paraguay · music</li><li>Aspen FM 102.7 Paraguay · music</li><li>Tropicalia 93.9FM · music</li><li>Monumental 1080 AM · music</li><li>Radio ABC FM 98.5 (Asunción) · music</li><li>FM POPULAR 103.1 · music</li><li>La Clave 103.9 · music</li><li>Educación FM 99.7 · music</li><li>Radio Aspen 102.7 FM · music</li><li>Radio Amor 95.9FM · music</li><li>Radio Disney Paraguay FM 96.5 · music</li><li>Radio Canal 100.1 FM · talk</li><li>Rock&amp;Pop Paraguay · music</li><li>GO Radio · music</li><li>Radio Arasuncion · music</li><li>Radio Impacto 95.3 · music</li><li>Radio Vibras 92.7FM · music</li><li>Emisoras Paraguay 106.1 · music</li><li>Emisoras Paraguay 106.1 FM · music</li><li>Fabulosa FM 104.5 · music</li><li>super radio · music</li><li>Vibras 92.7FM · music</li><li>Exclusiva FM 103.7 FM · music</li><li>Radio Tapiracuai 88.7 FM · music</li><li>Radio Concierto 89.1 · music</li><li>Radio 1000 AM · music</li><li>Radio Mix 90.1 FM · music</li><li>Radio OBEDIRA Online · music</li><li>Exa FM · music</li><li>Golden Classic Radio PY · music</li><li>Radio ABC Cardinal 730 AM (Asunción) · news</li></ul></div><!--/prerender--></div>
+<div class="wrap" id="view"><!--prerender--><div class="prerender"><h1>Radio Paraguay</h1><p>102 live radio stations from Paraguay, free and without ads. <a href="./">All countries</a></p><ul><li>Tereré Mix Paraguay · music</li><li>24/7 Deep Sleep Music Relaxing · music</li><li>Cumbia Villera (la vieja escuela) Radio · music</li><li>Musica Para tomar y Recordar entre Cumbia y Vallenatos Radio · music</li><li>100% Reggaeton Radio · music</li><li>Esto es KchaK con Monchi Bogarin Radio · music</li><li>Urbana · music</li><li>MAS FULL MUSIC · music</li><li>Adult contemporary music relaxing · music</li><li>Polca Paraguaya Online · music</li><li>Romanticas Del Ayer Radio · music</li><li>Cumbia Gruperas exitos inmortales Radio · music</li><li>Tereré Mix Radio Online · music</li><li>TOP 100 Reggaeton Exitos del Momento Radio · music</li><li>24horasmusica · music</li><li>Reggaeton Exitos de Antes Radio · music</li><li>Reggaeton Exitos de Hoy · music</li><li>Vallenatos Romanticos con Monchi Bogarin Radio · music</li><li>Satelital FM · music</li><li>Cardinal Romance 98.5 FM · music</li><li>Cumbia Para Recordar con Monchi Bogarin · music</li><li>Radio Aspen 102.7 FM · music</li><li>Stereo Pop · music</li><li>GO Radio · music</li><li>Today&#x27;s Hits Top 40 Music · music</li><li>Radio HitMix · music</li><li>Top Milenium · music</li><li>Radio Caacupé RSM · music</li><li>Paraguay Kape · music</li><li>Fananpy Radio · music</li><li>La Calentona Radio · music</li><li>Amazing 90s Music · music</li><li>Educación FM 99.7 · music</li><li>Radio Mix 90.1 FM · music</li><li>Radio Expresso Minga Guazú · music</li><li>Yeshua Online · music</li><li>Radio Canal 100.1 FM · talk</li><li>Musica de Bad Bunny Radio · music</li><li>Radio Neuland · music</li><li>Radio Urundey 103.3 · music</li><li>Radio Friesland · music</li><li>Hits Classic Rock,Pop &amp; Disco · music</li><li>Radio Web Clasicos · music</li><li>Radio Guaira FM 103.5 · music</li><li>Golden Classic Radio PY · music</li><li>Oasis FM · music</li><li>Radio Capiata Music · music</li><li>Radio Ita Pora · music</li><li>Radio Itakaru FM · music</li><li>Radio Centenario · music</li><li>La Rockola · music</li><li>super radio · music</li><li>Manantial 96.1 Fm · music</li><li>Radio Las Buenas Nuevas · music</li><li>Radio Concierto 89.1 · music</li><li>Portal Radio TV · music</li><li>Radio Mangore · music</li><li>Radio Sonica Paraguay · music</li><li>Radio 1000 AM · music</li><li>Radio Soy · music</li><li>Radio Chacho Boreal · news</li><li>Radio Metro · music</li><li>NetRadio · music</li><li>Radio Naranjaty · music</li><li>La Voz de la Policia Nacional · music</li><li>Radio Pa&#x27;i García · music</li><li>Radio Yacare · music</li><li>Radio ZP30 · music</li><li>Radio Arasuncion · music</li><li>Radio Pionero 97.3 Fm Stereo · music</li><li>Radio Conquistador 89.1 FM · music</li><li>Monte Horeb Fm · music</li><li>OH Radio - OrlandoHugo · music</li><li>ABC Cardinal 730AM · music</li><li>Palma FM · music</li><li>Radio Disney Paraguay Latin · music</li><li>Del Este · music</li><li>FM Popular · music</li><li>Radio Pop · music</li><li>Farra · music</li><li>Radio Amor 95.9FM · music</li><li>Radio Maria · music</li><li>Tropicalia 93.9FM · music</li><li>Radio OBEDIRA · music</li><li>Radio Aspen Paraguay · music</li><li>Estacion 40 · music</li><li>Radio Vibras 92.7FM · music</li><li>Radio Universo · music</li><li>Rock&amp;Pop Paraguay · music</li><li>Monumental 1080 AM · music</li><li>Radio Tapiracuai 88.7 FM · music</li><li>Emisoras Paraguay 106.1 · music</li><li>Radio Montecarlo · music</li><li>Radio Colmenar · music</li><li>Radio Suceso · music</li><li>Fabulosa FM 104.5 · music</li><li>Radio Ñanduti · music</li><li>Disney Latinoamérica · music</li><li>Exclusiva FM 103.7 · music</li><li>Amabmay FM 100.5 · music</li><li>Radio Ysapy 90.7 FM · music</li><li>Monumental AM · music</li></ul></div><!--/prerender--></div>
 
 <div class="player" id="player" aria-live="polite">
   <div class="in">
@@ -557,9 +588,49 @@ function ago(ms) {
 }
 ICON.news = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 9v11"/></svg>';
 const newsRow = (h) => `<a class="nrow" href="${esc(h.url)}" target="_blank" rel="noopener noreferrer"><span class="ni">${ICON.news}</span><span class="nt"><b>${esc(h.title)}</b><small>${esc(h.source || '')}${h.publishedAtEpochMillis ? ' · ' + ago(h.publishedAtEpochMillis) : ''}</small></span></a>`;
-const tile = (s, size) => `<button type="button" class="tile${current && current.id === s.id ? ' on' : ''}" data-id="${esc(s.id)}" data-size="${size}" style="--s:${size}">${logoHtml(s)}<b>${esc(s.name)}</b></button>`;
+const badge = (s) => s.country ? `<img class="fb" src="${flagUrl(s.country)}" alt="" width="24" height="24" loading="lazy">` : '';
+const tile = (s, size) => `<button type="button" class="tile${current && current.id === s.id ? ' on' : ''}" data-id="${esc(s.id)}" data-size="${size}" style="--s:${size}"><span class="tlogo" style="--s:${size}">${logoHtml(s)}${badge(s)}</span><b>${esc(s.name)}</b></button>`;
 const slot = (s) => `<button type="button" class="slot${current && current.id === s.id ? ' on' : ''}" data-id="${esc(s.id)}">${logoHtml(s)}<b>${esc(s.name)}</b>${ICON.play}</button>`;
 const yourCountry = (code) => `<a class="yourc" data-code="${code}" href="${slugOf(code)}/"><img class="flag" src="${flagUrl(code)}" alt="" width="56" height="56"><span class="tx"><small>Your country</small><b>${esc(countryName(code))}</b><em>Radio and news</em></span><span class="go">Open</span></a>`;
+
+let myCountry = load('radio.country', null);
+const wide = () => matchMedia('(min-width: 900px)').matches;
+
+/** On wide screens the details pane is never empty: it opens on the last played station, else the country's top one (not started). */
+function paneStation(fallback) {
+  if (current || !wide()) return;
+  const st = recent[0] || fallback;
+  if (!st) return;
+  current = st;
+  computeNeighbors(st);
+  renderPv();
+}
+
+const CHEV_DOWN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
+function openCountrySheet(onPick) {
+  let box = $('csheet');
+  if (!box) { box = document.createElement('div'); box.id = 'csheet'; box.className = 'csheet'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Choose a country'); document.body.appendChild(box); }
+  const list = COUNTRIES.map((c) => ({ code: c.code, name: countryName(c.code), n: (app(c.code) || {}).stations })).sort((a, b) => a.name.localeCompare(b.name));
+  box.innerHTML = '<div class="card"><h3>Choose a country</h3><input class="csearch" type="search" placeholder="Search countries" autocomplete="off" aria-label="Search countries"><div class="clist"></div></div>';
+  const q = box.querySelector('.csearch');
+  const out = box.querySelector('.clist');
+  const draw = () => {
+    const t = q.value.trim().toLowerCase();
+    const m = list.filter((c) => !t || c.name.toLowerCase().includes(t) || c.code.toLowerCase() === t);
+    out.innerHTML = m.map((c) => `<button type="button" class="crow${c.code === myCountry ? ' on' : ''}" data-code="${c.code}"><img src="${flagUrl(c.code)}" alt="" loading="lazy" width="34" height="34"><b>${esc(c.name)}</b><small>${c.n ?? ''}</small></button>`).join('') || '<div class="empty">No country found.</div>';
+  };
+  const close = () => { box.classList.remove('show'); document.removeEventListener('keydown', onKey); };
+  const onKey = (e) => { if (e.key === 'Escape') close(); };
+  box.onclick = (e) => {
+    const r = e.target.closest('.crow');
+    if (r) { close(); onPick(r.dataset.code); } else if (e.target === box) close();
+  };
+  document.addEventListener('keydown', onKey);
+  q.addEventListener('input', draw);
+  draw();
+  box.classList.add('show');
+  q.focus();
+}
 
 async function renderHome() {
   route = { code: null };
@@ -568,63 +639,69 @@ async function renderHome() {
   view.innerHTML = `
     <div class="top">${LOGO}<h1>TUNO</h1><a class="iconbtn about-btn" href="about.html" aria-label="About TUNO"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5.5M12 7.6v.1"/></svg></a></div>
     <div class="fixed">${supportHtml()}
-      <div class="search">${ICON.search}<input id="q" type="search" placeholder="Search a country or station" autocomplete="off" aria-label="Search a country or station"></div></div>
+      <div class="search merged"><button type="button" class="cchip" id="cchip" aria-label="Choose a country"></button><span class="sdiv"></span><input id="q" type="search" placeholder="Search stations or countries" autocomplete="off" aria-label="Search stations or countries"></div></div>
     <div id="home-lists"><div class="empty">Loading…</div></div>
     <footer><span>© aXar</span><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="https://axarapps.github.io/games/">Games</a><a href="mailto:akarafilovski@gmail.com">Contact</a></footer>`;
   wireSupport();
   await Promise.all([getIndex(), getCountries()]);
   if (route.code !== null) return;   // the user already moved on while this loaded
-  const mine = await detectCountry();
+  let mine = myCountry || await detectCountry();
   if (route.code !== null) return;
+  myCountry = mine;
   let starters = [];
   let startersLoaded = false;
-  getCountry(mine).then((l) => {
-    starters = l.filter((st) => st.stream.url.startsWith('https:')).slice(0, 6);
-  }).catch(() => {}).finally(() => { startersLoaded = true; if (route.code === null && homeDraw) homeDraw(); });
+  const chip = $('cchip');
+  const drawChip = () => { chip.innerHTML = `<img src="${flagUrl(mine)}" alt="" width="30" height="30">${CHEV_DOWN}`; chip.title = countryName(mine); };
+  const loadStarters = () => {
+    startersLoaded = false;
+    const code = mine;
+    getCountry(code).then((l) => {
+      if (code !== mine) return;
+      starters = l.filter((st) => st.stream.url.startsWith('https:')).slice(0, 8);
+      paneStation(starters[0]);
+    }).catch(() => { starters = []; }).finally(() => { if (code === mine) { startersLoaded = true; if (route.code === null && homeDraw) homeDraw(); } });
+  };
+  drawChip();
+  loadStarters();
+  chip.addEventListener('click', () => openCountrySheet((code) => {
+    mine = code; myCountry = code; save('radio.country', code);
+    drawChip(); loadStarters(); draw();
+  }));
   const q = $('q');
   const list = COUNTRIES.map((c) => app(c.code)).sort((a, b) => a.name.localeCompare(b.name));
   const card = (a) => `<a class="app" data-code="${a.code}" href="${slugOf(a.code)}/" style="--a:${a.accent}">
         <img class="flag" src="${flagUrl(a.code)}" alt="" loading="lazy" width="44" height="44"><b>${esc(a.name.replace(/^Radio /, ''))}</b><small>${a.stations}</small></a>`;
   const draw = () => {
     const term = q.value.trim().toLowerCase();
-    const match = (a) => !term || a.name.toLowerCase().includes(term) || countryName(a.code).toLowerCase().includes(term) || a.code.toLowerCase() === term;
-    const m = list.filter(match);
-    const rec = recent.filter((r) => !isFav(r.id)).slice(0, 8);
-    const returning = favs.length > 0 || recent.length > 0 || recentCountries.length > 0;
+    const match = (a) => a.name.toLowerCase().includes(term) || countryName(a.code).toLowerCase().includes(term) || a.code.toLowerCase() === term;
+    const rec = recent.filter((r) => !isFav(r.id)).slice(0, 10);
     const sk = '<div class="skslots">' + '<div class="shim"></div>'.repeat(6) + '</div>';
-    const start = !recent.length && (starters.length || !startersLoaded) ? `<div class="label">Start listening</div>` + (starters.length ? `<div class="slots">${starters.map(slot).join('')}</div>` : sk) : '';
     let html = '';
     if (!term) {
-      if (!returning) html += yourCountry(mine) + start;
-      html += `<div class="label">Favorites</div>`;
-      html += favs.length ? `<div class="tiles">${favs.map((f) => tile(f, 84)).join('')}</div>`
-        : returning ? '' : `<div class="favempty"><span>${ICON.star}</span><p>Your favorite stations will be here.<br>Tap the star next to a station to add it.</p></div>`;
-      if (returning && !favs.length) html = html.replace('<div class="label">Favorites</div>', '');
-      if (rec.length) html += `<div class="label">Recent</div><div class="tiles">${rec.map((r) => tile(r, 72)).join('')}</div>`;
-      // discovery (start listening, news) steps aside once you have played something and have your own content
-      const discovery = !(recent.length > 0 && (favs.length > 0 || rec.length > 0));
-      if (returning && discovery) html += start + '<div id="home-news"><div class="label">News</div>' + '<div class="sknews"><div class="shim"></div><div><div class="shim"></div><div class="shim"></div></div></div>'.repeat(2) + '</div>';
+      if (favs.length) html += `<div class="label">Favorites<small>all countries</small></div><div class="tiles">${favs.map((f) => tile(f, 84)).join('')}</div>`;
+      if (rec.length) html += `<div class="label">Recently played</div><div class="tiles">${rec.map((r) => tile(r, 72)).join('')}</div>`;
+      html += `<div class="labrow"><div class="label">Radio in ${esc(countryName(mine))}</div><a href="${slugOf(mine)}/" data-code="${mine}">See all</a></div>`;
+      html += starters.length ? `<div class="slots">${starters.map(slot).join('')}</div>` : startersLoaded ? '<div class="empty">No stations for this country yet.</div>' : sk;
+      html += '<div id="home-news"></div>';
+      if (TUNO.live) html += tunoCard();
+    } else {
+      const m = list.filter(match);
+      if (m.length) html += '<div class="label">Countries</div><div class="apps">' + m.map(card).join('') + '</div>';
     }
-    if (m.length) {
-      if (term) html += '<div class="label">Countries</div>';
-      else html += `<button type="button" class="label fold${countriesOpen ? ' open' : ''}" data-toggle="countries" aria-expanded="${countriesOpen}">Countries<span>${m.length}</span>${ICON.chev}</button>`;
-      if (term || countriesOpen) html += `<div class="apps">${m.map(card).join('')}</div>`;
-      else {
-        const quick = [...new Set([mine, ...recentCountries])].slice(0, 6).map((c) => list.find((x) => x.code === c)).filter(Boolean);
-        html += `<div class="quick">${quick.map(card).join('')}</div>`;
-      }
-    }
-    if (!term && TUNO.live) html += tunoCard();
     let hits = [];
     if (term.length >= 2) {
       hits = searchStations(term);
       const loading = prefetchState.done < prefetchState.total;
-      html += `<div class="label">Stations</div>` + (hits.length ? `<div class="list">${hits.map(stationRow).join('')}</div>` : `<div class="empty">${loading ? 'Searching…' : 'No station found.'}</div>`);
+      const mineHits = hits.filter((h) => h.country === mine);
+      const otherHits = hits.filter((h) => h.country !== mine);
+      if (mineHits.length) html += `<div class="label">In ${esc(countryName(mine))}</div><div class="list">${mineHits.map(stationRow).join('')}</div>`;
+      if (otherHits.length) html += `<div class="label">Other countries</div><div class="list">${otherHits.map(stationRow).join('')}</div>`;
+      if (!hits.length) html += `<div class="label">Stations</div><div class="empty">${loading ? 'Searching…' : 'No station found.'}</div>`;
       if (loading && hits.length) html += `<p class="note" style="text-align:center">Still searching: ${prefetchState.done} of ${prefetchState.total} countries</p>`;
     }
     $('home-lists').innerHTML = html || '<div class="empty">Nothing found.</div>';
     shown = hits.concat(favs, rec, recent, starters);
-    if (!term && returning) getNews(mine).then((n) => {
+    if (!term) getNews(mine).then((n) => {
       const box = $('home-news');
       if (box && route.code === null) box.innerHTML = n.length ? '<div class="label">News</div>' + n.slice(0, 2).map(newsRow).join('') : '';
     });
@@ -633,6 +710,7 @@ async function renderHome() {
   q.addEventListener('input', () => { if (q.value.trim().length >= 2) prefetchAll(() => { if (q.isConnected && q.value.trim().length >= 2) draw(); }); draw(); });
   q.addEventListener('focus', () => prefetchAll(() => { if (q.isConnected && q.value.trim().length >= 2) draw(); }), { once: true });
   draw();
+  paneStation(null);
   window.scrollTo(0, 0);
 }
 
@@ -660,6 +738,7 @@ async function renderCountry(code) {
   // Browsers block old http streams on a secure page, so only https stations are listed here (all of them play in the apps).
   const appOnly = stations.filter((s) => !s.stream.url.startsWith('https:')).length;
   stations = stations.filter((s) => s.stream.url.startsWith('https:'));
+  paneStation(stations[0]);
   const cats = ['all', 'fav', ...Object.keys(CATEGORY).filter((k) => stations.some((s) => s.category === k))];
   function radioTab() {
   $('ctab').innerHTML = `<div class="search">${ICON.search}<input id="q" type="search" placeholder="Search stations" autocomplete="off" aria-label="Search stations" value="${esc(listState.q)}"></div><div class="chips" id="chips"></div><div id="stations"></div>`;

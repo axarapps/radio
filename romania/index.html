@@ -11,8 +11,8 @@
 })();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Radio Romania: listen to 198 live stations online | TUNO</title>
-<meta name="description" content="Listen to 198 live radio stations from Romania online, free and without ads. Music, news, talk and sports: search, tap and play.">
+<title>Radio Romania: listen to 237 live stations online | TUNO</title>
+<meta name="description" content="Listen to 237 live radio stations from Romania online, free and without ads. Music, news, talk and sports: search, tap and play.">
 <meta name="theme-color" content="#0A1020">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="canonical" href="https://axarapps.github.io/radio/romania/">
@@ -22,8 +22,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="TUNO">
-<meta property="og:title" content="Radio Romania: listen to 198 live stations online | TUNO">
-<meta property="og:description" content="Listen to 198 live radio stations from Romania online, free and without ads. Music, news, talk and sports: search, tap and play.">
+<meta property="og:title" content="Radio Romania: listen to 237 live stations online | TUNO">
+<meta property="og:description" content="Listen to 237 live radio stations from Romania online, free and without ads. Music, news, talk and sports: search, tap and play.">
 <meta property="og:image" content="https://axarapps.github.io/radio/icons/og.png">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://axarapps.github.io/radio/romania/">
@@ -299,12 +299,13 @@
   .pempty b { font: 700 20px 'Sora', sans-serif; color: var(--text); }
   .pempty .tmark { transform: scale(2.4); margin: 0 0 10px; }
   @media (min-width: 900px) {
-    .wrap { max-width: none; margin: 0; width: 56%; }
-    .pview { left: 56%; z-index: 5; transform: none; visibility: visible; border-left: 1px solid var(--border); background: transparent; }
+    .wrap { max-width: none; margin: 0; width: 54%; }
+    .pview { left: 54%; z-index: 5; transform: none; visibility: visible; border-left: 1px solid var(--border); background: transparent; }
     .player { display: none !important; }
     body:has(#player.show) .wrap { padding-bottom: calc(20px + env(safe-area-inset-bottom)); }
     .pv-back { display: none !important; }
-    .pbgfade { background: linear-gradient(rgba(10,16,32,.5), rgba(10,16,32,.92)); }
+    /* the details pane continues the page background, like the tablet app (no blurred cover) */
+    .pbgimg, .pbgfade { display: none; }
   }
   @media (min-width: 600px) and (max-width: 899px) and (orientation: portrait) {
     /* portrait tablet: the list on top, the player as a strip at the bottom (cover on the left) */
@@ -322,6 +323,36 @@
     .pvlogo .tmark { transform: scale(1.3); }
     .pempty { grid-column: 1 / 3; }
   }
+  /* merged home: the search bar starts with the country chip */
+  .search.merged { display: flex; align-items: center; height: 50px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); padding: 0 6px; }
+  .search.merged:focus-within { border-color: var(--accent); }
+  .search.merged input { flex: 1; min-width: 0; height: 100%; border: 0; border-radius: 0; background: transparent; padding: 0 16px 0 12px; outline: 0; }
+  .cchip { all: unset; cursor: pointer; display: flex; align-items: center; gap: 6px; height: 38px; padding: 0 8px 0 4px; border-radius: 999px; background: var(--chip); flex: none; }
+  .cchip img { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; }
+  .cchip svg { position: static; width: 16px; height: 16px; color: var(--muted); }
+  .cchip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .sdiv { width: 1px; height: 24px; background: var(--border); margin-left: 8px; flex: none; }
+  .tlogo { position: relative; display: block; width: calc(var(--s) * 1px); height: calc(var(--s) * 1px); }
+  .tlogo .logo { width: 100%; height: 100%; }
+  .tlogo .fb { position: absolute; top: -4px; right: -4px; width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--bg); object-fit: cover; background: var(--tile); }
+  .label small { text-transform: none; letter-spacing: 0; font-weight: 600; color: var(--dim); margin-left: 8px; }
+  .labrow { display: flex; align-items: baseline; justify-content: space-between; }
+  .labrow .label small { text-transform: none; letter-spacing: 0; font-weight: 600; color: var(--dim); margin-left: 8px; }
+  .labrow a { color: var(--accent); font: 700 14px 'Figtree', sans-serif; text-decoration: none; margin-top: 22px; }
+  .csheet { position: fixed; inset: 0; z-index: 60; display: none; background: rgba(5,8,18,.62); }
+  .csheet.show { display: flex; align-items: flex-end; justify-content: center; }
+  .csheet .card { width: 100%; max-width: 560px; max-height: 86vh; display: flex; flex-direction: column; background: var(--bg); border: 1px solid var(--border); border-radius: 28px 28px 0 0; padding: 18px 16px 0; }
+  .csheet h3 { margin: 0 0 12px; font-size: 20px; }
+  .csheet .csearch { height: 46px; width: 100%; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text); padding: 0 16px; font: inherit; outline: 0; margin-bottom: 8px; }
+  .csheet .csearch:focus { border-color: var(--accent); }
+  .csheet .clist { overflow-y: auto; margin: 0 -8px; padding: 0 8px 16px; }
+  .crow { all: unset; cursor: pointer; display: flex; align-items: center; gap: 12px; width: 100%; box-sizing: border-box; padding: 9px 8px; border-radius: 14px; }
+  .crow:hover, .crow:focus-visible { background: var(--chip); }
+  .crow img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; flex: none; }
+  .crow b { flex: 1; font-weight: 700; }
+  .crow small { color: var(--dim); }
+  .crow.on b { color: var(--accent); }
+  @media (min-width: 600px) { .csheet.show { align-items: center; } .csheet .card { border-radius: 28px; max-height: 80vh; } }
   .btn.play { display: flex; align-items: center; justify-content: center; gap: 8px; background: var(--chip); }
   .btn.play svg { width: 18px; height: 18px; flex: none; }
   .shim { background: linear-gradient(90deg, rgba(255,255,255,.06), rgba(255,255,255,.15), rgba(255,255,255,.06)); background-size: 200% 100%; animation: shim 1.3s linear infinite; border-radius: 14px; }
@@ -334,11 +365,11 @@
   .toast.show { opacity: 1; }
   @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TUNO", "item": "https://axarapps.github.io/radio/"}, {"@type": "ListItem", "position": 2, "name": "Radio Romania", "item": "https://axarapps.github.io/radio/romania/"}]}, {"@type": "ItemList", "name": "Radio stations in Romania", "numberOfItems": 100, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Magic Fm"}, {"@type": "ListItem", "position": 2, "name": "Pescobar Radio"}, {"@type": "ListItem", "position": 3, "name": "Kiss Fm"}, {"@type": "ListItem", "position": 4, "name": "Atmospheric dnb s0urce"}, {"@type": "ListItem", "position": 5, "name": "Radio Impuls Romania"}, {"@type": "ListItem", "position": 6, "name": "Balcan Radio Manele -Brăila"}, {"@type": "ListItem", "position": 7, "name": "Digi24FM"}, {"@type": "ListItem", "position": 8, "name": "Europa FM Romania"}, {"@type": "ListItem", "position": 9, "name": "Radio MANELE"}, {"@type": "ListItem", "position": 10, "name": "Magic Party Mix"}, {"@type": "ListItem", "position": 11, "name": "Dance FM"}, {"@type": "ListItem", "position": 12, "name": "Magic FM 90s Hits"}, {"@type": "ListItem", "position": 13, "name": "RockFM"}, {"@type": "ListItem", "position": 14, "name": "Clasic Radio_Opera -București"}, {"@type": "ListItem", "position": 15, "name": "Radio Disco Mix"}, {"@type": "ListItem", "position": 16, "name": "Virgin Radio Romania"}, {"@type": "ListItem", "position": 17, "name": "DJ Radio Romania"}, {"@type": "ListItem", "position": 18, "name": "DEEP HOUSE ENERGY"}, {"@type": "ListItem", "position": 19, "name": "Minimal Techno Radio & Track Discovery - ROminimal.club"}, {"@type": "ListItem", "position": 20, "name": "RADIO MANELE PETRECERE"}, {"@type": "ListItem", "position": 21, "name": "Magic FM 80s HIts"}, {"@type": "ListItem", "position": 22, "name": "Magic FM Party Mix"}, {"@type": "ListItem", "position": 23, "name": "ROMÂNIA  Antena Satelor"}, {"@type": "ListItem", "position": 24, "name": "Kiss Hits From The 10s"}, {"@type": "ListItem", "position": 25, "name": "Magic FM Relax"}, {"@type": "ListItem", "position": 26, "name": "One FM Dance"}, {"@type": "ListItem", "position": 27, "name": "Romantic Radio"}, {"@type": "ListItem", "position": 28, "name": "Acustic Radio"}, {"@type": "ListItem", "position": 29, "name": "Radio Vacanța - Gold"}, {"@type": "ListItem", "position": 30, "name": "Clasic Radio_Chopin -București"}, {"@type": "ListItem", "position": 31, "name": "Nostalgia Radio"}, {"@type": "ListItem", "position": 32, "name": "Radio Teatru Radiofonic România"}, {"@type": "ListItem", "position": 33, "name": "Radio România Actualități"}, {"@type": "ListItem", "position": 34, "name": "Rock Fm Hard Rock"}, {"@type": "ListItem", "position": 35, "name": "Clasic Radio_80 -București"}, {"@type": "ListItem", "position": 36, "name": "Radio Noise Tech House"}, {"@type": "ListItem", "position": 37, "name": "Jazz FM Romania"}, {"@type": "ListItem", "position": 38, "name": "Super Manele"}, {"@type": "ListItem", "position": 39, "name": "radio teatru romînia -Brăila"}, {"@type": "ListItem", "position": 40, "name": "Radio Brașov"}, {"@type": "ListItem", "position": 41, "name": "Radio Romantic- Modern Talking"}, {"@type": "ListItem", "position": 42, "name": "Clasic Radio_Greek Music -București"}, {"@type": "ListItem", "position": 43, "name": "Love Marilena Galați"}, {"@type": "ListItem", "position": 44, "name": "Anișoara Radio"}, {"@type": "ListItem", "position": 45, "name": "Clasic Radio_Mozart -București"}, {"@type": "ListItem", "position": 46, "name": "Clasic Radio_Relax -București"}, {"@type": "ListItem", "position": 47, "name": "Adjud FM"}, {"@type": "ListItem", "position": 48, "name": "FMV FIT Radio Medium Energy"}, {"@type": "ListItem", "position": 49, "name": "Radio Folclor"}, {"@type": "ListItem", "position": 50, "name": "RadioPlay Trance Romania -Cluj Napoca"}, {"@type": "ListItem", "position": 51, "name": "Radio Tequila Manele Romania"}, {"@type": "ListItem", "position": 52, "name": "Radio Gmusic Retro"}, {"@type": "ListItem", "position": 53, "name": "Radio Romantic Modern Talking - Blue Systems"}, {"@type": "ListItem", "position": 54, "name": "Radio Someș -Bistrița 96,6 FM"}, {"@type": "ListItem", "position": 55, "name": "Activ România"}, {"@type": "ListItem", "position": 56, "name": "Radio Balkan Romania"}, {"@type": "ListItem", "position": 57, "name": "149FM"}, {"@type": "ListItem", "position": 58, "name": "Transilvania -statia Aleșd 95.8 FM"}, {"@type": "ListItem", "position": 59, "name": "ElekTrik Brasov"}, {"@type": "ListItem", "position": 60, "name": "Clasic Radio_90 -București"}, {"@type": "ListItem", "position": 61, "name": "Clasic Radio_Blues -București"}, {"@type": "ListItem", "position": 62, "name": "Clasic Radio_Christmas -București"}, {"@type": "ListItem", "position": 63, "name": "Jurnal FM"}, {"@type": "ListItem", "position": 64, "name": "Aripi Spre Cer Instrumental"}, {"@type": "ListItem", "position": 65, "name": "SpaceFM Romania -SpaceFM Retro"}, {"@type": "ListItem", "position": 66, "name": "Radio Etno Mania Romania"}, {"@type": "ListItem", "position": 67, "name": "Cloud Radio Romania"}, {"@type": "ListItem", "position": 68, "name": "Sonic România"}, {"@type": "ListItem", "position": 69, "name": "Clasic Radio_SummerHits -București"}, {"@type": "ListItem", "position": 70, "name": "Magic FM Love"}, {"@type": "ListItem", "position": 71, "name": "FMV FIT Radio Focus"}, {"@type": "ListItem", "position": 72, "name": "Soft Rock Radio"}, {"@type": "ListItem", "position": 73, "name": "Ambiento"}, {"@type": "ListItem", "position": 74, "name": "Five FM Romania"}, {"@type": "ListItem", "position": 75, "name": "Rockstar Radio"}, {"@type": "ListItem", "position": 76, "name": "Radio ConectFm - Onești 97,5 FM"}, {"@type": "ListItem", "position": 77, "name": "Radio Marketescu House&Minimal"}, {"@type": "ListItem", "position": 78, "name": "RADIO OK -Cluj Napoca"}, {"@type": "ListItem", "position": 79, "name": "Free FM Bucarest"}, {"@type": "ListItem", "position": 80, "name": "Bucuresti FM"}, {"@type": "ListItem", "position": 81, "name": "Radio Alpin Romania"}, {"@type": "ListItem", "position": 82, "name": "Radio Maria Romania -Oradea 102,2 FM"}, {"@type": "ListItem", "position": 83, "name": "Super Popular"}, {"@type": "ListItem", "position": 84, "name": "HIT FM -Brașov  94,2 FM Zărnești 94,2 FM"}, {"@type": "ListItem", "position": 85, "name": "Getarum Radio"}, {"@type": "ListItem", "position": 86, "name": "radiohit24"}, {"@type": "ListItem", "position": 87, "name": "Radio Cartier Romania"}, {"@type": "ListItem", "position": 88, "name": "Radio Transilvania - Turda 89,9 FM"}, {"@type": "ListItem", "position": 89, "name": "Pro Balkan România -Brăila"}, {"@type": "ListItem", "position": 90, "name": "YOU FM România"}, {"@type": "ListItem", "position": 91, "name": "Stil Mix Manele 107.9 MHz FM"}, {"@type": "ListItem", "position": 92, "name": "Magic tv"}, {"@type": "ListItem", "position": 93, "name": "Radio Vacanța - Fresh"}, {"@type": "ListItem", "position": 94, "name": "Ade FM"}, {"@type": "ListItem", "position": 95, "name": "Radio Manele Vechi"}, {"@type": "ListItem", "position": 96, "name": "Urban FM"}, {"@type": "ListItem", "position": 97, "name": "Vibe FM"}, {"@type": "ListItem", "position": 98, "name": "Radio Filadelfia Romania"}, {"@type": "ListItem", "position": 99, "name": "Center Deejay Brașov -DJ Radio Romania"}, {"@type": "ListItem", "position": 100, "name": "Moonrise Radio"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TUNO", "item": "https://axarapps.github.io/radio/"}, {"@type": "ListItem", "position": 2, "name": "Radio Romania", "item": "https://axarapps.github.io/radio/romania/"}]}, {"@type": "ItemList", "name": "Radio stations in Romania", "numberOfItems": 100, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DJ Radio Romania"}, {"@type": "ListItem", "position": 2, "name": "Radio Manele Vechi"}, {"@type": "ListItem", "position": 3, "name": "Magic Party Mix"}, {"@type": "ListItem", "position": 4, "name": "Super Manele"}, {"@type": "ListItem", "position": 5, "name": "Pescobar Radio"}, {"@type": "ListItem", "position": 6, "name": "Tranquila Manele România"}, {"@type": "ListItem", "position": 7, "name": "Magic FM 80s HIts"}, {"@type": "ListItem", "position": 8, "name": "Radio Balkan Romania"}, {"@type": "ListItem", "position": 9, "name": "Stil Mix Manele 107.9 MHz FM"}, {"@type": "ListItem", "position": 10, "name": "Romantic Radio"}, {"@type": "ListItem", "position": 11, "name": "Magic FM 90s Hits"}, {"@type": "ListItem", "position": 12, "name": "Radio Disco Mix"}, {"@type": "ListItem", "position": 13, "name": "Digi24 FM"}, {"@type": "ListItem", "position": 14, "name": "Super Fm Manele Prahova"}, {"@type": "ListItem", "position": 15, "name": "Radio Liberty Manele -București"}, {"@type": "ListItem", "position": 16, "name": "Radio Doxologia"}, {"@type": "ListItem", "position": 17, "name": "Magic FM Love"}, {"@type": "ListItem", "position": 18, "name": "Stil România -Radio Stil Manele"}, {"@type": "ListItem", "position": 19, "name": "Radio Folclor"}, {"@type": "ListItem", "position": 20, "name": "Balcan Radio Manele -Brăila"}, {"@type": "ListItem", "position": 21, "name": "Stil Mix -Radio Manele"}, {"@type": "ListItem", "position": 22, "name": "Acustic Radio"}, {"@type": "ListItem", "position": 23, "name": "Radio Flo Manele"}, {"@type": "ListItem", "position": 24, "name": "Valoare Radio -Manele Vechi"}, {"@type": "ListItem", "position": 25, "name": "Radio GMusic Colinde"}, {"@type": "ListItem", "position": 26, "name": "Clasic Radio_Relax -București"}, {"@type": "ListItem", "position": 27, "name": "Tequila România -Radio Manele Romania"}, {"@type": "ListItem", "position": 28, "name": "Urban FM"}, {"@type": "ListItem", "position": 29, "name": "Hangos Rádió"}, {"@type": "ListItem", "position": 30, "name": "Kiss Millenium Hits"}, {"@type": "ListItem", "position": 31, "name": "Five FM Romania"}, {"@type": "ListItem", "position": 32, "name": "Rádió GaGa 100% Magyar"}, {"@type": "ListItem", "position": 33, "name": "Radio Energy Cugir"}, {"@type": "ListItem", "position": 34, "name": "Extravaganza Radio"}, {"@type": "ListItem", "position": 35, "name": "Black Rhino Radio"}, {"@type": "ListItem", "position": 36, "name": "RADIO ZU ''CHIAR MERGE''"}, {"@type": "ListItem", "position": 37, "name": "Clasic Radio_Chopin -București"}, {"@type": "ListItem", "position": 38, "name": "Luduș Manele"}, {"@type": "ListItem", "position": 39, "name": "Clasic Radio_Mozart -București"}, {"@type": "ListItem", "position": 40, "name": "Magic FM Relax"}, {"@type": "ListItem", "position": 41, "name": "Magic FM Party Mix"}, {"@type": "ListItem", "position": 42, "name": "Leordeni Fm -Leordeni Arges 106,8 FM"}, {"@type": "ListItem", "position": 43, "name": "RADIO MANELE HIT"}, {"@type": "ListItem", "position": 44, "name": "RelaxRO"}, {"@type": "ListItem", "position": 45, "name": "Clasic Radio_Vivaldi -București"}, {"@type": "ListItem", "position": 46, "name": "Tequila România -Radio Dance"}, {"@type": "ListItem", "position": 47, "name": "Radio BOOM House Music -Buzău, Rm. Sarat 102,3 FM"}, {"@type": "ListItem", "position": 48, "name": "RADIO FOLCLOR AUTENTIC ROMÂNIA"}, {"@type": "ListItem", "position": 49, "name": "Stil România -Radio Stil Popular"}, {"@type": "ListItem", "position": 50, "name": "Clasic Radio_100% Romanesc -București"}, {"@type": "ListItem", "position": 51, "name": "SPRING Radio"}, {"@type": "ListItem", "position": 52, "name": "Clasic Radio_Symphony -București"}, {"@type": "ListItem", "position": 53, "name": "Rádió KoKo"}, {"@type": "ListItem", "position": 54, "name": "Magic FM Movie Hits"}, {"@type": "ListItem", "position": 55, "name": "Magic De Pahar"}, {"@type": "ListItem", "position": 56, "name": "Tradițional Radio - Manele"}, {"@type": "ListItem", "position": 57, "name": "Eurodisco80 Radio"}, {"@type": "ListItem", "position": 58, "name": "Radio Pro Intens -Buzău"}, {"@type": "ListItem", "position": 59, "name": "Terranova Radio"}, {"@type": "ListItem", "position": 60, "name": "MFM Dance (Muntenia FM) - Albeștii de Argeș 105,7 FM"}, {"@type": "ListItem", "position": 61, "name": "Sinaia Radio Forever"}, {"@type": "ListItem", "position": 62, "name": "Radio Transilvania - Turda 89,9 FM"}, {"@type": "ListItem", "position": 63, "name": "Magic Gold Hits"}, {"@type": "ListItem", "position": 64, "name": "Euronews Radio Romania"}, {"@type": "ListItem", "position": 65, "name": "Radio Vacanța - Gold"}, {"@type": "ListItem", "position": 66, "name": "Radio Vacanța Nostalgia"}, {"@type": "ListItem", "position": 67, "name": "RadioPlay Colinde"}, {"@type": "ListItem", "position": 68, "name": "Radio Renașterea -Cluj Napoca 91,0 FM"}, {"@type": "ListItem", "position": 69, "name": "Pro FM -stația Cluj Napoca 99,8 FM"}, {"@type": "ListItem", "position": 70, "name": "Transilvania -statia Baia Mare 106.1 FM"}, {"@type": "ListItem", "position": 71, "name": "Radio ASCOR (Asociația Studenților Creștin-Ortodocși Români din Cluj-Napoca) -Cluj Napoca"}, {"@type": "ListItem", "position": 72, "name": "Radio Boom House Music"}, {"@type": "ListItem", "position": 73, "name": "Radio Pitești Rociu"}, {"@type": "ListItem", "position": 74, "name": "Radio Noise Manele"}, {"@type": "ListItem", "position": 75, "name": "Radio Vocea Creștinilor"}, {"@type": "ListItem", "position": 76, "name": "Chill FM"}, {"@type": "ListItem", "position": 77, "name": "Clasic Radio_Blues -București"}, {"@type": "ListItem", "position": 78, "name": "Radio Emanuel Crestin"}, {"@type": "ListItem", "position": 79, "name": "RoHolyDoctor -Holy Doctor Hungary Arad"}, {"@type": "ListItem", "position": 80, "name": "Clasic Radio_George Enescu -București"}, {"@type": "ListItem", "position": 81, "name": "Clasic Radio_Opera -București"}, {"@type": "ListItem", "position": 82, "name": "Manastirea Putna"}, {"@type": "ListItem", "position": 83, "name": "Aria Ambient Radio"}, {"@type": "ListItem", "position": 84, "name": "Blaj Radio"}, {"@type": "ListItem", "position": 85, "name": "Radio Tequila Oldies"}, {"@type": "ListItem", "position": 86, "name": "Star rádió"}, {"@type": "ListItem", "position": 87, "name": "Tequila România -Radio Petrecere"}, {"@type": "ListItem", "position": 88, "name": "Magic FM Gold"}, {"@type": "ListItem", "position": 89, "name": "Radio Greu De Difuzat"}, {"@type": "ListItem", "position": 90, "name": "Szépvíz FM Rádió -Frumoasa 101.7 FM"}, {"@type": "ListItem", "position": 91, "name": "Dark Edge Radio"}, {"@type": "ListItem", "position": 92, "name": "DHR FM - Afro House"}, {"@type": "ListItem", "position": 93, "name": "Sláger Rádió -Slager FM Sepsiszentgyörgy/Sfântu Gheorghe 105.9 FM"}, {"@type": "ListItem", "position": 94, "name": "Bistrița FM -Bistrița 92,6 FM"}, {"@type": "ListItem", "position": 95, "name": "Activ România"}, {"@type": "ListItem", "position": 96, "name": "Stil România -Radio Stil Dance"}, {"@type": "ListItem", "position": 97, "name": "Baraka radio"}, {"@type": "ListItem", "position": 98, "name": "Deep House Energy"}, {"@type": "ListItem", "position": 99, "name": "Trecător România"}, {"@type": "ListItem", "position": 100, "name": "Clasic Radio_Christmas -București"}]}]}</script>
 </head>
 <body>
 <div id="glow" aria-hidden="true"></div>
-<div class="wrap" id="view"><!--prerender--><div class="prerender"><h1>Radio Romania</h1><p>198 live radio stations from Romania, free and without ads. <a href="./">All countries</a></p><ul><li>Magic Fm · music</li><li>Pescobar Radio · music</li><li>Kiss Fm · music</li><li>Atmospheric dnb s0urce · music</li><li>Radio Impuls Romania · music</li><li>Balcan Radio Manele -Brăila · music</li><li>Digi24FM · music</li><li>Europa FM Romania · music</li><li>Radio MANELE · music</li><li>Magic Party Mix · music</li><li>Dance FM · music</li><li>Magic FM 90s Hits · music</li><li>RockFM · music</li><li>Clasic Radio_Opera -București · music</li><li>Radio Disco Mix · music</li><li>Virgin Radio Romania · music</li><li>DJ Radio Romania · music</li><li>DEEP HOUSE ENERGY · music</li><li>Minimal Techno Radio &amp; Track Discovery - ROminimal.club · music</li><li>RADIO MANELE PETRECERE · music</li><li>Magic FM 80s HIts · music</li><li>Magic FM Party Mix · music</li><li>ROMÂNIA  Antena Satelor · news</li><li>Kiss Hits From The 10s · music</li><li>Magic FM Relax · music</li><li>One FM Dance · music</li><li>Romantic Radio · music</li><li>Acustic Radio · music</li><li>Radio Vacanța - Gold · music</li><li>Clasic Radio_Chopin -București · music</li><li>Nostalgia Radio · music</li><li>Radio Teatru Radiofonic România · music</li><li>Radio România Actualități · news</li><li>Rock Fm Hard Rock · music</li><li>Clasic Radio_80 -București · music</li><li>Radio Noise Tech House · music</li><li>Jazz FM Romania · music</li><li>Super Manele · music</li><li>radio teatru romînia -Brăila · music</li><li>Radio Brașov · music</li><li>Radio Romantic- Modern Talking · music</li><li>Clasic Radio_Greek Music -București · music</li><li>Love Marilena Galați · music</li><li>Anișoara Radio · music</li><li>Clasic Radio_Mozart -București · music</li><li>Clasic Radio_Relax -București · music</li><li>Adjud FM · music</li><li>FMV FIT Radio Medium Energy · music</li><li>Radio Folclor · music</li><li>RadioPlay Trance Romania -Cluj Napoca · music</li><li>Radio Tequila Manele Romania · music</li><li>Radio Gmusic Retro · music</li><li>Radio Romantic Modern Talking - Blue Systems · music</li><li>Radio Someș -Bistrița 96,6 FM · news</li><li>Activ România · music</li><li>Radio Balkan Romania · music</li><li>149FM · music</li><li>Transilvania -statia Aleșd 95.8 FM · news</li><li>ElekTrik Brasov · music</li><li>Clasic Radio_90 -București · music</li><li>Clasic Radio_Blues -București · music</li><li>Clasic Radio_Christmas -București · music</li><li>Jurnal FM · music</li><li>Aripi Spre Cer Instrumental · music</li><li>SpaceFM Romania -SpaceFM Retro · music</li><li>Radio Etno Mania Romania · music</li><li>Cloud Radio Romania · music</li><li>Sonic România · music</li><li>Clasic Radio_SummerHits -București · music</li><li>Magic FM Love · music</li><li>FMV FIT Radio Focus · music</li><li>Soft Rock Radio · music</li><li>Ambiento · music</li><li>Five FM Romania · music</li><li>Rockstar Radio · music</li><li>Radio ConectFm - Onești 97,5 FM · music</li><li>Radio Marketescu House&amp;Minimal · music</li><li>RADIO OK -Cluj Napoca · music</li><li>Free FM Bucarest · music</li><li>Bucuresti FM · music</li><li>Radio Alpin Romania · music</li><li>Radio Maria Romania -Oradea 102,2 FM · music</li><li>Super Popular · music</li><li>HIT FM -Brașov  94,2 FM Zărnești 94,2 FM · music</li><li>Getarum Radio · music</li><li>radiohit24 · music</li><li>Radio Cartier Romania · music</li><li>Radio Transilvania - Turda 89,9 FM · news</li><li>Pro Balkan România -Brăila · music</li><li>YOU FM România · music</li><li>Stil Mix Manele 107.9 MHz FM · music</li><li>Magic tv · music</li><li>Radio Vacanța - Fresh · music</li><li>Ade FM · music</li><li>Radio Manele Vechi · music</li><li>Urban FM · music</li><li>Vibe FM · music</li><li>Radio Filadelfia Romania · music</li><li>Center Deejay Brașov -DJ Radio Romania · music</li><li>Moonrise Radio · music</li><li>Valoare Radio -Manele Vechi · music</li><li>Radio Noise Gold · music</li><li>Transilvania -statia Baia Mare 106.1 FM · news</li><li>SHAMANU · music</li><li>Clasic Radio_100% Romanesc -București · music</li><li>Clasic Radio_60 -București · music</li><li>Radio Boom House Music · music</li><li>Radio Noise Party · music</li><li>Clasic Radio_AltRock -București · music</li><li>Ady picyu · music</li><li>Clasic Radio_Beethoven -București · music</li><li>Radio Noise Mix · music</li><li>Clasic Radio_BlueJazz -București · music</li><li>Chill FM · music</li><li>Radio Emanuel Crestin · music</li><li>RoHolyDoctor -Holy Doctor Hungary Arad · music</li><li>Târgoviște Radio · music</li><li>Radio Noise DISCO · music</li><li>Radio Ideal · music</li><li>Clasic Radio_George Enescu -București · music</li><li>Radio Noise Latino · music</li><li>Clasic Radio_Hits -București · music</li><li>Radio Noise Country · music</li><li>Radio Noise K POP · music</li><li>Clasic Radio_Kids -București · music</li><li>Radio Noise Eurodance · music</li><li>Clasic Radio_Popular -București · music</li><li>Space Fm Dance · music</li><li>Clasic Radio_R’n’B/Soul -București · music</li><li>Super FM Brasov 93.8 · music</li><li>Clasic Radio_Smooth -București · music</li><li>Radio Amen · music</li><li>TRADIȚIONAL / POPULAR - Radio Calea Spre Cer LIVE 24/7 · music</li><li>Kiss Millenium Hits · music</li><li>Clasic Radio_Symphony -București · music</li><li>FMV FIT Radio Calm &amp; Relax · music</li><li>Clasic Radio_Vivaldi -București · music</li><li>Rádió KoKo · music</li><li>Club Radio · music</li><li>Free FM Rock București · music</li><li>Radio Marketescu Rap&amp;Trap · music</li><li>GFM ROMANIA -Bacău 90,1 FM · music</li><li>Magic FM Movie Hits · music</li><li>Radio GMusic Dance · music</li><li>Balamuc_Fm -Cluj Napoca · music</li><li>Radio Greu De Difuzat · music</li><li>Eurodisco80 Radio · music</li><li>RadioPlay Retro Romania -Cluj Napoca · music</li><li>Supersonic Radio · music</li><li>Rádió GaGa 100% Magyar · music</li></ul></div><!--/prerender--></div>
+<div class="wrap" id="view"><!--prerender--><div class="prerender"><h1>Radio Romania</h1><p>237 live radio stations from Romania, free and without ads. <a href="./">All countries</a></p><ul><li>DJ Radio Romania · music</li><li>Radio Manele Vechi · music</li><li>Magic Party Mix · music</li><li>Super Manele · music</li><li>Pescobar Radio · music</li><li>Tranquila Manele România · music</li><li>Magic FM 80s HIts · music</li><li>Radio Balkan Romania · music</li><li>Stil Mix Manele 107.9 MHz FM · music</li><li>Romantic Radio · music</li><li>Magic FM 90s Hits · music</li><li>Radio Disco Mix · music</li><li>Digi24 FM · music</li><li>Super Fm Manele Prahova · music</li><li>Radio Liberty Manele -București · music</li><li>Radio Doxologia · music</li><li>Magic FM Love · music</li><li>Stil România -Radio Stil Manele · music</li><li>Radio Folclor · music</li><li>Balcan Radio Manele -Brăila · music</li><li>Stil Mix -Radio Manele · music</li><li>Acustic Radio · music</li><li>Radio Flo Manele · music</li><li>Valoare Radio -Manele Vechi · music</li><li>Radio GMusic Colinde · music</li><li>Clasic Radio_Relax -București · music</li><li>Tequila România -Radio Manele Romania · music</li><li>Urban FM · music</li><li>Hangos Rádió · music</li><li>Kiss Millenium Hits · music</li><li>Five FM Romania · music</li><li>Rádió GaGa 100% Magyar · music</li><li>Radio Energy Cugir · music</li><li>Extravaganza Radio · music</li><li>Black Rhino Radio · music</li><li>RADIO ZU &#x27;&#x27;CHIAR MERGE&#x27;&#x27; · music</li><li>Clasic Radio_Chopin -București · music</li><li>Luduș Manele · music</li><li>Clasic Radio_Mozart -București · music</li><li>Magic FM Relax · music</li><li>Magic FM Party Mix · music</li><li>Leordeni Fm -Leordeni Arges 106,8 FM · music</li><li>RADIO MANELE HIT · music</li><li>RelaxRO · music</li><li>Clasic Radio_Vivaldi -București · music</li><li>Tequila România -Radio Dance · music</li><li>Radio BOOM House Music -Buzău, Rm. Sarat 102,3 FM · music</li><li>RADIO FOLCLOR AUTENTIC ROMÂNIA · music</li><li>Stil România -Radio Stil Popular · music</li><li>Clasic Radio_100% Romanesc -București · music</li><li>SPRING Radio · music</li><li>Clasic Radio_Symphony -București · music</li><li>Rádió KoKo · music</li><li>Magic FM Movie Hits · music</li><li>Magic De Pahar · music</li><li>Tradițional Radio - Manele · music</li><li>Eurodisco80 Radio · music</li><li>Radio Pro Intens -Buzău · music</li><li>Terranova Radio · talk</li><li>MFM Dance (Muntenia FM) - Albeștii de Argeș 105,7 FM · music</li><li>Sinaia Radio Forever · music</li><li>Radio Transilvania - Turda 89,9 FM · news</li><li>Magic Gold Hits · music</li><li>Euronews Radio Romania · news</li><li>Radio Vacanța - Gold · music</li><li>Radio Vacanța Nostalgia · music</li><li>RadioPlay Colinde · music</li><li>Radio Renașterea -Cluj Napoca 91,0 FM · music</li><li>Pro FM -stația Cluj Napoca 99,8 FM · music</li><li>Transilvania -statia Baia Mare 106.1 FM · news</li><li>Radio ASCOR (Asociația Studenților Creștin-Ortodocși Români din Cluj-Napoca) -Cluj Napoca · music</li><li>Radio Boom House Music · music</li><li>Radio Pitești Rociu · music</li><li>Radio Noise Manele · music</li><li>Radio Vocea Creștinilor · music</li><li>Chill FM · music</li><li>Clasic Radio_Blues -București · music</li><li>Radio Emanuel Crestin · music</li><li>RoHolyDoctor -Holy Doctor Hungary Arad · music</li><li>Clasic Radio_George Enescu -București · music</li><li>Clasic Radio_Opera -București · music</li><li>Manastirea Putna · music</li><li>Aria Ambient Radio · music</li><li>Blaj Radio · music</li><li>Radio Tequila Oldies · music</li><li>Star rádió · news</li><li>Tequila România -Radio Petrecere · music</li><li>Magic FM Gold · music</li><li>Radio Greu De Difuzat · music</li><li>Szépvíz FM Rádió -Frumoasa 101.7 FM · news</li><li>Dark Edge Radio · music</li><li>DHR FM - Afro House · music</li><li>Sláger Rádió -Slager FM Sepsiszentgyörgy/Sfântu Gheorghe 105.9 FM · news</li><li>Bistrița FM -Bistrița 92,6 FM · news</li><li>Activ România · music</li><li>Stil România -Radio Stil Dance · music</li><li>Baraka radio · music</li><li>Deep House Energy · music</li><li>Trecător România · music</li><li>Clasic Radio_Christmas -București · music</li><li>Love Marilena Galați · music</li><li>SpaceFM Romania -SpaceFM Dance · music</li><li>Aripi Spre Cer Instrumental · music</li><li>Clasic Radio_Rock -București · music</li><li>Clasic Radio_Soundtrack -București · music</li><li>FMV FIT Radio Focus · music</li><li>Smile FM Romania -Călărași-Oltenița · music</li><li>Free FM Rock București · music</li><li>Kiss &amp; Chill · music</li><li>Radio AS fm petrecere -Buzău · music</li><li>Supravibe Radio · music</li><li>Radio Maria Romania -Oradea 102,2 FM · music</li><li>Nicecream.fm BLUE · music</li><li>StarFmRomania2022 · music</li><li>Rock Fm Blues · music</li><li>Capital FM - Dance · music</li><li>Radio Teatru Radiofonic România · music</li><li>Groove Calarasi Int. -Călărași · music</li><li>Radio Stres Romania -Călărași · music</li><li>Xtend Radio · music</li><li>Vocea Speranței · music</li><li>Vocea Credinței · music</li><li>VIVA FM - Viva Deep Music · music</li><li>Radio Liberty Dance -București · music</li><li>Radio Goldies · music</li><li>PlayRadio Urban · music</li><li>VIP România · music</li><li>Vibe FM România · music</li><li>SoundVibe Radio · music</li><li>Radio Valori Românești -Cluj Napoca · music</li><li>Radio Killer Câmpia Turzii · music</li><li>Clasic Radio_60 -București · music</li><li>Clasic Radio_80 -București · music</li><li>Radio Noise XMAS · music</li><li>Clasic Radio_Beethoven -București · music</li><li>Radio Folclor Buzau · music</li><li>Clasic Radio_Greek Music -București · music</li><li>Clasic Radio_Jazz -București · music</li><li>Power FM Romania · news</li><li>SpaceFM Romania -SpaceFM Deluxe · music</li><li>Radio Noise Eurodance · music</li><li>Radio Noise Opera · music</li><li>Space Fm Dance · music</li><li>Clasic Radio_Smooth -București · music</li><li>Clasic Radio_Strauss -București · music</li><li>Clasic Radio_Top40 -București · music</li><li>FMV FIT Radio Urban · music</li><li>Après Mer Radio · music</li><li>FMV FIT Radio High Energy · sports</li><li>Club Radio · music</li></ul></div><!--/prerender--></div>
 
 <div class="player" id="player" aria-live="polite">
   <div class="in">
@@ -557,9 +588,49 @@ function ago(ms) {
 }
 ICON.news = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 9v11"/></svg>';
 const newsRow = (h) => `<a class="nrow" href="${esc(h.url)}" target="_blank" rel="noopener noreferrer"><span class="ni">${ICON.news}</span><span class="nt"><b>${esc(h.title)}</b><small>${esc(h.source || '')}${h.publishedAtEpochMillis ? ' · ' + ago(h.publishedAtEpochMillis) : ''}</small></span></a>`;
-const tile = (s, size) => `<button type="button" class="tile${current && current.id === s.id ? ' on' : ''}" data-id="${esc(s.id)}" data-size="${size}" style="--s:${size}">${logoHtml(s)}<b>${esc(s.name)}</b></button>`;
+const badge = (s) => s.country ? `<img class="fb" src="${flagUrl(s.country)}" alt="" width="24" height="24" loading="lazy">` : '';
+const tile = (s, size) => `<button type="button" class="tile${current && current.id === s.id ? ' on' : ''}" data-id="${esc(s.id)}" data-size="${size}" style="--s:${size}"><span class="tlogo" style="--s:${size}">${logoHtml(s)}${badge(s)}</span><b>${esc(s.name)}</b></button>`;
 const slot = (s) => `<button type="button" class="slot${current && current.id === s.id ? ' on' : ''}" data-id="${esc(s.id)}">${logoHtml(s)}<b>${esc(s.name)}</b>${ICON.play}</button>`;
 const yourCountry = (code) => `<a class="yourc" data-code="${code}" href="${slugOf(code)}/"><img class="flag" src="${flagUrl(code)}" alt="" width="56" height="56"><span class="tx"><small>Your country</small><b>${esc(countryName(code))}</b><em>Radio and news</em></span><span class="go">Open</span></a>`;
+
+let myCountry = load('radio.country', null);
+const wide = () => matchMedia('(min-width: 900px)').matches;
+
+/** On wide screens the details pane is never empty: it opens on the last played station, else the country's top one (not started). */
+function paneStation(fallback) {
+  if (current || !wide()) return;
+  const st = recent[0] || fallback;
+  if (!st) return;
+  current = st;
+  computeNeighbors(st);
+  renderPv();
+}
+
+const CHEV_DOWN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
+function openCountrySheet(onPick) {
+  let box = $('csheet');
+  if (!box) { box = document.createElement('div'); box.id = 'csheet'; box.className = 'csheet'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Choose a country'); document.body.appendChild(box); }
+  const list = COUNTRIES.map((c) => ({ code: c.code, name: countryName(c.code), n: (app(c.code) || {}).stations })).sort((a, b) => a.name.localeCompare(b.name));
+  box.innerHTML = '<div class="card"><h3>Choose a country</h3><input class="csearch" type="search" placeholder="Search countries" autocomplete="off" aria-label="Search countries"><div class="clist"></div></div>';
+  const q = box.querySelector('.csearch');
+  const out = box.querySelector('.clist');
+  const draw = () => {
+    const t = q.value.trim().toLowerCase();
+    const m = list.filter((c) => !t || c.name.toLowerCase().includes(t) || c.code.toLowerCase() === t);
+    out.innerHTML = m.map((c) => `<button type="button" class="crow${c.code === myCountry ? ' on' : ''}" data-code="${c.code}"><img src="${flagUrl(c.code)}" alt="" loading="lazy" width="34" height="34"><b>${esc(c.name)}</b><small>${c.n ?? ''}</small></button>`).join('') || '<div class="empty">No country found.</div>';
+  };
+  const close = () => { box.classList.remove('show'); document.removeEventListener('keydown', onKey); };
+  const onKey = (e) => { if (e.key === 'Escape') close(); };
+  box.onclick = (e) => {
+    const r = e.target.closest('.crow');
+    if (r) { close(); onPick(r.dataset.code); } else if (e.target === box) close();
+  };
+  document.addEventListener('keydown', onKey);
+  q.addEventListener('input', draw);
+  draw();
+  box.classList.add('show');
+  q.focus();
+}
 
 async function renderHome() {
   route = { code: null };
@@ -568,63 +639,69 @@ async function renderHome() {
   view.innerHTML = `
     <div class="top">${LOGO}<h1>TUNO</h1><a class="iconbtn about-btn" href="about.html" aria-label="About TUNO"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5.5M12 7.6v.1"/></svg></a></div>
     <div class="fixed">${supportHtml()}
-      <div class="search">${ICON.search}<input id="q" type="search" placeholder="Search a country or station" autocomplete="off" aria-label="Search a country or station"></div></div>
+      <div class="search merged"><button type="button" class="cchip" id="cchip" aria-label="Choose a country"></button><span class="sdiv"></span><input id="q" type="search" placeholder="Search stations or countries" autocomplete="off" aria-label="Search stations or countries"></div></div>
     <div id="home-lists"><div class="empty">Loading…</div></div>
     <footer><span>© aXar</span><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="https://axarapps.github.io/games/">Games</a><a href="mailto:akarafilovski@gmail.com">Contact</a></footer>`;
   wireSupport();
   await Promise.all([getIndex(), getCountries()]);
   if (route.code !== null) return;   // the user already moved on while this loaded
-  const mine = await detectCountry();
+  let mine = myCountry || await detectCountry();
   if (route.code !== null) return;
+  myCountry = mine;
   let starters = [];
   let startersLoaded = false;
-  getCountry(mine).then((l) => {
-    starters = l.filter((st) => st.stream.url.startsWith('https:')).slice(0, 6);
-  }).catch(() => {}).finally(() => { startersLoaded = true; if (route.code === null && homeDraw) homeDraw(); });
+  const chip = $('cchip');
+  const drawChip = () => { chip.innerHTML = `<img src="${flagUrl(mine)}" alt="" width="30" height="30">${CHEV_DOWN}`; chip.title = countryName(mine); };
+  const loadStarters = () => {
+    startersLoaded = false;
+    const code = mine;
+    getCountry(code).then((l) => {
+      if (code !== mine) return;
+      starters = l.filter((st) => st.stream.url.startsWith('https:')).slice(0, 8);
+      paneStation(starters[0]);
+    }).catch(() => { starters = []; }).finally(() => { if (code === mine) { startersLoaded = true; if (route.code === null && homeDraw) homeDraw(); } });
+  };
+  drawChip();
+  loadStarters();
+  chip.addEventListener('click', () => openCountrySheet((code) => {
+    mine = code; myCountry = code; save('radio.country', code);
+    drawChip(); loadStarters(); draw();
+  }));
   const q = $('q');
   const list = COUNTRIES.map((c) => app(c.code)).sort((a, b) => a.name.localeCompare(b.name));
   const card = (a) => `<a class="app" data-code="${a.code}" href="${slugOf(a.code)}/" style="--a:${a.accent}">
         <img class="flag" src="${flagUrl(a.code)}" alt="" loading="lazy" width="44" height="44"><b>${esc(a.name.replace(/^Radio /, ''))}</b><small>${a.stations}</small></a>`;
   const draw = () => {
     const term = q.value.trim().toLowerCase();
-    const match = (a) => !term || a.name.toLowerCase().includes(term) || countryName(a.code).toLowerCase().includes(term) || a.code.toLowerCase() === term;
-    const m = list.filter(match);
-    const rec = recent.filter((r) => !isFav(r.id)).slice(0, 8);
-    const returning = favs.length > 0 || recent.length > 0 || recentCountries.length > 0;
+    const match = (a) => a.name.toLowerCase().includes(term) || countryName(a.code).toLowerCase().includes(term) || a.code.toLowerCase() === term;
+    const rec = recent.filter((r) => !isFav(r.id)).slice(0, 10);
     const sk = '<div class="skslots">' + '<div class="shim"></div>'.repeat(6) + '</div>';
-    const start = !recent.length && (starters.length || !startersLoaded) ? `<div class="label">Start listening</div>` + (starters.length ? `<div class="slots">${starters.map(slot).join('')}</div>` : sk) : '';
     let html = '';
     if (!term) {
-      if (!returning) html += yourCountry(mine) + start;
-      html += `<div class="label">Favorites</div>`;
-      html += favs.length ? `<div class="tiles">${favs.map((f) => tile(f, 84)).join('')}</div>`
-        : returning ? '' : `<div class="favempty"><span>${ICON.star}</span><p>Your favorite stations will be here.<br>Tap the star next to a station to add it.</p></div>`;
-      if (returning && !favs.length) html = html.replace('<div class="label">Favorites</div>', '');
-      if (rec.length) html += `<div class="label">Recent</div><div class="tiles">${rec.map((r) => tile(r, 72)).join('')}</div>`;
-      // discovery (start listening, news) steps aside once you have played something and have your own content
-      const discovery = !(recent.length > 0 && (favs.length > 0 || rec.length > 0));
-      if (returning && discovery) html += start + '<div id="home-news"><div class="label">News</div>' + '<div class="sknews"><div class="shim"></div><div><div class="shim"></div><div class="shim"></div></div></div>'.repeat(2) + '</div>';
+      if (favs.length) html += `<div class="label">Favorites<small>all countries</small></div><div class="tiles">${favs.map((f) => tile(f, 84)).join('')}</div>`;
+      if (rec.length) html += `<div class="label">Recently played</div><div class="tiles">${rec.map((r) => tile(r, 72)).join('')}</div>`;
+      html += `<div class="labrow"><div class="label">Radio in ${esc(countryName(mine))}</div><a href="${slugOf(mine)}/" data-code="${mine}">See all</a></div>`;
+      html += starters.length ? `<div class="slots">${starters.map(slot).join('')}</div>` : startersLoaded ? '<div class="empty">No stations for this country yet.</div>' : sk;
+      html += '<div id="home-news"></div>';
+      if (TUNO.live) html += tunoCard();
+    } else {
+      const m = list.filter(match);
+      if (m.length) html += '<div class="label">Countries</div><div class="apps">' + m.map(card).join('') + '</div>';
     }
-    if (m.length) {
-      if (term) html += '<div class="label">Countries</div>';
-      else html += `<button type="button" class="label fold${countriesOpen ? ' open' : ''}" data-toggle="countries" aria-expanded="${countriesOpen}">Countries<span>${m.length}</span>${ICON.chev}</button>`;
-      if (term || countriesOpen) html += `<div class="apps">${m.map(card).join('')}</div>`;
-      else {
-        const quick = [...new Set([mine, ...recentCountries])].slice(0, 6).map((c) => list.find((x) => x.code === c)).filter(Boolean);
-        html += `<div class="quick">${quick.map(card).join('')}</div>`;
-      }
-    }
-    if (!term && TUNO.live) html += tunoCard();
     let hits = [];
     if (term.length >= 2) {
       hits = searchStations(term);
       const loading = prefetchState.done < prefetchState.total;
-      html += `<div class="label">Stations</div>` + (hits.length ? `<div class="list">${hits.map(stationRow).join('')}</div>` : `<div class="empty">${loading ? 'Searching…' : 'No station found.'}</div>`);
+      const mineHits = hits.filter((h) => h.country === mine);
+      const otherHits = hits.filter((h) => h.country !== mine);
+      if (mineHits.length) html += `<div class="label">In ${esc(countryName(mine))}</div><div class="list">${mineHits.map(stationRow).join('')}</div>`;
+      if (otherHits.length) html += `<div class="label">Other countries</div><div class="list">${otherHits.map(stationRow).join('')}</div>`;
+      if (!hits.length) html += `<div class="label">Stations</div><div class="empty">${loading ? 'Searching…' : 'No station found.'}</div>`;
       if (loading && hits.length) html += `<p class="note" style="text-align:center">Still searching: ${prefetchState.done} of ${prefetchState.total} countries</p>`;
     }
     $('home-lists').innerHTML = html || '<div class="empty">Nothing found.</div>';
     shown = hits.concat(favs, rec, recent, starters);
-    if (!term && returning) getNews(mine).then((n) => {
+    if (!term) getNews(mine).then((n) => {
       const box = $('home-news');
       if (box && route.code === null) box.innerHTML = n.length ? '<div class="label">News</div>' + n.slice(0, 2).map(newsRow).join('') : '';
     });
@@ -633,6 +710,7 @@ async function renderHome() {
   q.addEventListener('input', () => { if (q.value.trim().length >= 2) prefetchAll(() => { if (q.isConnected && q.value.trim().length >= 2) draw(); }); draw(); });
   q.addEventListener('focus', () => prefetchAll(() => { if (q.isConnected && q.value.trim().length >= 2) draw(); }), { once: true });
   draw();
+  paneStation(null);
   window.scrollTo(0, 0);
 }
 
@@ -660,6 +738,7 @@ async function renderCountry(code) {
   // Browsers block old http streams on a secure page, so only https stations are listed here (all of them play in the apps).
   const appOnly = stations.filter((s) => !s.stream.url.startsWith('https:')).length;
   stations = stations.filter((s) => s.stream.url.startsWith('https:'));
+  paneStation(stations[0]);
   const cats = ['all', 'fav', ...Object.keys(CATEGORY).filter((k) => stations.some((s) => s.category === k))];
   function radioTab() {
   $('ctab').innerHTML = `<div class="search">${ICON.search}<input id="q" type="search" placeholder="Search stations" autocomplete="off" aria-label="Search stations" value="${esc(listState.q)}"></div><div class="chips" id="chips"></div><div id="stations"></div>`;

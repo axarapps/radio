@@ -11,8 +11,8 @@
 })();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Radio France: listen to 162 live stations online | TUNO</title>
-<meta name="description" content="Listen to 162 live radio stations from France online, free and without ads. Music, news, talk and sports: search, tap and play.">
+<title>Radio France: listen to 178 live stations online | TUNO</title>
+<meta name="description" content="Listen to 178 live radio stations from France online, free and without ads. Music, news, talk and sports: search, tap and play.">
 <meta name="theme-color" content="#0A1020">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="canonical" href="https://axarapps.github.io/radio/france/">
@@ -22,8 +22,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="TUNO">
-<meta property="og:title" content="Radio France: listen to 162 live stations online | TUNO">
-<meta property="og:description" content="Listen to 162 live radio stations from France online, free and without ads. Music, news, talk and sports: search, tap and play.">
+<meta property="og:title" content="Radio France: listen to 178 live stations online | TUNO">
+<meta property="og:description" content="Listen to 178 live radio stations from France online, free and without ads. Music, news, talk and sports: search, tap and play.">
 <meta property="og:image" content="https://axarapps.github.io/radio/icons/og.png">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://axarapps.github.io/radio/france/">
@@ -299,12 +299,13 @@
   .pempty b { font: 700 20px 'Sora', sans-serif; color: var(--text); }
   .pempty .tmark { transform: scale(2.4); margin: 0 0 10px; }
   @media (min-width: 900px) {
-    .wrap { max-width: none; margin: 0; width: 56%; }
-    .pview { left: 56%; z-index: 5; transform: none; visibility: visible; border-left: 1px solid var(--border); background: transparent; }
+    .wrap { max-width: none; margin: 0; width: 54%; }
+    .pview { left: 54%; z-index: 5; transform: none; visibility: visible; border-left: 1px solid var(--border); background: transparent; }
     .player { display: none !important; }
     body:has(#player.show) .wrap { padding-bottom: calc(20px + env(safe-area-inset-bottom)); }
     .pv-back { display: none !important; }
-    .pbgfade { background: linear-gradient(rgba(10,16,32,.5), rgba(10,16,32,.92)); }
+    /* the details pane continues the page background, like the tablet app (no blurred cover) */
+    .pbgimg, .pbgfade { display: none; }
   }
   @media (min-width: 600px) and (max-width: 899px) and (orientation: portrait) {
     /* portrait tablet: the list on top, the player as a strip at the bottom (cover on the left) */
@@ -322,6 +323,36 @@
     .pvlogo .tmark { transform: scale(1.3); }
     .pempty { grid-column: 1 / 3; }
   }
+  /* merged home: the search bar starts with the country chip */
+  .search.merged { display: flex; align-items: center; height: 50px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); padding: 0 6px; }
+  .search.merged:focus-within { border-color: var(--accent); }
+  .search.merged input { flex: 1; min-width: 0; height: 100%; border: 0; border-radius: 0; background: transparent; padding: 0 16px 0 12px; outline: 0; }
+  .cchip { all: unset; cursor: pointer; display: flex; align-items: center; gap: 6px; height: 38px; padding: 0 8px 0 4px; border-radius: 999px; background: var(--chip); flex: none; }
+  .cchip img { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; }
+  .cchip svg { position: static; width: 16px; height: 16px; color: var(--muted); }
+  .cchip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .sdiv { width: 1px; height: 24px; background: var(--border); margin-left: 8px; flex: none; }
+  .tlogo { position: relative; display: block; width: calc(var(--s) * 1px); height: calc(var(--s) * 1px); }
+  .tlogo .logo { width: 100%; height: 100%; }
+  .tlogo .fb { position: absolute; top: -4px; right: -4px; width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--bg); object-fit: cover; background: var(--tile); }
+  .label small { text-transform: none; letter-spacing: 0; font-weight: 600; color: var(--dim); margin-left: 8px; }
+  .labrow { display: flex; align-items: baseline; justify-content: space-between; }
+  .labrow .label small { text-transform: none; letter-spacing: 0; font-weight: 600; color: var(--dim); margin-left: 8px; }
+  .labrow a { color: var(--accent); font: 700 14px 'Figtree', sans-serif; text-decoration: none; margin-top: 22px; }
+  .csheet { position: fixed; inset: 0; z-index: 60; display: none; background: rgba(5,8,18,.62); }
+  .csheet.show { display: flex; align-items: flex-end; justify-content: center; }
+  .csheet .card { width: 100%; max-width: 560px; max-height: 86vh; display: flex; flex-direction: column; background: var(--bg); border: 1px solid var(--border); border-radius: 28px 28px 0 0; padding: 18px 16px 0; }
+  .csheet h3 { margin: 0 0 12px; font-size: 20px; }
+  .csheet .csearch { height: 46px; width: 100%; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text); padding: 0 16px; font: inherit; outline: 0; margin-bottom: 8px; }
+  .csheet .csearch:focus { border-color: var(--accent); }
+  .csheet .clist { overflow-y: auto; margin: 0 -8px; padding: 0 8px 16px; }
+  .crow { all: unset; cursor: pointer; display: flex; align-items: center; gap: 12px; width: 100%; box-sizing: border-box; padding: 9px 8px; border-radius: 14px; }
+  .crow:hover, .crow:focus-visible { background: var(--chip); }
+  .crow img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; flex: none; }
+  .crow b { flex: 1; font-weight: 700; }
+  .crow small { color: var(--dim); }
+  .crow.on b { color: var(--accent); }
+  @media (min-width: 600px) { .csheet.show { align-items: center; } .csheet .card { border-radius: 28px; max-height: 80vh; } }
   .btn.play { display: flex; align-items: center; justify-content: center; gap: 8px; background: var(--chip); }
   .btn.play svg { width: 18px; height: 18px; flex: none; }
   .shim { background: linear-gradient(90deg, rgba(255,255,255,.06), rgba(255,255,255,.15), rgba(255,255,255,.06)); background-size: 200% 100%; animation: shim 1.3s linear infinite; border-radius: 14px; }
@@ -334,11 +365,11 @@
   .toast.show { opacity: 1; }
   @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TUNO", "item": "https://axarapps.github.io/radio/"}, {"@type": "ListItem", "position": 2, "name": "Radio France", "item": "https://axarapps.github.io/radio/france/"}]}, {"@type": "ItemList", "name": "Radio stations in France", "numberOfItems": 100, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "RTL"}, {"@type": "ListItem", "position": 2, "name": "RMC FR"}, {"@type": "ListItem", "position": 3, "name": "Europe 1"}, {"@type": "ListItem", "position": 4, "name": "France Inter"}, {"@type": "ListItem", "position": 5, "name": "Nostalgie HQ"}, {"@type": "ListItem", "position": 6, "name": "Nrj Hits"}, {"@type": "ListItem", "position": 7, "name": "Chérie FM"}, {"@type": "ListItem", "position": 8, "name": "Rire et Chansons"}, {"@type": "ListItem", "position": 9, "name": "NRJ Paris"}, {"@type": "ListItem", "position": 10, "name": "RMC"}, {"@type": "ListItem", "position": 11, "name": "EuroDance 90 radio"}, {"@type": "ListItem", "position": 12, "name": "RFI-Chinese"}, {"@type": "ListItem", "position": 13, "name": "Radio Classique"}, {"@type": "ListItem", "position": 14, "name": "Sud Radio"}, {"@type": "ListItem", "position": 15, "name": "Rire et Chansons Sketches"}, {"@type": "ListItem", "position": 16, "name": "Skyrock Klassics"}, {"@type": "ListItem", "position": 17, "name": "RFM POP-ROCK"}, {"@type": "ListItem", "position": 18, "name": "RMC Info Talk Sport"}, {"@type": "ListItem", "position": 19, "name": "OUI FM"}, {"@type": "ListItem", "position": 20, "name": "FM 80 FUNKY MUSIC"}, {"@type": "ListItem", "position": 21, "name": "FG Classics"}, {"@type": "ListItem", "position": 22, "name": "Radio Nostalgie France"}, {"@type": "ListItem", "position": 23, "name": "Yumi Co. Radio"}, {"@type": "ListItem", "position": 24, "name": "BFM radio"}, {"@type": "ListItem", "position": 25, "name": "Radio Orient"}, {"@type": "ListItem", "position": 26, "name": "Nostalgie 80 90"}, {"@type": "ListItem", "position": 27, "name": "FIP (no pub)"}, {"@type": "ListItem", "position": 28, "name": "Made in 80"}, {"@type": "ListItem", "position": 29, "name": "Génération JUL"}, {"@type": "ListItem", "position": 30, "name": "Le Bon Mix Radio 97.9"}, {"@type": "ListItem", "position": 31, "name": "Nostalgie Dance 90"}, {"@type": "ListItem", "position": 32, "name": "Rire et Chansons Canulars"}, {"@type": "ListItem", "position": 33, "name": "Nostalgie Disco Fever"}, {"@type": "ListItem", "position": 34, "name": "RTL 100% 80"}, {"@type": "ListItem", "position": 35, "name": "NRJ Nouveaux Hits 2026"}, {"@type": "ListItem", "position": 36, "name": "Radio La Belle Aventure"}, {"@type": "ListItem", "position": 37, "name": "Générations 90"}, {"@type": "ListItem", "position": 38, "name": "Radio Courtoisie"}, {"@type": "ListItem", "position": 39, "name": "Radio Contact"}, {"@type": "ListItem", "position": 40, "name": "GENERATION SOUL DISCO FUNK RADIO"}, {"@type": "ListItem", "position": 41, "name": "ICI 100% Chanson française"}, {"@type": "ListItem", "position": 42, "name": "RCI Martinique"}, {"@type": "ListItem", "position": 43, "name": "NRJ Clermont"}, {"@type": "ListItem", "position": 44, "name": "NRJ Hits Remix"}, {"@type": "ListItem", "position": 45, "name": "Alternative Radio"}, {"@type": "ListItem", "position": 46, "name": "Nostalgie Légendes"}, {"@type": "ListItem", "position": 47, "name": "Chérie FM 2000"}, {"@type": "ListItem", "position": 48, "name": "Skyrock 100% FRANÇAIS"}, {"@type": "ListItem", "position": 49, "name": "Hotmix 80"}, {"@type": "ListItem", "position": 50, "name": "Hits 1"}, {"@type": "ListItem", "position": 51, "name": "Music Radio"}, {"@type": "ListItem", "position": 52, "name": "France Bleu Provence"}, {"@type": "ListItem", "position": 53, "name": "Nostalgie  Les Plus Gramds Slow"}, {"@type": "ListItem", "position": 54, "name": "Nostalgie Funk"}, {"@type": "ListItem", "position": 55, "name": "Nostalgie"}, {"@type": "ListItem", "position": 56, "name": "ADO - Hip Hop & R'n'B"}, {"@type": "ListItem", "position": 57, "name": "RTL France"}, {"@type": "ListItem", "position": 58, "name": "FREQUENCE 3 - DANCE FLAC [Powered by IKOULA] - M2 Club"}, {"@type": "ListItem", "position": 59, "name": "Monte Carlo Doualiya"}, {"@type": "ListItem", "position": 60, "name": "Toulouse FM"}, {"@type": "ListItem", "position": 61, "name": "Djam Radio - Flac 1411 Kbps"}, {"@type": "ListItem", "position": 62, "name": "OUI FM CLASSIC ROCK"}, {"@type": "ListItem", "position": 63, "name": "Radio FG Underground"}, {"@type": "ListItem", "position": 64, "name": "Algorythme Drum & Bass"}, {"@type": "ListItem", "position": 65, "name": "RCF"}, {"@type": "ListItem", "position": 66, "name": "Radio 50/50"}, {"@type": "ListItem", "position": 67, "name": "Nostalgie 60 70"}, {"@type": "ListItem", "position": 68, "name": "NRJ Gangsta Rap"}, {"@type": "ListItem", "position": 69, "name": "FIP Pop"}, {"@type": "ListItem", "position": 70, "name": "Sunshine Radio"}, {"@type": "ListItem", "position": 71, "name": "NRJ Zouk"}, {"@type": "ListItem", "position": 72, "name": "🕺Générations RAP U.S Gold"}, {"@type": "ListItem", "position": 73, "name": "Radio Heavy Metal"}, {"@type": "ListItem", "position": 74, "name": "OceaneFM"}, {"@type": "ListItem", "position": 75, "name": "Record Goa Psy"}, {"@type": "ListItem", "position": 76, "name": "NRJ Hardstyle"}, {"@type": "ListItem", "position": 77, "name": "Cinemix"}, {"@type": "ListItem", "position": 78, "name": "badradio 24/7 OG Phonk, Memphis, Houston, Trap & Trill"}, {"@type": "ListItem", "position": 79, "name": "Frequence 3 Gold FLAC"}, {"@type": "ListItem", "position": 80, "name": "MARSANARYAS"}, {"@type": "ListItem", "position": 81, "name": "France Culture (sans pub)"}, {"@type": "ListItem", "position": 82, "name": "ma"}, {"@type": "ListItem", "position": 83, "name": "Radio Espérance"}, {"@type": "ListItem", "position": 84, "name": "Fip Cultes"}, {"@type": "ListItem", "position": 85, "name": "ICI NORD"}, {"@type": "ListItem", "position": 86, "name": "France Bleu Alsace"}, {"@type": "ListItem", "position": 87, "name": "Nostalgie Italo Disco"}, {"@type": "ListItem", "position": 88, "name": "Radio Espérance Grégorien"}, {"@type": "ListItem", "position": 89, "name": "Chérie FM Best-Of 2000"}, {"@type": "ListItem", "position": 90, "name": "Djam Radio - AAC192LC"}, {"@type": "ListItem", "position": 91, "name": "📻 Reccord Techno"}, {"@type": "ListItem", "position": 92, "name": "radio brume"}, {"@type": "ListItem", "position": 93, "name": "Nova HipHop"}, {"@type": "ListItem", "position": 94, "name": "ABC Lounge France"}, {"@type": "ListItem", "position": 95, "name": "Le Bon Mix HiFi Flac 1411 Kbps"}, {"@type": "ListItem", "position": 96, "name": "NRJ POP"}, {"@type": "ListItem", "position": 97, "name": "Écoutez Mon petit France Inter"}, {"@type": "ListItem", "position": 98, "name": "ISEKOI Radio | Chill Zone"}, {"@type": "ListItem", "position": 99, "name": "Hotmix Rap Francais"}, {"@type": "ListItem", "position": 100, "name": "NRJ Hits 2010'"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TUNO", "item": "https://axarapps.github.io/radio/"}, {"@type": "ListItem", "position": 2, "name": "Radio France", "item": "https://axarapps.github.io/radio/france/"}]}, {"@type": "ItemList", "name": "Radio stations in France", "numberOfItems": 100, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Nostalgie HQ"}, {"@type": "ListItem", "position": 2, "name": "Nrj Hits"}, {"@type": "ListItem", "position": 3, "name": "RFI-Chinese"}, {"@type": "ListItem", "position": 4, "name": "Rire et Chansons Sketches"}, {"@type": "ListItem", "position": 5, "name": "Nostalgie 80 90"}, {"@type": "ListItem", "position": 6, "name": "Skyrock Klassics"}, {"@type": "ListItem", "position": 7, "name": "RFM POP-ROCK"}, {"@type": "ListItem", "position": 8, "name": "NRJ Paris"}, {"@type": "ListItem", "position": 9, "name": "Radio Orient"}, {"@type": "ListItem", "position": 10, "name": "BFM Radio (128.mp3)"}, {"@type": "ListItem", "position": 11, "name": "FG Classics"}, {"@type": "ListItem", "position": 12, "name": "Le Bon Mix HiFi Flac 1411 Kbps"}, {"@type": "ListItem", "position": 13, "name": "Nostalgie Légendes"}, {"@type": "ListItem", "position": 14, "name": "Alternative Radio"}, {"@type": "ListItem", "position": 15, "name": "Nostalgie Disco Fever"}, {"@type": "ListItem", "position": 16, "name": "FREQUENCE 3 - DANCE FLAC [Powered by IKOULA] - M2 Club"}, {"@type": "ListItem", "position": 17, "name": "Rire et Chansons Canulars"}, {"@type": "ListItem", "position": 18, "name": "Frequence 3 Gold FLAC"}, {"@type": "ListItem", "position": 19, "name": "Slow English FM"}, {"@type": "ListItem", "position": 20, "name": "ICI NORD"}, {"@type": "ListItem", "position": 21, "name": "Skyrock 100% FRANÇAIS"}, {"@type": "ListItem", "position": 22, "name": "Fip Cultes"}, {"@type": "ListItem", "position": 23, "name": "Rire & Chansons Paris"}, {"@type": "ListItem", "position": 24, "name": "* Meme dans les orties *"}, {"@type": "ListItem", "position": 25, "name": "Radio La Belle Aventure"}, {"@type": "ListItem", "position": 26, "name": "Radio FG Underground"}, {"@type": "ListItem", "position": 27, "name": "RFM 100% Français"}, {"@type": "ListItem", "position": 28, "name": "FIP Metal"}, {"@type": "ListItem", "position": 29, "name": "Génération JUL"}, {"@type": "ListItem", "position": 30, "name": "NRJ Dance"}, {"@type": "ListItem", "position": 31, "name": "Algorythme Drum & Bass"}, {"@type": "ListItem", "position": 32, "name": "Alouette"}, {"@type": "ListItem", "position": 33, "name": "Radio Contact"}, {"@type": "ListItem", "position": 34, "name": "OUI FM ROCK 90's"}, {"@type": "ListItem", "position": 35, "name": "France Bleu Provence"}, {"@type": "ListItem", "position": 36, "name": "Fréquence 3+ Ultra Tubes de Noël"}, {"@type": "ListItem", "position": 37, "name": "Chérie FM 2000"}, {"@type": "ListItem", "position": 38, "name": "La radio du père noël"}, {"@type": "ListItem", "position": 39, "name": "Kurd1 Radyo"}, {"@type": "ListItem", "position": 40, "name": "ISEKOI Radio | Chill Zone"}, {"@type": "ListItem", "position": 41, "name": "Melody Vintage Radio"}, {"@type": "ListItem", "position": 42, "name": "Nostalgie Dance 90"}, {"@type": "ListItem", "position": 43, "name": "Radio Heavy Metal"}, {"@type": "ListItem", "position": 44, "name": "Chante France 70's"}, {"@type": "ListItem", "position": 45, "name": "OUI FM BLUES'N'ROCK"}, {"@type": "ListItem", "position": 46, "name": "Jazzradio.fr Jazz & Classique"}, {"@type": "ListItem", "position": 47, "name": "RCF"}, {"@type": "ListItem", "position": 48, "name": "Nostalgie Best Of 70 80 90"}, {"@type": "ListItem", "position": 49, "name": "Le New Djam Flac"}, {"@type": "ListItem", "position": 50, "name": "Hotmix Christmas"}, {"@type": "ListItem", "position": 51, "name": "MC doualiya"}, {"@type": "ListItem", "position": 52, "name": "RFI Russia"}, {"@type": "ListItem", "position": 53, "name": "Skyrock Hits"}, {"@type": "ListItem", "position": 54, "name": "Galaxie Radio"}, {"@type": "ListItem", "position": 55, "name": "ISEKOI Radio | Non-Stop Ambient"}, {"@type": "ListItem", "position": 56, "name": "NRJ Clermont"}, {"@type": "ListItem", "position": 57, "name": "Fréquence 3 Urban FLAC"}, {"@type": "ListItem", "position": 58, "name": "IA Music & News - Chinese"}, {"@type": "ListItem", "position": 59, "name": "Crooner Radio"}, {"@type": "ListItem", "position": 60, "name": "Radio Notre Dame (lower bitrate)"}, {"@type": "ListItem", "position": 61, "name": "Radio 50/50"}, {"@type": "ListItem", "position": 62, "name": "Radio Alfa France"}, {"@type": "ListItem", "position": 63, "name": "Chaos Radio"}, {"@type": "ListItem", "position": 64, "name": "OUI FM ROCK 80's"}, {"@type": "ListItem", "position": 65, "name": "RADIO NOËL"}, {"@type": "ListItem", "position": 66, "name": "Rire & Chansons Nouvelle Génération"}, {"@type": "ListItem", "position": 67, "name": "Nostalgie Italo Disco"}, {"@type": "ListItem", "position": 68, "name": "OUI FM REGGAE"}, {"@type": "ListItem", "position": 69, "name": "Radio Espérance Parole de Dieu"}, {"@type": "ListItem", "position": 70, "name": "🕺 Générations Dancehall"}, {"@type": "ListItem", "position": 71, "name": "OUI FM ROCK 70's"}, {"@type": "ListItem", "position": 72, "name": "Radio Fg Deep Dance"}, {"@type": "ListItem", "position": 73, "name": "Le Bon Mix - AAC320LC"}, {"@type": "ListItem", "position": 74, "name": "Hotmix Lounge"}, {"@type": "ListItem", "position": 75, "name": "Europe 2 Radio Officiel"}, {"@type": "ListItem", "position": 76, "name": "Yumi Co. Radio"}, {"@type": "ListItem", "position": 77, "name": "NRJ LINKIN PARK"}, {"@type": "ListItem", "position": 78, "name": "OUI FM ALTERNATIF"}, {"@type": "ListItem", "position": 79, "name": "Latina bachata"}, {"@type": "ListItem", "position": 80, "name": "FIP Pop"}, {"@type": "ListItem", "position": 81, "name": "Hotmix Electro Dance"}, {"@type": "ListItem", "position": 82, "name": "ICI 100% Chansons françaises"}, {"@type": "ListItem", "position": 83, "name": "ADO - Hip Hop & R'n'B"}, {"@type": "ListItem", "position": 84, "name": "DIGITAL+"}, {"@type": "ListItem", "position": 85, "name": "Chérie FM Français 2000"}, {"@type": "ListItem", "position": 86, "name": "100% POP - NEW WAVE"}, {"@type": "ListItem", "position": 87, "name": "Le Mellotron"}, {"@type": "ListItem", "position": 88, "name": "Fréquence 3+ 90's Dance"}, {"@type": "ListItem", "position": 89, "name": "Toulouse FM"}, {"@type": "ListItem", "position": 90, "name": "Urban Hit Maroc"}, {"@type": "ListItem", "position": 91, "name": "Fréquence 3 World (Flac)"}, {"@type": "ListItem", "position": 92, "name": "Made in 80"}, {"@type": "ListItem", "position": 93, "name": "RTL 100% FRANCE"}, {"@type": "ListItem", "position": 94, "name": "RCI Guadeloupe"}, {"@type": "ListItem", "position": 95, "name": "Radio Alfa 98.6 FM"}, {"@type": "ListItem", "position": 96, "name": "Radio Choco"}, {"@type": "ListItem", "position": 97, "name": "Frequence 3 FLAC"}, {"@type": "ListItem", "position": 98, "name": "Radio Noel.com"}, {"@type": "ListItem", "position": 99, "name": "RTL 100% Hits"}, {"@type": "ListItem", "position": 100, "name": "MANARADIO"}]}]}</script>
 </head>
 <body>
 <div id="glow" aria-hidden="true"></div>
-<div class="wrap" id="view"><!--prerender--><div class="prerender"><h1>Radio France</h1><p>162 live radio stations from France, free and without ads. <a href="./">All countries</a></p><ul><li>RTL · music</li><li>RMC FR · sports</li><li>Europe 1 · news</li><li>France Inter · music</li><li>Nostalgie HQ · music</li><li>Nrj Hits · music</li><li>Chérie FM · music</li><li>Rire et Chansons · music</li><li>NRJ Paris · music</li><li>RMC · news</li><li>EuroDance 90 radio · music</li><li>RFI-Chinese · music</li><li>Radio Classique · music</li><li>Sud Radio · news</li><li>Rire et Chansons Sketches · music</li><li>Skyrock Klassics · music</li><li>RFM POP-ROCK · music</li><li>RMC Info Talk Sport · news</li><li>OUI FM · music</li><li>FM 80 FUNKY MUSIC · music</li><li>FG Classics · music</li><li>Radio Nostalgie France · music</li><li>Yumi Co. Radio · music</li><li>BFM radio · news</li><li>Radio Orient · news</li><li>Nostalgie 80 90 · music</li><li>FIP (no pub) · music</li><li>Made in 80 · music</li><li>Génération JUL · music</li><li>Le Bon Mix Radio 97.9 · music</li><li>Nostalgie Dance 90 · music</li><li>Rire et Chansons Canulars · music</li><li>Nostalgie Disco Fever · music</li><li>RTL 100% 80 · music</li><li>NRJ Nouveaux Hits 2026 · music</li><li>Radio La Belle Aventure · music</li><li>Générations 90 · music</li><li>Radio Courtoisie · talk</li><li>Radio Contact · music</li><li>GENERATION SOUL DISCO FUNK RADIO · music</li><li>ICI 100% Chanson française · music</li><li>RCI Martinique · news</li><li>NRJ Clermont · music</li><li>NRJ Hits Remix · music</li><li>Alternative Radio · music</li><li>Nostalgie Légendes · music</li><li>Chérie FM 2000 · music</li><li>Skyrock 100% FRANÇAIS · music</li><li>Hotmix 80 · music</li><li>Hits 1 · music</li><li>Music Radio · music</li><li>France Bleu Provence · music</li><li>Nostalgie  Les Plus Gramds Slow · music</li><li>Nostalgie Funk · music</li><li>Nostalgie · music</li><li>ADO - Hip Hop &amp; R&#x27;n&#x27;B · music</li><li>RTL France · music</li><li>FREQUENCE 3 - DANCE FLAC [Powered by IKOULA] - M2 Club · music</li><li>Monte Carlo Doualiya · news</li><li>Toulouse FM · music</li><li>Djam Radio - Flac 1411 Kbps · music</li><li>OUI FM CLASSIC ROCK · music</li><li>Radio FG Underground · music</li><li>Algorythme Drum &amp; Bass · music</li><li>RCF · news</li><li>Radio 50/50 · music</li><li>Nostalgie 60 70 · music</li><li>NRJ Gangsta Rap · music</li><li>FIP Pop · music</li><li>Sunshine Radio · music</li><li>NRJ Zouk · music</li><li>🕺Générations RAP U.S Gold · music</li><li>Radio Heavy Metal · music</li><li>OceaneFM · news</li><li>Record Goa Psy · music</li><li>NRJ Hardstyle · music</li><li>Cinemix · music</li><li>badradio 24/7 OG Phonk, Memphis, Houston, Trap &amp; Trill · music</li><li>Frequence 3 Gold FLAC · music</li><li>MARSANARYAS · talk</li><li>France Culture (sans pub) · music</li><li>ma · music</li><li>Radio Espérance · music</li><li>Fip Cultes · music</li><li>ICI NORD · music</li><li>France Bleu Alsace · music</li><li>Nostalgie Italo Disco · music</li><li>Radio Espérance Grégorien · music</li><li>Chérie FM Best-Of 2000 · music</li><li>Djam Radio - AAC192LC · music</li><li>📻 Reccord Techno · music</li><li>radio brume · music</li><li>Nova HipHop · music</li><li>ABC Lounge France · music</li><li>Le Bon Mix HiFi Flac 1411 Kbps · music</li><li>NRJ POP · music</li><li>Écoutez Mon petit France Inter · music</li><li>ISEKOI Radio | Chill Zone · music</li><li>Hotmix Rap Francais · music</li><li>NRJ Hits 2010&#x27; · music</li><li>GalaxieTek · music</li><li>Radio Alpa · music</li><li>OUI FM ROCK 80&#x27;s · music</li><li>FIP Jazz (Hi-Fi) · music</li><li>Rire &amp; Chansons Les Interdits · music</li><li>PulsRadio Trance · music</li><li>OUI FM REGGAE · music</li><li>Chérie FM Paris · music</li><li>🕺 Générations Dancehall · music</li><li>4U Hard FM · music</li><li>FIP Metal · music</li><li>Nostalgie Funky Collector · music</li><li>Galaxie New Wave · music</li><li>Nostalgie Chansons Françaises · music</li><li>Hotmix R&amp;B · music</li><li>100% POP - NEW WAVE · music</li><li>Pulsradio Dance · music</li><li>NRJ LINKIN PARK · music</li><li>Chérie FM Rap 2000 · music</li><li>Metropolys Lille · music</li><li>OUI FM LES SLOWS DU ROCK · music</li><li>KTO Radio · music</li><li>* Meme dans les orties * · music</li><li>Groove Cabane · music</li><li>100% Grosses Têtes · music</li><li>Galaxie FM 95.30 · music</li><li>Reggae.fr · music</li><li>RCI Guadeloupe · music</li><li>Le Mellotron · music</li><li>ABC Relax · music</li><li>Météo Terrasse Fab · music</li><li>Frequence 3 MP3 128Kbps · music</li><li>ISEKOI Radio · music</li><li>RFM - La Radio Couleur · music</li><li>Fréquence Hit · music</li><li>Nostalgie Best Of 70 80 90 · music</li><li>#1 Splash Jazz · music</li><li>RTL 100% Hits · music</li><li>Nostalgie EuroDance · music</li><li>RFM PARTY 90 · music</li><li>Radio SCOOP - Lyon · music</li><li>OUI FM ALTERNATIF · music</li><li>NRJ Dance 2000 · music</li><li>Radio AC&#x27;S · music</li><li>Chansons oubliees ou presque · music</li><li>Europe 2 Hits · music</li><li>Roots Legacy Radio · music</li><li>Fréquence 3 Dance · music</li><li>Melody Vintage Radio · music</li><li>Energy Classics rap us · music</li></ul></div><!--/prerender--></div>
+<div class="wrap" id="view"><!--prerender--><div class="prerender"><h1>Radio France</h1><p>178 live radio stations from France, free and without ads. <a href="./">All countries</a></p><ul><li>Nostalgie HQ · music</li><li>Nrj Hits · music</li><li>RFI-Chinese · music</li><li>Rire et Chansons Sketches · music</li><li>Nostalgie 80 90 · music</li><li>Skyrock Klassics · music</li><li>RFM POP-ROCK · music</li><li>NRJ Paris · music</li><li>Radio Orient · news</li><li>BFM Radio (128.mp3) · news</li><li>FG Classics · music</li><li>Le Bon Mix HiFi Flac 1411 Kbps · music</li><li>Nostalgie Légendes · music</li><li>Alternative Radio · music</li><li>Nostalgie Disco Fever · music</li><li>FREQUENCE 3 - DANCE FLAC [Powered by IKOULA] - M2 Club · music</li><li>Rire et Chansons Canulars · music</li><li>Frequence 3 Gold FLAC · music</li><li>Slow English FM · news</li><li>ICI NORD · music</li><li>Skyrock 100% FRANÇAIS · music</li><li>Fip Cultes · music</li><li>Rire &amp; Chansons Paris · music</li><li>* Meme dans les orties * · music</li><li>Radio La Belle Aventure · music</li><li>Radio FG Underground · music</li><li>RFM 100% Français · music</li><li>FIP Metal · music</li><li>Génération JUL · music</li><li>NRJ Dance · music</li><li>Algorythme Drum &amp; Bass · music</li><li>Alouette · music</li><li>Radio Contact · music</li><li>OUI FM ROCK 90&#x27;s · music</li><li>France Bleu Provence · music</li><li>Fréquence 3+ Ultra Tubes de Noël · music</li><li>Chérie FM 2000 · music</li><li>La radio du père noël · music</li><li>Kurd1 Radyo · music</li><li>ISEKOI Radio | Chill Zone · music</li><li>Melody Vintage Radio · music</li><li>Nostalgie Dance 90 · music</li><li>Radio Heavy Metal · music</li><li>Chante France 70&#x27;s · music</li><li>OUI FM BLUES&#x27;N&#x27;ROCK · music</li><li>Jazzradio.fr Jazz &amp; Classique · music</li><li>RCF · news</li><li>Nostalgie Best Of 70 80 90 · music</li><li>Le New Djam Flac · music</li><li>Hotmix Christmas · music</li><li>MC doualiya · news</li><li>RFI Russia · news</li><li>Skyrock Hits · music</li><li>Galaxie Radio · music</li><li>ISEKOI Radio | Non-Stop Ambient · music</li><li>NRJ Clermont · music</li><li>Fréquence 3 Urban FLAC · music</li><li>IA Music &amp; News - Chinese · news</li><li>Crooner Radio · music</li><li>Radio Notre Dame (lower bitrate) · talk</li><li>Radio 50/50 · music</li><li>Radio Alfa France · music</li><li>Chaos Radio · music</li><li>OUI FM ROCK 80&#x27;s · music</li><li>RADIO NOËL · music</li><li>Rire &amp; Chansons Nouvelle Génération · music</li><li>Nostalgie Italo Disco · music</li><li>OUI FM REGGAE · music</li><li>Radio Espérance Parole de Dieu · music</li><li>🕺 Générations Dancehall · music</li><li>OUI FM ROCK 70&#x27;s · music</li><li>Radio Fg Deep Dance · music</li><li>Le Bon Mix - AAC320LC · music</li><li>Hotmix Lounge · music</li><li>Europe 2 Radio Officiel · music</li><li>Yumi Co. Radio · music</li><li>NRJ LINKIN PARK · music</li><li>OUI FM ALTERNATIF · music</li><li>Latina bachata · music</li><li>FIP Pop · music</li><li>Hotmix Electro Dance · music</li><li>ICI 100% Chansons françaises · music</li><li>ADO - Hip Hop &amp; R&#x27;n&#x27;B · music</li><li>DIGITAL+ · music</li><li>Chérie FM Français 2000 · music</li><li>100% POP - NEW WAVE · music</li><li>Le Mellotron · music</li><li>Fréquence 3+ 90&#x27;s Dance · music</li><li>Toulouse FM · music</li><li>Urban Hit Maroc · music</li><li>Fréquence 3 World (Flac) · music</li><li>Made in 80 · music</li><li>RTL 100% FRANCE · music</li><li>RCI Guadeloupe · music</li><li>Radio Alfa 98.6 FM · news</li><li>Radio Choco · music</li><li>Frequence 3 FLAC · music</li><li>Radio Noel.com · music</li><li>RTL 100% Hits · music</li><li>MANARADIO · music</li><li>Galaxie FM 95.30 · music</li><li>PulsRadio Lounge · music</li><li>Absolument Classique · music</li><li>Néric Collection · music</li><li>RADIO DANCE années 90 · music</li><li>Hotmix 90 · music</li><li>Jazz Radio Jazz Fusion · music</li><li>NRJ Best-Of Rap Français 2025 · music</li><li>Reggae.fr · music</li><li>Radio Pomme D&#x27;api · music</li><li>Nostalgie Funk &amp; Disco · music</li><li>Nostalgie Funky Collector · music</li><li>WAVE RADIO 89.8 Hossegor · talk</li><li>RFM - La Radio Couleur · music</li><li>BCC Blues Rock Radio · music</li><li>ALOUETTE MAINE ET LOIRE · music</li><li>#1 Splash Jazz · music</li><li>4U Classic Rock · music</li><li>RCA Nantes · music</li><li>Le Bon Mix Dynamic - AAC192LC · music</li><li>Nostalgie Les Plus Grands Slows · music</li><li>Nostalgie Génération 90 · music</li><li>Radio Larzac · music</li><li>RDWA Luc · music</li><li>Tamil Olli · music</li><li>NRJ Dance 2000 · music</li><li>Radio Alsace · news</li><li>100 Chill Radio · music</li><li>Radio Ici &amp; Maintenant · talk</li><li>Bissakou Web Radio · music</li><li>Hotmix 80 · music</li><li>KISS Pop Rock · music</li><li>Christmas hits 1 · music</li><li>France Bleu Alsace · music</li><li>Nostalgie funk · music</li><li>OUI FM ROCK FRANCAIS · music</li><li>Active · music</li><li>📻 Positively Meditation · music</li><li>LA GRANDE MUSIQUE Baroque · music</li><li>France Musique Opéra · music</li><li>RCI Martinique · news</li><li>Prun&#x27; · music</li><li>NRJ Rai · music</li><li>ma · music</li><li>Nostalgie Orange · music</li><li>Music Radio Celtic · music</li><li>Hotmix Country Hits · music</li><li>OUI FM ACOUSTIC · music</li><li>Nostalgie Italia · music</li><li>NRJ 10 000 Hits · music</li></ul></div><!--/prerender--></div>
 
 <div class="player" id="player" aria-live="polite">
   <div class="in">
@@ -557,9 +588,49 @@ function ago(ms) {
 }
 ICON.news = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 9v11"/></svg>';
 const newsRow = (h) => `<a class="nrow" href="${esc(h.url)}" target="_blank" rel="noopener noreferrer"><span class="ni">${ICON.news}</span><span class="nt"><b>${esc(h.title)}</b><small>${esc(h.source || '')}${h.publishedAtEpochMillis ? ' · ' + ago(h.publishedAtEpochMillis) : ''}</small></span></a>`;
-const tile = (s, size) => `<button type="button" class="tile${current && current.id === s.id ? ' on' : ''}" data-id="${esc(s.id)}" data-size="${size}" style="--s:${size}">${logoHtml(s)}<b>${esc(s.name)}</b></button>`;
+const badge = (s) => s.country ? `<img class="fb" src="${flagUrl(s.country)}" alt="" width="24" height="24" loading="lazy">` : '';
+const tile = (s, size) => `<button type="button" class="tile${current && current.id === s.id ? ' on' : ''}" data-id="${esc(s.id)}" data-size="${size}" style="--s:${size}"><span class="tlogo" style="--s:${size}">${logoHtml(s)}${badge(s)}</span><b>${esc(s.name)}</b></button>`;
 const slot = (s) => `<button type="button" class="slot${current && current.id === s.id ? ' on' : ''}" data-id="${esc(s.id)}">${logoHtml(s)}<b>${esc(s.name)}</b>${ICON.play}</button>`;
 const yourCountry = (code) => `<a class="yourc" data-code="${code}" href="${slugOf(code)}/"><img class="flag" src="${flagUrl(code)}" alt="" width="56" height="56"><span class="tx"><small>Your country</small><b>${esc(countryName(code))}</b><em>Radio and news</em></span><span class="go">Open</span></a>`;
+
+let myCountry = load('radio.country', null);
+const wide = () => matchMedia('(min-width: 900px)').matches;
+
+/** On wide screens the details pane is never empty: it opens on the last played station, else the country's top one (not started). */
+function paneStation(fallback) {
+  if (current || !wide()) return;
+  const st = recent[0] || fallback;
+  if (!st) return;
+  current = st;
+  computeNeighbors(st);
+  renderPv();
+}
+
+const CHEV_DOWN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
+function openCountrySheet(onPick) {
+  let box = $('csheet');
+  if (!box) { box = document.createElement('div'); box.id = 'csheet'; box.className = 'csheet'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Choose a country'); document.body.appendChild(box); }
+  const list = COUNTRIES.map((c) => ({ code: c.code, name: countryName(c.code), n: (app(c.code) || {}).stations })).sort((a, b) => a.name.localeCompare(b.name));
+  box.innerHTML = '<div class="card"><h3>Choose a country</h3><input class="csearch" type="search" placeholder="Search countries" autocomplete="off" aria-label="Search countries"><div class="clist"></div></div>';
+  const q = box.querySelector('.csearch');
+  const out = box.querySelector('.clist');
+  const draw = () => {
+    const t = q.value.trim().toLowerCase();
+    const m = list.filter((c) => !t || c.name.toLowerCase().includes(t) || c.code.toLowerCase() === t);
+    out.innerHTML = m.map((c) => `<button type="button" class="crow${c.code === myCountry ? ' on' : ''}" data-code="${c.code}"><img src="${flagUrl(c.code)}" alt="" loading="lazy" width="34" height="34"><b>${esc(c.name)}</b><small>${c.n ?? ''}</small></button>`).join('') || '<div class="empty">No country found.</div>';
+  };
+  const close = () => { box.classList.remove('show'); document.removeEventListener('keydown', onKey); };
+  const onKey = (e) => { if (e.key === 'Escape') close(); };
+  box.onclick = (e) => {
+    const r = e.target.closest('.crow');
+    if (r) { close(); onPick(r.dataset.code); } else if (e.target === box) close();
+  };
+  document.addEventListener('keydown', onKey);
+  q.addEventListener('input', draw);
+  draw();
+  box.classList.add('show');
+  q.focus();
+}
 
 async function renderHome() {
   route = { code: null };
@@ -568,63 +639,69 @@ async function renderHome() {
   view.innerHTML = `
     <div class="top">${LOGO}<h1>TUNO</h1><a class="iconbtn about-btn" href="about.html" aria-label="About TUNO"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5.5M12 7.6v.1"/></svg></a></div>
     <div class="fixed">${supportHtml()}
-      <div class="search">${ICON.search}<input id="q" type="search" placeholder="Search a country or station" autocomplete="off" aria-label="Search a country or station"></div></div>
+      <div class="search merged"><button type="button" class="cchip" id="cchip" aria-label="Choose a country"></button><span class="sdiv"></span><input id="q" type="search" placeholder="Search stations or countries" autocomplete="off" aria-label="Search stations or countries"></div></div>
     <div id="home-lists"><div class="empty">Loading…</div></div>
     <footer><span>© aXar</span><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="https://axarapps.github.io/games/">Games</a><a href="mailto:akarafilovski@gmail.com">Contact</a></footer>`;
   wireSupport();
   await Promise.all([getIndex(), getCountries()]);
   if (route.code !== null) return;   // the user already moved on while this loaded
-  const mine = await detectCountry();
+  let mine = myCountry || await detectCountry();
   if (route.code !== null) return;
+  myCountry = mine;
   let starters = [];
   let startersLoaded = false;
-  getCountry(mine).then((l) => {
-    starters = l.filter((st) => st.stream.url.startsWith('https:')).slice(0, 6);
-  }).catch(() => {}).finally(() => { startersLoaded = true; if (route.code === null && homeDraw) homeDraw(); });
+  const chip = $('cchip');
+  const drawChip = () => { chip.innerHTML = `<img src="${flagUrl(mine)}" alt="" width="30" height="30">${CHEV_DOWN}`; chip.title = countryName(mine); };
+  const loadStarters = () => {
+    startersLoaded = false;
+    const code = mine;
+    getCountry(code).then((l) => {
+      if (code !== mine) return;
+      starters = l.filter((st) => st.stream.url.startsWith('https:')).slice(0, 8);
+      paneStation(starters[0]);
+    }).catch(() => { starters = []; }).finally(() => { if (code === mine) { startersLoaded = true; if (route.code === null && homeDraw) homeDraw(); } });
+  };
+  drawChip();
+  loadStarters();
+  chip.addEventListener('click', () => openCountrySheet((code) => {
+    mine = code; myCountry = code; save('radio.country', code);
+    drawChip(); loadStarters(); draw();
+  }));
   const q = $('q');
   const list = COUNTRIES.map((c) => app(c.code)).sort((a, b) => a.name.localeCompare(b.name));
   const card = (a) => `<a class="app" data-code="${a.code}" href="${slugOf(a.code)}/" style="--a:${a.accent}">
         <img class="flag" src="${flagUrl(a.code)}" alt="" loading="lazy" width="44" height="44"><b>${esc(a.name.replace(/^Radio /, ''))}</b><small>${a.stations}</small></a>`;
   const draw = () => {
     const term = q.value.trim().toLowerCase();
-    const match = (a) => !term || a.name.toLowerCase().includes(term) || countryName(a.code).toLowerCase().includes(term) || a.code.toLowerCase() === term;
-    const m = list.filter(match);
-    const rec = recent.filter((r) => !isFav(r.id)).slice(0, 8);
-    const returning = favs.length > 0 || recent.length > 0 || recentCountries.length > 0;
+    const match = (a) => a.name.toLowerCase().includes(term) || countryName(a.code).toLowerCase().includes(term) || a.code.toLowerCase() === term;
+    const rec = recent.filter((r) => !isFav(r.id)).slice(0, 10);
     const sk = '<div class="skslots">' + '<div class="shim"></div>'.repeat(6) + '</div>';
-    const start = !recent.length && (starters.length || !startersLoaded) ? `<div class="label">Start listening</div>` + (starters.length ? `<div class="slots">${starters.map(slot).join('')}</div>` : sk) : '';
     let html = '';
     if (!term) {
-      if (!returning) html += yourCountry(mine) + start;
-      html += `<div class="label">Favorites</div>`;
-      html += favs.length ? `<div class="tiles">${favs.map((f) => tile(f, 84)).join('')}</div>`
-        : returning ? '' : `<div class="favempty"><span>${ICON.star}</span><p>Your favorite stations will be here.<br>Tap the star next to a station to add it.</p></div>`;
-      if (returning && !favs.length) html = html.replace('<div class="label">Favorites</div>', '');
-      if (rec.length) html += `<div class="label">Recent</div><div class="tiles">${rec.map((r) => tile(r, 72)).join('')}</div>`;
-      // discovery (start listening, news) steps aside once you have played something and have your own content
-      const discovery = !(recent.length > 0 && (favs.length > 0 || rec.length > 0));
-      if (returning && discovery) html += start + '<div id="home-news"><div class="label">News</div>' + '<div class="sknews"><div class="shim"></div><div><div class="shim"></div><div class="shim"></div></div></div>'.repeat(2) + '</div>';
+      if (favs.length) html += `<div class="label">Favorites<small>all countries</small></div><div class="tiles">${favs.map((f) => tile(f, 84)).join('')}</div>`;
+      if (rec.length) html += `<div class="label">Recently played</div><div class="tiles">${rec.map((r) => tile(r, 72)).join('')}</div>`;
+      html += `<div class="labrow"><div class="label">Radio in ${esc(countryName(mine))}</div><a href="${slugOf(mine)}/" data-code="${mine}">See all</a></div>`;
+      html += starters.length ? `<div class="slots">${starters.map(slot).join('')}</div>` : startersLoaded ? '<div class="empty">No stations for this country yet.</div>' : sk;
+      html += '<div id="home-news"></div>';
+      if (TUNO.live) html += tunoCard();
+    } else {
+      const m = list.filter(match);
+      if (m.length) html += '<div class="label">Countries</div><div class="apps">' + m.map(card).join('') + '</div>';
     }
-    if (m.length) {
-      if (term) html += '<div class="label">Countries</div>';
-      else html += `<button type="button" class="label fold${countriesOpen ? ' open' : ''}" data-toggle="countries" aria-expanded="${countriesOpen}">Countries<span>${m.length}</span>${ICON.chev}</button>`;
-      if (term || countriesOpen) html += `<div class="apps">${m.map(card).join('')}</div>`;
-      else {
-        const quick = [...new Set([mine, ...recentCountries])].slice(0, 6).map((c) => list.find((x) => x.code === c)).filter(Boolean);
-        html += `<div class="quick">${quick.map(card).join('')}</div>`;
-      }
-    }
-    if (!term && TUNO.live) html += tunoCard();
     let hits = [];
     if (term.length >= 2) {
       hits = searchStations(term);
       const loading = prefetchState.done < prefetchState.total;
-      html += `<div class="label">Stations</div>` + (hits.length ? `<div class="list">${hits.map(stationRow).join('')}</div>` : `<div class="empty">${loading ? 'Searching…' : 'No station found.'}</div>`);
+      const mineHits = hits.filter((h) => h.country === mine);
+      const otherHits = hits.filter((h) => h.country !== mine);
+      if (mineHits.length) html += `<div class="label">In ${esc(countryName(mine))}</div><div class="list">${mineHits.map(stationRow).join('')}</div>`;
+      if (otherHits.length) html += `<div class="label">Other countries</div><div class="list">${otherHits.map(stationRow).join('')}</div>`;
+      if (!hits.length) html += `<div class="label">Stations</div><div class="empty">${loading ? 'Searching…' : 'No station found.'}</div>`;
       if (loading && hits.length) html += `<p class="note" style="text-align:center">Still searching: ${prefetchState.done} of ${prefetchState.total} countries</p>`;
     }
     $('home-lists').innerHTML = html || '<div class="empty">Nothing found.</div>';
     shown = hits.concat(favs, rec, recent, starters);
-    if (!term && returning) getNews(mine).then((n) => {
+    if (!term) getNews(mine).then((n) => {
       const box = $('home-news');
       if (box && route.code === null) box.innerHTML = n.length ? '<div class="label">News</div>' + n.slice(0, 2).map(newsRow).join('') : '';
     });
@@ -633,6 +710,7 @@ async function renderHome() {
   q.addEventListener('input', () => { if (q.value.trim().length >= 2) prefetchAll(() => { if (q.isConnected && q.value.trim().length >= 2) draw(); }); draw(); });
   q.addEventListener('focus', () => prefetchAll(() => { if (q.isConnected && q.value.trim().length >= 2) draw(); }), { once: true });
   draw();
+  paneStation(null);
   window.scrollTo(0, 0);
 }
 
@@ -660,6 +738,7 @@ async function renderCountry(code) {
   // Browsers block old http streams on a secure page, so only https stations are listed here (all of them play in the apps).
   const appOnly = stations.filter((s) => !s.stream.url.startsWith('https:')).length;
   stations = stations.filter((s) => s.stream.url.startsWith('https:'));
+  paneStation(stations[0]);
   const cats = ['all', 'fav', ...Object.keys(CATEGORY).filter((k) => stations.some((s) => s.category === k))];
   function radioTab() {
   $('ctab').innerHTML = `<div class="search">${ICON.search}<input id="q" type="search" placeholder="Search stations" autocomplete="off" aria-label="Search stations" value="${esc(listState.q)}"></div><div class="chips" id="chips"></div><div id="stations"></div>`;

@@ -11,8 +11,8 @@
 })();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Radio Canada: listen to 203 live stations online | TUNO</title>
-<meta name="description" content="Listen to 203 live radio stations from Canada online, free and without ads. Music, news, talk and sports: search, tap and play.">
+<title>Radio Canada: listen to 222 live stations online | TUNO</title>
+<meta name="description" content="Listen to 222 live radio stations from Canada online, free and without ads. Music, news, talk and sports: search, tap and play.">
 <meta name="theme-color" content="#0A1020">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="canonical" href="https://axarapps.github.io/radio/canada/">
@@ -22,8 +22,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="TUNO">
-<meta property="og:title" content="Radio Canada: listen to 203 live stations online | TUNO">
-<meta property="og:description" content="Listen to 203 live radio stations from Canada online, free and without ads. Music, news, talk and sports: search, tap and play.">
+<meta property="og:title" content="Radio Canada: listen to 222 live stations online | TUNO">
+<meta property="og:description" content="Listen to 222 live radio stations from Canada online, free and without ads. Music, news, talk and sports: search, tap and play.">
 <meta property="og:image" content="https://axarapps.github.io/radio/icons/og.png">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://axarapps.github.io/radio/canada/">
@@ -299,12 +299,13 @@
   .pempty b { font: 700 20px 'Sora', sans-serif; color: var(--text); }
   .pempty .tmark { transform: scale(2.4); margin: 0 0 10px; }
   @media (min-width: 900px) {
-    .wrap { max-width: none; margin: 0; width: 56%; }
-    .pview { left: 56%; z-index: 5; transform: none; visibility: visible; border-left: 1px solid var(--border); background: transparent; }
+    .wrap { max-width: none; margin: 0; width: 54%; }
+    .pview { left: 54%; z-index: 5; transform: none; visibility: visible; border-left: 1px solid var(--border); background: transparent; }
     .player { display: none !important; }
     body:has(#player.show) .wrap { padding-bottom: calc(20px + env(safe-area-inset-bottom)); }
     .pv-back { display: none !important; }
-    .pbgfade { background: linear-gradient(rgba(10,16,32,.5), rgba(10,16,32,.92)); }
+    /* the details pane continues the page background, like the tablet app (no blurred cover) */
+    .pbgimg, .pbgfade { display: none; }
   }
   @media (min-width: 600px) and (max-width: 899px) and (orientation: portrait) {
     /* portrait tablet: the list on top, the player as a strip at the bottom (cover on the left) */
@@ -322,6 +323,36 @@
     .pvlogo .tmark { transform: scale(1.3); }
     .pempty { grid-column: 1 / 3; }
   }
+  /* merged home: the search bar starts with the country chip */
+  .search.merged { display: flex; align-items: center; height: 50px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); padding: 0 6px; }
+  .search.merged:focus-within { border-color: var(--accent); }
+  .search.merged input { flex: 1; min-width: 0; height: 100%; border: 0; border-radius: 0; background: transparent; padding: 0 16px 0 12px; outline: 0; }
+  .cchip { all: unset; cursor: pointer; display: flex; align-items: center; gap: 6px; height: 38px; padding: 0 8px 0 4px; border-radius: 999px; background: var(--chip); flex: none; }
+  .cchip img { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; }
+  .cchip svg { position: static; width: 16px; height: 16px; color: var(--muted); }
+  .cchip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .sdiv { width: 1px; height: 24px; background: var(--border); margin-left: 8px; flex: none; }
+  .tlogo { position: relative; display: block; width: calc(var(--s) * 1px); height: calc(var(--s) * 1px); }
+  .tlogo .logo { width: 100%; height: 100%; }
+  .tlogo .fb { position: absolute; top: -4px; right: -4px; width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--bg); object-fit: cover; background: var(--tile); }
+  .label small { text-transform: none; letter-spacing: 0; font-weight: 600; color: var(--dim); margin-left: 8px; }
+  .labrow { display: flex; align-items: baseline; justify-content: space-between; }
+  .labrow .label small { text-transform: none; letter-spacing: 0; font-weight: 600; color: var(--dim); margin-left: 8px; }
+  .labrow a { color: var(--accent); font: 700 14px 'Figtree', sans-serif; text-decoration: none; margin-top: 22px; }
+  .csheet { position: fixed; inset: 0; z-index: 60; display: none; background: rgba(5,8,18,.62); }
+  .csheet.show { display: flex; align-items: flex-end; justify-content: center; }
+  .csheet .card { width: 100%; max-width: 560px; max-height: 86vh; display: flex; flex-direction: column; background: var(--bg); border: 1px solid var(--border); border-radius: 28px 28px 0 0; padding: 18px 16px 0; }
+  .csheet h3 { margin: 0 0 12px; font-size: 20px; }
+  .csheet .csearch { height: 46px; width: 100%; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text); padding: 0 16px; font: inherit; outline: 0; margin-bottom: 8px; }
+  .csheet .csearch:focus { border-color: var(--accent); }
+  .csheet .clist { overflow-y: auto; margin: 0 -8px; padding: 0 8px 16px; }
+  .crow { all: unset; cursor: pointer; display: flex; align-items: center; gap: 12px; width: 100%; box-sizing: border-box; padding: 9px 8px; border-radius: 14px; }
+  .crow:hover, .crow:focus-visible { background: var(--chip); }
+  .crow img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; flex: none; }
+  .crow b { flex: 1; font-weight: 700; }
+  .crow small { color: var(--dim); }
+  .crow.on b { color: var(--accent); }
+  @media (min-width: 600px) { .csheet.show { align-items: center; } .csheet .card { border-radius: 28px; max-height: 80vh; } }
   .btn.play { display: flex; align-items: center; justify-content: center; gap: 8px; background: var(--chip); }
   .btn.play svg { width: 18px; height: 18px; flex: none; }
   .shim { background: linear-gradient(90deg, rgba(255,255,255,.06), rgba(255,255,255,.15), rgba(255,255,255,.06)); background-size: 200% 100%; animation: shim 1.3s linear infinite; border-radius: 14px; }
@@ -334,11 +365,11 @@
   .toast.show { opacity: 1; }
   @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TUNO", "item": "https://axarapps.github.io/radio/"}, {"@type": "ListItem", "position": 2, "name": "Radio Canada", "item": "https://axarapps.github.io/radio/canada/"}]}, {"@type": "ItemList", "name": "Radio stations in Canada", "numberOfItems": 100, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "#100 BEST IBIZA DEEP HOUSE"}, {"@type": "ListItem", "position": 2, "name": "# RdMix Classic Rock 70s 80s 90s"}, {"@type": "ListItem", "position": 3, "name": "AIRPORT LOUNGE RADIO"}, {"@type": "ListItem", "position": 4, "name": "# 70s 80s 90s RdMix Network"}, {"@type": "ListItem", "position": 5, "name": "A MISSISSIPPI BLUES"}, {"@type": "ListItem", "position": 6, "name": "# RdMix DJSET 70s 80s 90s"}, {"@type": "ListItem", "position": 7, "name": "# 100 GREATEST HEAVY METAL"}, {"@type": "ListItem", "position": 8, "name": "REGGAE CHILL CAFE"}, {"@type": "ListItem", "position": 9, "name": "# 100 GREATEST JAZZ LOUNGE BAR"}, {"@type": "ListItem", "position": 10, "name": "80's New Wave Radio"}, {"@type": "ListItem", "position": 11, "name": "# RdMix Italo Disco 80s"}, {"@type": "ListItem", "position": 12, "name": "100% ACID JAZZ"}, {"@type": "ListItem", "position": 13, "name": "CBC Radio 1 Toronto"}, {"@type": "ListItem", "position": 14, "name": "630 CHED"}, {"@type": "ListItem", "position": 15, "name": "ICI Radio-Canada Première Montréal"}, {"@type": "ListItem", "position": 16, "name": "SENSUAL LOUNGE RADIO"}, {"@type": "ListItem", "position": 17, "name": "680 News Toronto"}, {"@type": "ListItem", "position": 18, "name": "100 GREATEST OF THE 80'S"}, {"@type": "ListItem", "position": 19, "name": "SMOOTH JAZZ DELUXE"}, {"@type": "ListItem", "position": 20, "name": "加拿大中文电台FM.96.1"}, {"@type": "ListItem", "position": 21, "name": "Labgate P.YG. Pink Floyd, Yes, Genesis"}, {"@type": "ListItem", "position": 22, "name": "CJAD 800"}, {"@type": "ListItem", "position": 23, "name": "#1 RdMix Love Songs"}, {"@type": "ListItem", "position": 24, "name": "CBC Radio 1 Vancouver"}, {"@type": "ListItem", "position": 25, "name": "Ancient FM"}, {"@type": "ListItem", "position": 26, "name": "Nature Radio Rain"}, {"@type": "ListItem", "position": 27, "name": "Cinemix HD"}, {"@type": "ListItem", "position": 28, "name": "OZ FM Newfoundland"}, {"@type": "ListItem", "position": 29, "name": "CBC Radio One - Toronto, ON (MP3 stream)"}, {"@type": "ListItem", "position": 30, "name": "Royalty Free Music 24/7 - Ogg FLAC - Lossless Stereo"}, {"@type": "ListItem", "position": 31, "name": "CBC Music Eastern (formerly CBC Radio 2 Toronto)"}, {"@type": "ListItem", "position": 32, "name": "CBC Radio 1 Ottawa (CBO-FM)"}, {"@type": "ListItem", "position": 33, "name": "Labgate - Progressive Rock"}, {"@type": "ListItem", "position": 34, "name": "CKIS \"KISS 92.5\" Toronto, ON"}, {"@type": "ListItem", "position": 35, "name": "WEFUNK"}, {"@type": "ListItem", "position": 36, "name": "加拿大中文电台FM94.7"}, {"@type": "ListItem", "position": 37, "name": "CFIQ 640 \"Global News Radio\" Toronto, ON"}, {"@type": "ListItem", "position": 38, "name": "CBC Radio One Edmonton"}, {"@type": "ListItem", "position": 39, "name": "DKFM Shoegaze Radio"}, {"@type": "ListItem", "position": 40, "name": "100 % COVERS LOUNGE"}, {"@type": "ListItem", "position": 41, "name": "00-Radio Canada Montreal"}, {"@type": "ListItem", "position": 42, "name": "CBC Radio 1 Halifax"}, {"@type": "ListItem", "position": 43, "name": "70 80 90 Vibrazioni Rock Radio"}, {"@type": "ListItem", "position": 44, "name": "CBC Radio 1 Calgary (CBR - 1010 AM, 99.1 FM)"}, {"@type": "ListItem", "position": 45, "name": "Fallout '26 Radio"}, {"@type": "ListItem", "position": 46, "name": "101.9 ROCK"}, {"@type": "ListItem", "position": 47, "name": "Exclusively Buddy Holly"}, {"@type": "ListItem", "position": 48, "name": "JAZU - Japanese Jazz"}, {"@type": "ListItem", "position": 49, "name": "CBC Music Pacific (Vancouver) MP3 Stream"}, {"@type": "ListItem", "position": 50, "name": "CBC Radio 1 Toronto 99.1 FM"}, {"@type": "ListItem", "position": 51, "name": "Radio Canada Ici Première - Montréal, QC"}, {"@type": "ListItem", "position": 52, "name": "CBC Radio One - Ottawa, ON (MP3 stream)"}, {"@type": "ListItem", "position": 53, "name": "Suite Jazz Radio"}, {"@type": "ListItem", "position": 54, "name": "CFMZ 96.3 \"The New Classical FM\""}, {"@type": "ListItem", "position": 55, "name": "Jazz Club Bandstand"}, {"@type": "ListItem", "position": 56, "name": "CBC Radio One - Vancouver, BC (MP3 stream)"}, {"@type": "ListItem", "position": 57, "name": "BPM 91,9"}, {"@type": "ListItem", "position": 58, "name": "CJCL Sportsnet 590 The Fan"}, {"@type": "ListItem", "position": 59, "name": "Smooth Motion FM"}, {"@type": "ListItem", "position": 60, "name": "Classic Hits 109 - Yacht Rock / Mellow Gold"}, {"@type": "ListItem", "position": 61, "name": "Beam FM - Adult Hits"}, {"@type": "ListItem", "position": 62, "name": "American Roots Radio"}, {"@type": "ListItem", "position": 63, "name": "CKMS-FM Radio Waterloo DI"}, {"@type": "ListItem", "position": 64, "name": "Z103.5 Toronto"}, {"@type": "ListItem", "position": 65, "name": "CKOI Montréal"}, {"@type": "ListItem", "position": 66, "name": "CBC Music Mountain (Calgary, CBR-FM, 102.1 FM, formerly CBC Radio 2)"}, {"@type": "ListItem", "position": 67, "name": "New Classical FM"}, {"@type": "ListItem", "position": 68, "name": "CBC Radio One - Winnipeg, MB (MP3 stream)"}, {"@type": "ListItem", "position": 69, "name": "Radio Canada Ici Première Quebec City, QC"}, {"@type": "ListItem", "position": 70, "name": "1 Pure Alternative Radio"}, {"@type": "ListItem", "position": 71, "name": "DKFM Edge"}, {"@type": "ListItem", "position": 72, "name": "CBC Radio One Montréal"}, {"@type": "ListItem", "position": 73, "name": "VOAR 96.7 \"Lighthouse FM\" St. John's, NL"}, {"@type": "ListItem", "position": 74, "name": "Boom Tamil"}, {"@type": "ListItem", "position": 75, "name": "Jazz FM CJRT"}, {"@type": "ListItem", "position": 76, "name": "CHMP 985 FM"}, {"@type": "ListItem", "position": 77, "name": "93.7 JR Country - Vancouver, BC"}, {"@type": "ListItem", "position": 78, "name": "LG73"}, {"@type": "ListItem", "position": 79, "name": "..tafsir coran"}, {"@type": "ListItem", "position": 80, "name": "CKYE-FM 93.1 \"Red FM\" Vancouver, BC"}, {"@type": "ListItem", "position": 81, "name": "Classic House Music"}, {"@type": "ListItem", "position": 82, "name": "CBC Radio One - Yellowknife, NT (MP3)"}, {"@type": "ListItem", "position": 83, "name": "Ambient Art Sound"}, {"@type": "ListItem", "position": 84, "name": "CBC Music Pacific"}, {"@type": "ListItem", "position": 85, "name": "exclusively Erasure"}, {"@type": "ListItem", "position": 86, "name": "Flow 98 7 CKFG-FM - Toronto"}, {"@type": "ListItem", "position": 87, "name": "Gritty Rock Radio"}, {"@type": "ListItem", "position": 88, "name": "CKKS 107.5 \"KISS Radio\" Chilliwack, BC (correction)"}, {"@type": "ListItem", "position": 89, "name": "Ottawa CHEZ 106.1 (CHEZFM)"}, {"@type": "ListItem", "position": 90, "name": "Moodhoney Radio"}, {"@type": "ListItem", "position": 91, "name": "Labgate Alternative Rock and Grunge"}, {"@type": "ListItem", "position": 92, "name": "100.1 BayFM"}, {"@type": "ListItem", "position": 93, "name": "CKNO - 102.3FM Now! Radio"}, {"@type": "ListItem", "position": 94, "name": "Euro Nation"}, {"@type": "ListItem", "position": 95, "name": "JB Radio-2 (AAC)"}, {"@type": "ListItem", "position": 96, "name": "Prog Palace Radio's The Armory"}, {"@type": "ListItem", "position": 97, "name": "FM 93 Québec"}, {"@type": "ListItem", "position": 98, "name": "Epic Rock Radio TorontoCast"}, {"@type": "ListItem", "position": 99, "name": "CIBM-FM 107.1 \"FM107\" Riviere-du-Loup, QC (128 kbps MP3)"}, {"@type": "ListItem", "position": 100, "name": "Ottawa Hot 89.9 (CIHTFM)"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TUNO", "item": "https://axarapps.github.io/radio/"}, {"@type": "ListItem", "position": 2, "name": "Radio Canada", "item": "https://axarapps.github.io/radio/canada/"}]}, {"@type": "ItemList", "name": "Radio stations in Canada", "numberOfItems": 100, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "REGGAE CHILL CAFE"}, {"@type": "ListItem", "position": 2, "name": "A MISSISSIPPI BLUES"}, {"@type": "ListItem", "position": 3, "name": "100% ACID JAZZ"}, {"@type": "ListItem", "position": 4, "name": "Happy Christmas Radio"}, {"@type": "ListItem", "position": 5, "name": "00-Radio Canada Montreal"}, {"@type": "ListItem", "position": 6, "name": "SMOOTH JAZZ DELUXE"}, {"@type": "ListItem", "position": 7, "name": "Nature Radio Rain"}, {"@type": "ListItem", "position": 8, "name": "70 80 90 Vibrazioni Rock Radio"}, {"@type": "ListItem", "position": 9, "name": "#1 RdMix Love Songs"}, {"@type": "ListItem", "position": 10, "name": "JAZU - Japanese Jazz"}, {"@type": "ListItem", "position": 11, "name": "98.5 FM Montreal"}, {"@type": "ListItem", "position": 12, "name": "CBC Radio 1 Vancouver"}, {"@type": "ListItem", "position": 13, "name": "Choice Classic Rock"}, {"@type": "ListItem", "position": 14, "name": "CHKG-FM 96.1 \"Fairchild Radio\" Vancouver, BC"}, {"@type": "ListItem", "position": 15, "name": "730 CKNW"}, {"@type": "ListItem", "position": 16, "name": "Royalty Free Music 24/7 - Ogg FLAC - Lossless Stereo"}, {"@type": "ListItem", "position": 17, "name": "fsr:: fullspectrumradio.com :: dnb.dubstep.bass"}, {"@type": "ListItem", "position": 18, "name": "Ambient Art Sound"}, {"@type": "ListItem", "position": 19, "name": "Radio Canada Ici Première - Montréal, QC"}, {"@type": "ListItem", "position": 20, "name": "Dead Moon Radio"}, {"@type": "ListItem", "position": 21, "name": "CFMZ 96.3 \"The New Classical FM\""}, {"@type": "ListItem", "position": 22, "name": "Labgate Alternative Rock and Grunge"}, {"@type": "ListItem", "position": 23, "name": "Radio Canada Ici Première Quebec City, QC"}, {"@type": "ListItem", "position": 24, "name": "Coast to Coast AM (Art Bell) - DOPEBEAT"}, {"@type": "ListItem", "position": 25, "name": "Midnight in the Desert (Art Bell) - DOPEBEAT"}, {"@type": "ListItem", "position": 26, "name": "RDMIX ITALIAN VINTAGE 70 80 90"}, {"@type": "ListItem", "position": 27, "name": "Boom Tamil"}, {"@type": "ListItem", "position": 28, "name": "CBC Radio One Edmonton"}, {"@type": "ListItem", "position": 29, "name": "CBC Radio One - Toronto, ON (MP3 stream)"}, {"@type": "ListItem", "position": 30, "name": "KracRadio EBM Industrial"}, {"@type": "ListItem", "position": 31, "name": "CBC Radio One - Ottawa, ON (MP3 stream)"}, {"@type": "ListItem", "position": 32, "name": "Suite Jazz Radio"}, {"@type": "ListItem", "position": 33, "name": "CBC Music Eastern (formerly CBC Radio 2 Toronto)"}, {"@type": "ListItem", "position": 34, "name": "93 Radio — Learn: Business & Money"}, {"@type": "ListItem", "position": 35, "name": "Canada At Large"}, {"@type": "ListItem", "position": 36, "name": "exclusively Erasure"}, {"@type": "ListItem", "position": 37, "name": "DKFM Shoegaze Radio"}, {"@type": "ListItem", "position": 38, "name": "Z103.5 Toronto"}, {"@type": "ListItem", "position": 39, "name": "Tamil.radio"}, {"@type": "ListItem", "position": 40, "name": "Radio Canada Ici Musique  - Québec City, QC"}, {"@type": "ListItem", "position": 41, "name": "CKYR-FM 106.7 \"Red FM\" Calgary, AB"}, {"@type": "ListItem", "position": 42, "name": "WEFUNK"}, {"@type": "ListItem", "position": 43, "name": "CBC Radio 1 Calgary (CBR - 1010 AM, 99.1 FM)"}, {"@type": "ListItem", "position": 44, "name": "RED FM"}, {"@type": "ListItem", "position": 45, "name": "CKBZ-FM 100.1 \"B-100\" Kamloops, BC"}, {"@type": "ListItem", "position": 46, "name": "Classic House Music"}, {"@type": "ListItem", "position": 47, "name": "CBC Radio One - Halifax, NS (MP3 stream)"}, {"@type": "ListItem", "position": 48, "name": "CINA-FM 102.3 (Radio CINA Arabic Hits Stream)  Windsor, ON"}, {"@type": "ListItem", "position": 49, "name": "CJFN 102.7 \"Country Rock Radio\" Peguis, Manitoba"}, {"@type": "ListItem", "position": 50, "name": "TripHop Beats - Downtempo.Radio"}, {"@type": "ListItem", "position": 51, "name": "CBC Radio One - Winnipeg, MB (MP3 stream)"}, {"@type": "ListItem", "position": 52, "name": "100.3 KIIS FM"}, {"@type": "ListItem", "position": 53, "name": "CBC Radio 1 Ottawa (CBO-FM)"}, {"@type": "ListItem", "position": 54, "name": "CFIQ 640 \"Global News Radio\" Toronto, ON"}, {"@type": "ListItem", "position": 55, "name": "LG73"}, {"@type": "ListItem", "position": 56, "name": "CIAT-FM 98.1 \"Cat Country 98\" Assiniboia, SK"}, {"@type": "ListItem", "position": 57, "name": "70 80 90 ITALIA D'AUTORE"}, {"@type": "ListItem", "position": 58, "name": "CKMQ-FM 101.1 \"Q101\" Merritt, BC"}, {"@type": "ListItem", "position": 59, "name": "Holy Bible 24/7"}, {"@type": "ListItem", "position": 60, "name": "Nightscreen Radio"}, {"@type": "ListItem", "position": 61, "name": "freeCodeCamp Code Radio"}, {"@type": "ListItem", "position": 62, "name": "Stingray Smoot Jazz"}, {"@type": "ListItem", "position": 63, "name": "KracRadio Electro"}, {"@type": "ListItem", "position": 64, "name": "Stingray ''Classic Rock''"}, {"@type": "ListItem", "position": 65, "name": "CBC North - Iqaluit, NU"}, {"@type": "ListItem", "position": 66, "name": "KracRadio Ambient"}, {"@type": "ListItem", "position": 67, "name": "Jack FM Halifax"}, {"@type": "ListItem", "position": 68, "name": "CKHZ-FM \"Hot Country 103.5\" Halifax, NS"}, {"@type": "ListItem", "position": 69, "name": "Stoke FM"}, {"@type": "ListItem", "position": 70, "name": "CKBD 98.1 \"2 Day FM\"  Lethbridge, AB"}, {"@type": "ListItem", "position": 71, "name": "SHEMROON RADIO"}, {"@type": "ListItem", "position": 72, "name": "TicToc Radio"}, {"@type": "ListItem", "position": 73, "name": "CKKS-FM 107.5 \"Sonic\" Chilliwack, BC"}, {"@type": "ListItem", "position": 74, "name": "CILV-FM 88.5 \"Live Eighty Eight Five\" - Ottawa, ON"}, {"@type": "ListItem", "position": 75, "name": "Lapfox Radio (MP3 320k)"}, {"@type": "ListItem", "position": 76, "name": "CBC Radio One - Vancouver, BC (MP3 stream)"}, {"@type": "ListItem", "position": 77, "name": "CHLY 101.7 FM - Nanaimo, Vancouver Island"}, {"@type": "ListItem", "position": 78, "name": "Labgate Classic Rock"}, {"@type": "ListItem", "position": 79, "name": "CKUA Radio Network"}, {"@type": "ListItem", "position": 80, "name": "CBC Music Pacific (Vancouver) MP3 Stream"}, {"@type": "ListItem", "position": 81, "name": "Calm Radio - Tibet"}, {"@type": "ListItem", "position": 82, "name": "93 Radio — Nachrichten (Deutsch)"}, {"@type": "ListItem", "position": 83, "name": "CKXU-FM 88.3 University of Lethbridge"}, {"@type": "ListItem", "position": 84, "name": "CKAC 730 \"Radio Circulation\"  Montreal"}, {"@type": "ListItem", "position": 85, "name": "Jazz FM CJRT"}, {"@type": "ListItem", "position": 86, "name": "CIFM-FM 98.3 Kamloops, BC"}, {"@type": "ListItem", "position": 87, "name": "CBC Radio One - Whitehorse (MP3 Stream)"}, {"@type": "ListItem", "position": 88, "name": "KracRadio Metal"}, {"@type": "ListItem", "position": 89, "name": "CALMRADIO.COM - Sleep Channel"}, {"@type": "ListItem", "position": 90, "name": "KracRadio Rock"}, {"@type": "ListItem", "position": 91, "name": "CBC Radio One - Victoria, BC (MP3 stream)"}, {"@type": "ListItem", "position": 92, "name": "Toronto Global Radio - Freestyle"}, {"@type": "ListItem", "position": 93, "name": "CHQR 770 Global News Radio - Calgary, AB"}, {"@type": "ListItem", "position": 94, "name": "KracRadio Post-Punk & Cold Wave"}, {"@type": "ListItem", "position": 95, "name": "97.7 htz-fm"}, {"@type": "ListItem", "position": 96, "name": "New Wave Radio"}, {"@type": "ListItem", "position": 97, "name": "Alien Radio"}, {"@type": "ListItem", "position": 98, "name": "CJLU 93.9 \"Nova Scotia's Inspire FM\" Dartmouth/Halifax, Nova Scotia"}, {"@type": "ListItem", "position": 99, "name": "AI Metal Radio"}, {"@type": "ListItem", "position": 100, "name": "CINZ NET Radio"}]}]}</script>
 </head>
 <body>
 <div id="glow" aria-hidden="true"></div>
-<div class="wrap" id="view"><!--prerender--><div class="prerender"><h1>Radio Canada</h1><p>203 live radio stations from Canada, free and without ads. <a href="./">All countries</a></p><ul><li>#100 BEST IBIZA DEEP HOUSE · news</li><li># RdMix Classic Rock 70s 80s 90s · music</li><li>AIRPORT LOUNGE RADIO · music</li><li># 70s 80s 90s RdMix Network · news</li><li>A MISSISSIPPI BLUES · music</li><li># RdMix DJSET 70s 80s 90s · music</li><li># 100 GREATEST HEAVY METAL · music</li><li>REGGAE CHILL CAFE · music</li><li># 100 GREATEST JAZZ LOUNGE BAR · music</li><li>80&#x27;s New Wave Radio · music</li><li># RdMix Italo Disco 80s · music</li><li>100% ACID JAZZ · music</li><li>CBC Radio 1 Toronto · music</li><li>630 CHED · news</li><li>ICI Radio-Canada Première Montréal · news</li><li>SENSUAL LOUNGE RADIO · music</li><li>680 News Toronto · music</li><li>100 GREATEST OF THE 80&#x27;S · music</li><li>SMOOTH JAZZ DELUXE · music</li><li>加拿大中文电台FM.96.1 · news</li><li>Labgate P.YG. Pink Floyd, Yes, Genesis · music</li><li>CJAD 800 · news</li><li>#1 RdMix Love Songs · music</li><li>CBC Radio 1 Vancouver · news</li><li>Ancient FM · music</li><li>Nature Radio Rain · music</li><li>Cinemix HD · music</li><li>OZ FM Newfoundland · music</li><li>CBC Radio One - Toronto, ON (MP3 stream) · news</li><li>Royalty Free Music 24/7 - Ogg FLAC - Lossless Stereo · music</li><li>CBC Music Eastern (formerly CBC Radio 2 Toronto) · music</li><li>CBC Radio 1 Ottawa (CBO-FM) · news</li><li>Labgate - Progressive Rock · music</li><li>CKIS &quot;KISS 92.5&quot; Toronto, ON · music</li><li>WEFUNK · music</li><li>加拿大中文电台FM94.7 · music</li><li>CFIQ 640 &quot;Global News Radio&quot; Toronto, ON · news</li><li>CBC Radio One Edmonton · news</li><li>DKFM Shoegaze Radio · music</li><li>100 % COVERS LOUNGE · music</li><li>00-Radio Canada Montreal · talk</li><li>CBC Radio 1 Halifax · news</li><li>70 80 90 Vibrazioni Rock Radio · music</li><li>CBC Radio 1 Calgary (CBR - 1010 AM, 99.1 FM) · news</li><li>Fallout &#x27;26 Radio · music</li><li>101.9 ROCK · music</li><li>Exclusively Buddy Holly · music</li><li>JAZU - Japanese Jazz · music</li><li>CBC Music Pacific (Vancouver) MP3 Stream · music</li><li>CBC Radio 1 Toronto 99.1 FM · music</li><li>Radio Canada Ici Première - Montréal, QC · music</li><li>CBC Radio One - Ottawa, ON (MP3 stream) · news</li><li>Suite Jazz Radio · music</li><li>CFMZ 96.3 &quot;The New Classical FM&quot; · music</li><li>Jazz Club Bandstand · music</li><li>CBC Radio One - Vancouver, BC (MP3 stream) · news</li><li>BPM 91,9 · sports</li><li>CJCL Sportsnet 590 The Fan · sports</li><li>Smooth Motion FM · music</li><li>Classic Hits 109 - Yacht Rock / Mellow Gold · music</li><li>Beam FM - Adult Hits · music</li><li>American Roots Radio · music</li><li>CKMS-FM Radio Waterloo DI · music</li><li>Z103.5 Toronto · music</li><li>CKOI Montréal · music</li><li>CBC Music Mountain (Calgary, CBR-FM, 102.1 FM, formerly CBC Radio 2) · music</li><li>New Classical FM · music</li><li>CBC Radio One - Winnipeg, MB (MP3 stream) · news</li><li>Radio Canada Ici Première Quebec City, QC · music</li><li>1 Pure Alternative Radio · music</li><li>DKFM Edge · music</li><li>CBC Radio One Montréal · news</li><li>VOAR 96.7 &quot;Lighthouse FM&quot; St. John&#x27;s, NL · music</li><li>Boom Tamil · music</li><li>Jazz FM CJRT · music</li><li>CHMP 985 FM · talk</li><li>93.7 JR Country - Vancouver, BC · music</li><li>LG73 · music</li><li>..tafsir coran · music</li><li>CKYE-FM 93.1 &quot;Red FM&quot; Vancouver, BC · music</li><li>Classic House Music · music</li><li>CBC Radio One - Yellowknife, NT (MP3) · news</li><li>Ambient Art Sound · music</li><li>CBC Music Pacific · music</li><li>exclusively Erasure · music</li><li>Flow 98 7 CKFG-FM - Toronto · music</li><li>Gritty Rock Radio · music</li><li>CKKS 107.5 &quot;KISS Radio&quot; Chilliwack, BC (correction) · music</li><li>Ottawa CHEZ 106.1 (CHEZFM) · music</li><li>Moodhoney Radio · music</li><li>Labgate Alternative Rock and Grunge · music</li><li>100.1 BayFM · music</li><li>CKNO - 102.3FM Now! Radio · music</li><li>Euro Nation · music</li><li>JB Radio-2 (AAC) · music</li><li>Prog Palace Radio&#x27;s The Armory · music</li><li>FM 93 Québec · music</li><li>Epic Rock Radio TorontoCast · music</li><li>CIBM-FM 107.1 &quot;FM107&quot; Riviere-du-Loup, QC (128 kbps MP3) · music</li><li>Ottawa Hot 89.9 (CIHTFM) · music</li><li>CILV-FM 88.5 &quot;Live Eighty Eight Five&quot; - Ottawa, ON · music</li><li>CJKL-FM 101.5  Kirkland Lake, ON · music</li><li>CHKT 1430 &quot;Fairchild Radio&quot; Toronto, ON · music</li><li>CKYR-FM 106.7 &quot;Red FM&quot; Calgary, AB · music</li><li>CJRK-FM 102.7 &quot;East FM&quot; Toronto, ON · music</li><li>RDMIX ITALIAN VINTAGE 70 80 90 · music</li><li>The Oasis Modern Easy Listening · music</li><li>CIUT 89.5FM · music</li><li>CBC Radio One - Quebec City, QC (MP3) · news</li><li>CFIX-FM &quot;Rouge FM 96.9&quot; Saguenay, QC · music</li><li>Jack 94.5 (CKCK) · music</li><li>Country 106.7 · music</li><li>Radio Canada Ici Musique (Manitoba) Winnipeg, MB · music</li><li>CKMS-FM Radio Waterloo S2 · music</li><li>Indie88 · music</li><li>91.7 CIXL Giant FM Classic Rock · music</li><li>fsr:: fullspectrumradio.com :: dnb.dubstep.bass · music</li><li>CKLZ-FM 104.7 &quot;The Lizard&quot; Kelowna, BC · music</li><li>CHEZ-FM 106.1 &quot;Chez 106&quot; Ottawa, ON · music</li><li>CBC Music - CBH-FM - CBN-FM - Atlantic - Halifax - NS - St. John&#x27;s - NL - 102.7FM - 106.9 FM · music</li><li>CKOT-FM &quot;Easy 101.3&quot;  Tillsonburg, ON · music</li><li>Radio Canada Ici Musique (Nouveau-Brunswick) Moncton, NB · music</li><li>CBC Radio One - Fredericton, NB (MP3 stream) · news</li><li>Fusion 101 · music</li><li>CBC Music Eastern (Toronto) MP3 Stream · music</li><li>CHFI 98.1-Toronto · music</li><li>CKWX &quot;News 1130&quot; Vancouver, BC · news</li><li>CBC Radio One - Nord Quebec (MP3 stream) · news</li><li>Lighthouse Radio · music</li><li>CINI-FM 95.3 Mistissini, QC · music</li><li>CFNI 1240 &quot;Coast AM&quot;  Port Hardy, BC · music</li><li>CBC Music Atlantic (Halifax) MP3 Stream · music</li><li>Choice Classic Rock · music</li><li>KFM Edge · music</li><li>CJSL &quot;CJ 1150&quot; Estevan, SK · music</li><li>CKAY 91.7 &quot;Coast FM&quot; Nanaimo, BC · music</li><li>CKBF-FM 104.1 &quot;BFBS Canada&quot; CFB Suffield, AB · music</li><li>Coast 101.1 · music</li><li>Radio Canada Ici Musique (Saguenay-Lac-Saint-Jean) Saguenay, QC · music</li><li>Labgate - Classic Rock · music</li><li>CFRO Vancouver Cooperative Radio · music</li><li>102.7 The Peak · music</li><li>CKVE-FM 88.7 &quot;Cove FM&quot;  Halifax, NS · music</li><li>CBC Radio One - Charlottetown, PE · news</li><li>Francophonie Express · music</li><li>CKUT 90.3 FM · news</li><li>CIKZ &quot;Country 106.7&quot; Kitchener, ON · music</li><li>Jazz.FM91 · music</li><li>CHOA-FM &quot;WOW-FM&quot; 96.5 Rouyn-Noranda, 103.5 Val d&#x27;Or, 103.9 La Sarre, QC · music</li><li>CHIR FM Gulf Islands Community Radio · music</li></ul></div><!--/prerender--></div>
+<div class="wrap" id="view"><!--prerender--><div class="prerender"><h1>Radio Canada</h1><p>222 live radio stations from Canada, free and without ads. <a href="./">All countries</a></p><ul><li>REGGAE CHILL CAFE · music</li><li>A MISSISSIPPI BLUES · music</li><li>100% ACID JAZZ · music</li><li>Happy Christmas Radio · music</li><li>00-Radio Canada Montreal · talk</li><li>SMOOTH JAZZ DELUXE · music</li><li>Nature Radio Rain · music</li><li>70 80 90 Vibrazioni Rock Radio · music</li><li>#1 RdMix Love Songs · music</li><li>JAZU - Japanese Jazz · music</li><li>98.5 FM Montreal · music</li><li>CBC Radio 1 Vancouver · news</li><li>Choice Classic Rock · music</li><li>CHKG-FM 96.1 &quot;Fairchild Radio&quot; Vancouver, BC · music</li><li>730 CKNW · news</li><li>Royalty Free Music 24/7 - Ogg FLAC - Lossless Stereo · music</li><li>fsr:: fullspectrumradio.com :: dnb.dubstep.bass · music</li><li>Ambient Art Sound · music</li><li>Radio Canada Ici Première - Montréal, QC · music</li><li>Dead Moon Radio · music</li><li>CFMZ 96.3 &quot;The New Classical FM&quot; · music</li><li>Labgate Alternative Rock and Grunge · music</li><li>Radio Canada Ici Première Quebec City, QC · music</li><li>Coast to Coast AM (Art Bell) - DOPEBEAT · music</li><li>Midnight in the Desert (Art Bell) - DOPEBEAT · music</li><li>RDMIX ITALIAN VINTAGE 70 80 90 · music</li><li>Boom Tamil · music</li><li>CBC Radio One Edmonton · news</li><li>CBC Radio One - Toronto, ON (MP3 stream) · news</li><li>KracRadio EBM Industrial · music</li><li>CBC Radio One - Ottawa, ON (MP3 stream) · news</li><li>Suite Jazz Radio · music</li><li>CBC Music Eastern (formerly CBC Radio 2 Toronto) · music</li><li>93 Radio — Learn: Business &amp; Money · music</li><li>Canada At Large · music</li><li>exclusively Erasure · music</li><li>DKFM Shoegaze Radio · music</li><li>Z103.5 Toronto · music</li><li>Tamil.radio · music</li><li>Radio Canada Ici Musique  - Québec City, QC · music</li><li>CKYR-FM 106.7 &quot;Red FM&quot; Calgary, AB · music</li><li>WEFUNK · music</li><li>CBC Radio 1 Calgary (CBR - 1010 AM, 99.1 FM) · news</li><li>RED FM · music</li><li>CKBZ-FM 100.1 &quot;B-100&quot; Kamloops, BC · music</li><li>Classic House Music · music</li><li>CBC Radio One - Halifax, NS (MP3 stream) · news</li><li>CINA-FM 102.3 (Radio CINA Arabic Hits Stream)  Windsor, ON · music</li><li>CJFN 102.7 &quot;Country Rock Radio&quot; Peguis, Manitoba · music</li><li>TripHop Beats - Downtempo.Radio · music</li><li>CBC Radio One - Winnipeg, MB (MP3 stream) · news</li><li>100.3 KIIS FM · music</li><li>CBC Radio 1 Ottawa (CBO-FM) · news</li><li>CFIQ 640 &quot;Global News Radio&quot; Toronto, ON · news</li><li>LG73 · music</li><li>CIAT-FM 98.1 &quot;Cat Country 98&quot; Assiniboia, SK · music</li><li>70 80 90 ITALIA D&#x27;AUTORE · music</li><li>CKMQ-FM 101.1 &quot;Q101&quot; Merritt, BC · music</li><li>Holy Bible 24/7 · music</li><li>Nightscreen Radio · music</li><li>freeCodeCamp Code Radio · music</li><li>Stingray Smoot Jazz · music</li><li>KracRadio Electro · music</li><li>Stingray &#x27;&#x27;Classic Rock&#x27;&#x27; · music</li><li>CBC North - Iqaluit, NU · news</li><li>KracRadio Ambient · music</li><li>Jack FM Halifax · music</li><li>CKHZ-FM &quot;Hot Country 103.5&quot; Halifax, NS · music</li><li>Stoke FM · music</li><li>CKBD 98.1 &quot;2 Day FM&quot;  Lethbridge, AB · music</li><li>SHEMROON RADIO · music</li><li>TicToc Radio · music</li><li>CKKS-FM 107.5 &quot;Sonic&quot; Chilliwack, BC · music</li><li>CILV-FM 88.5 &quot;Live Eighty Eight Five&quot; - Ottawa, ON · music</li><li>Lapfox Radio (MP3 320k) · music</li><li>CBC Radio One - Vancouver, BC (MP3 stream) · news</li><li>CHLY 101.7 FM - Nanaimo, Vancouver Island · talk</li><li>Labgate Classic Rock · music</li><li>CKUA Radio Network · music</li><li>CBC Music Pacific (Vancouver) MP3 Stream · music</li><li>Calm Radio - Tibet · music</li><li>93 Radio — Nachrichten (Deutsch) · news</li><li>CKXU-FM 88.3 University of Lethbridge · music</li><li>CKAC 730 &quot;Radio Circulation&quot;  Montreal · music</li><li>Jazz FM CJRT · music</li><li>CIFM-FM 98.3 Kamloops, BC · music</li><li>CBC Radio One - Whitehorse (MP3 Stream) · music</li><li>KracRadio Metal · music</li><li>CALMRADIO.COM - Sleep Channel · music</li><li>KracRadio Rock · music</li><li>CBC Radio One - Victoria, BC (MP3 stream) · news</li><li>Toronto Global Radio - Freestyle · music</li><li>CHQR 770 Global News Radio - Calgary, AB · news</li><li>KracRadio Post-Punk &amp; Cold Wave · music</li><li>97.7 htz-fm · music</li><li>New Wave Radio · music</li><li>Alien Radio · music</li><li>CJLU 93.9 &quot;Nova Scotia&#x27;s Inspire FM&quot; Dartmouth/Halifax, Nova Scotia · music</li><li>AI Metal Radio · music</li><li>CINZ NET Radio · music</li><li>CJBZ-FM 93.3.&quot;B-93&quot; Lethbridge, AB · music</li><li>PopCanRocks.ca · music</li><li>CHAH &quot;My Radio 580&quot; Edmonton, AB · music</li><li>Boulevard BLVD 102.1 Quebec · music</li><li>jb radio 2 · music</li><li>Prog Palace Radio&#x27;s The Armory · music</li><li>Lapfox Radio (FLAC) · music</li><li>CBC Radio One - CFGB-FM - Happy Valley-Goose Bay - NL - 89.5 FM · music</li><li>CBC Radio One - Quebec City, QC (MP3) · news</li><li>CFYT 106.9 Dawson City, YT · music</li><li>BigHit90s · music</li><li>BigHitBeatles · music</li><li>CBC Radio One - London, ON (MP3 stream) · news</li><li>93 Radio — Learn: Security &amp; Compliance · music</li><li>Indie88 · music</li><li>KracRadio Jazz · music</li><li>The Lynx Country Classics · music</li><li>ZENO FM ZINGZING · music</li><li>CBC Music Pacific · music</li><li>Hits 93 Toronto · music</li><li>96 KOOL FM · music</li><li>Flow 98 7 CKFG-FM - Toronto · music</li><li>CKJR &quot;Sports 1440&quot; Wetaskiwin, AB (MP3 Stream) · news</li><li>CJAD 800 · news</li><li>Get Rockin&#x27; Canada · music</li><li>CBC Music Eastern (Toronto) MP3 Stream · music</li><li>CBC Radio One - St. John&#x27;s, NL (MP3 stream) · news</li><li>Ottawa Live 885 (CLIVFM) · music</li><li>Christmas Songs Radio · music</li><li>KracRadio Folk &amp; Acoustic · music</li><li>Paskong Pinoy TV · music</li><li>CBC Radio One - Nord Quebec (MP3 stream) · news</li><li>CHMB FM1320华侨之声网络音乐台 · music</li><li>Cabin Radio.ca - Yellowknife, NT · music</li><li>Red FM 88.9 · music</li><li>CBC Music Atlantic (Halifax) MP3 Stream · music</li><li>Lighthouse VOAR-FM · music</li><li>CJNY-FM 106.3 &quot;The Journey&quot; Vancouver, BC · music</li><li>93.7 K Country · music</li><li>CHYM 96.7 · music</li><li>CBC Radio One - Sudbury, ON (MP3 stream) · news</li><li>CHOC 88.7 · music</li><li>Royalty Free Music 24/7 - MP3 - 32K Mono · music</li><li>CHLB-FM &quot;Wild 95.5&quot; Lethbridge, AB · music</li><li>Labgate Radio Progressive Rock · music</li><li>CKFX-FM &quot;101.9 Rock&quot; North Bay, ON · music</li><li>CBC Radio One - Regina, SK (MP3 stream) · news</li><li>CBC Radio One - Charlottetown, PE · news</li><li>Radio Elysium · music</li><li>Euro Nation · music</li></ul></div><!--/prerender--></div>
 
 <div class="player" id="player" aria-live="polite">
   <div class="in">
@@ -557,9 +588,49 @@ function ago(ms) {
 }
 ICON.news = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 9v11"/></svg>';
 const newsRow = (h) => `<a class="nrow" href="${esc(h.url)}" target="_blank" rel="noopener noreferrer"><span class="ni">${ICON.news}</span><span class="nt"><b>${esc(h.title)}</b><small>${esc(h.source || '')}${h.publishedAtEpochMillis ? ' · ' + ago(h.publishedAtEpochMillis) : ''}</small></span></a>`;
-const tile = (s, size) => `<button type="button" class="tile${current && current.id === s.id ? ' on' : ''}" data-id="${esc(s.id)}" data-size="${size}" style="--s:${size}">${logoHtml(s)}<b>${esc(s.name)}</b></button>`;
+const badge = (s) => s.country ? `<img class="fb" src="${flagUrl(s.country)}" alt="" width="24" height="24" loading="lazy">` : '';
+const tile = (s, size) => `<button type="button" class="tile${current && current.id === s.id ? ' on' : ''}" data-id="${esc(s.id)}" data-size="${size}" style="--s:${size}"><span class="tlogo" style="--s:${size}">${logoHtml(s)}${badge(s)}</span><b>${esc(s.name)}</b></button>`;
 const slot = (s) => `<button type="button" class="slot${current && current.id === s.id ? ' on' : ''}" data-id="${esc(s.id)}">${logoHtml(s)}<b>${esc(s.name)}</b>${ICON.play}</button>`;
 const yourCountry = (code) => `<a class="yourc" data-code="${code}" href="${slugOf(code)}/"><img class="flag" src="${flagUrl(code)}" alt="" width="56" height="56"><span class="tx"><small>Your country</small><b>${esc(countryName(code))}</b><em>Radio and news</em></span><span class="go">Open</span></a>`;
+
+let myCountry = load('radio.country', null);
+const wide = () => matchMedia('(min-width: 900px)').matches;
+
+/** On wide screens the details pane is never empty: it opens on the last played station, else the country's top one (not started). */
+function paneStation(fallback) {
+  if (current || !wide()) return;
+  const st = recent[0] || fallback;
+  if (!st) return;
+  current = st;
+  computeNeighbors(st);
+  renderPv();
+}
+
+const CHEV_DOWN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
+function openCountrySheet(onPick) {
+  let box = $('csheet');
+  if (!box) { box = document.createElement('div'); box.id = 'csheet'; box.className = 'csheet'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Choose a country'); document.body.appendChild(box); }
+  const list = COUNTRIES.map((c) => ({ code: c.code, name: countryName(c.code), n: (app(c.code) || {}).stations })).sort((a, b) => a.name.localeCompare(b.name));
+  box.innerHTML = '<div class="card"><h3>Choose a country</h3><input class="csearch" type="search" placeholder="Search countries" autocomplete="off" aria-label="Search countries"><div class="clist"></div></div>';
+  const q = box.querySelector('.csearch');
+  const out = box.querySelector('.clist');
+  const draw = () => {
+    const t = q.value.trim().toLowerCase();
+    const m = list.filter((c) => !t || c.name.toLowerCase().includes(t) || c.code.toLowerCase() === t);
+    out.innerHTML = m.map((c) => `<button type="button" class="crow${c.code === myCountry ? ' on' : ''}" data-code="${c.code}"><img src="${flagUrl(c.code)}" alt="" loading="lazy" width="34" height="34"><b>${esc(c.name)}</b><small>${c.n ?? ''}</small></button>`).join('') || '<div class="empty">No country found.</div>';
+  };
+  const close = () => { box.classList.remove('show'); document.removeEventListener('keydown', onKey); };
+  const onKey = (e) => { if (e.key === 'Escape') close(); };
+  box.onclick = (e) => {
+    const r = e.target.closest('.crow');
+    if (r) { close(); onPick(r.dataset.code); } else if (e.target === box) close();
+  };
+  document.addEventListener('keydown', onKey);
+  q.addEventListener('input', draw);
+  draw();
+  box.classList.add('show');
+  q.focus();
+}
 
 async function renderHome() {
   route = { code: null };
@@ -568,63 +639,69 @@ async function renderHome() {
   view.innerHTML = `
     <div class="top">${LOGO}<h1>TUNO</h1><a class="iconbtn about-btn" href="about.html" aria-label="About TUNO"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5.5M12 7.6v.1"/></svg></a></div>
     <div class="fixed">${supportHtml()}
-      <div class="search">${ICON.search}<input id="q" type="search" placeholder="Search a country or station" autocomplete="off" aria-label="Search a country or station"></div></div>
+      <div class="search merged"><button type="button" class="cchip" id="cchip" aria-label="Choose a country"></button><span class="sdiv"></span><input id="q" type="search" placeholder="Search stations or countries" autocomplete="off" aria-label="Search stations or countries"></div></div>
     <div id="home-lists"><div class="empty">Loading…</div></div>
     <footer><span>© aXar</span><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="https://axarapps.github.io/games/">Games</a><a href="mailto:akarafilovski@gmail.com">Contact</a></footer>`;
   wireSupport();
   await Promise.all([getIndex(), getCountries()]);
   if (route.code !== null) return;   // the user already moved on while this loaded
-  const mine = await detectCountry();
+  let mine = myCountry || await detectCountry();
   if (route.code !== null) return;
+  myCountry = mine;
   let starters = [];
   let startersLoaded = false;
-  getCountry(mine).then((l) => {
-    starters = l.filter((st) => st.stream.url.startsWith('https:')).slice(0, 6);
-  }).catch(() => {}).finally(() => { startersLoaded = true; if (route.code === null && homeDraw) homeDraw(); });
+  const chip = $('cchip');
+  const drawChip = () => { chip.innerHTML = `<img src="${flagUrl(mine)}" alt="" width="30" height="30">${CHEV_DOWN}`; chip.title = countryName(mine); };
+  const loadStarters = () => {
+    startersLoaded = false;
+    const code = mine;
+    getCountry(code).then((l) => {
+      if (code !== mine) return;
+      starters = l.filter((st) => st.stream.url.startsWith('https:')).slice(0, 8);
+      paneStation(starters[0]);
+    }).catch(() => { starters = []; }).finally(() => { if (code === mine) { startersLoaded = true; if (route.code === null && homeDraw) homeDraw(); } });
+  };
+  drawChip();
+  loadStarters();
+  chip.addEventListener('click', () => openCountrySheet((code) => {
+    mine = code; myCountry = code; save('radio.country', code);
+    drawChip(); loadStarters(); draw();
+  }));
   const q = $('q');
   const list = COUNTRIES.map((c) => app(c.code)).sort((a, b) => a.name.localeCompare(b.name));
   const card = (a) => `<a class="app" data-code="${a.code}" href="${slugOf(a.code)}/" style="--a:${a.accent}">
         <img class="flag" src="${flagUrl(a.code)}" alt="" loading="lazy" width="44" height="44"><b>${esc(a.name.replace(/^Radio /, ''))}</b><small>${a.stations}</small></a>`;
   const draw = () => {
     const term = q.value.trim().toLowerCase();
-    const match = (a) => !term || a.name.toLowerCase().includes(term) || countryName(a.code).toLowerCase().includes(term) || a.code.toLowerCase() === term;
-    const m = list.filter(match);
-    const rec = recent.filter((r) => !isFav(r.id)).slice(0, 8);
-    const returning = favs.length > 0 || recent.length > 0 || recentCountries.length > 0;
+    const match = (a) => a.name.toLowerCase().includes(term) || countryName(a.code).toLowerCase().includes(term) || a.code.toLowerCase() === term;
+    const rec = recent.filter((r) => !isFav(r.id)).slice(0, 10);
     const sk = '<div class="skslots">' + '<div class="shim"></div>'.repeat(6) + '</div>';
-    const start = !recent.length && (starters.length || !startersLoaded) ? `<div class="label">Start listening</div>` + (starters.length ? `<div class="slots">${starters.map(slot).join('')}</div>` : sk) : '';
     let html = '';
     if (!term) {
-      if (!returning) html += yourCountry(mine) + start;
-      html += `<div class="label">Favorites</div>`;
-      html += favs.length ? `<div class="tiles">${favs.map((f) => tile(f, 84)).join('')}</div>`
-        : returning ? '' : `<div class="favempty"><span>${ICON.star}</span><p>Your favorite stations will be here.<br>Tap the star next to a station to add it.</p></div>`;
-      if (returning && !favs.length) html = html.replace('<div class="label">Favorites</div>', '');
-      if (rec.length) html += `<div class="label">Recent</div><div class="tiles">${rec.map((r) => tile(r, 72)).join('')}</div>`;
-      // discovery (start listening, news) steps aside once you have played something and have your own content
-      const discovery = !(recent.length > 0 && (favs.length > 0 || rec.length > 0));
-      if (returning && discovery) html += start + '<div id="home-news"><div class="label">News</div>' + '<div class="sknews"><div class="shim"></div><div><div class="shim"></div><div class="shim"></div></div></div>'.repeat(2) + '</div>';
+      if (favs.length) html += `<div class="label">Favorites<small>all countries</small></div><div class="tiles">${favs.map((f) => tile(f, 84)).join('')}</div>`;
+      if (rec.length) html += `<div class="label">Recently played</div><div class="tiles">${rec.map((r) => tile(r, 72)).join('')}</div>`;
+      html += `<div class="labrow"><div class="label">Radio in ${esc(countryName(mine))}</div><a href="${slugOf(mine)}/" data-code="${mine}">See all</a></div>`;
+      html += starters.length ? `<div class="slots">${starters.map(slot).join('')}</div>` : startersLoaded ? '<div class="empty">No stations for this country yet.</div>' : sk;
+      html += '<div id="home-news"></div>';
+      if (TUNO.live) html += tunoCard();
+    } else {
+      const m = list.filter(match);
+      if (m.length) html += '<div class="label">Countries</div><div class="apps">' + m.map(card).join('') + '</div>';
     }
-    if (m.length) {
-      if (term) html += '<div class="label">Countries</div>';
-      else html += `<button type="button" class="label fold${countriesOpen ? ' open' : ''}" data-toggle="countries" aria-expanded="${countriesOpen}">Countries<span>${m.length}</span>${ICON.chev}</button>`;
-      if (term || countriesOpen) html += `<div class="apps">${m.map(card).join('')}</div>`;
-      else {
-        const quick = [...new Set([mine, ...recentCountries])].slice(0, 6).map((c) => list.find((x) => x.code === c)).filter(Boolean);
-        html += `<div class="quick">${quick.map(card).join('')}</div>`;
-      }
-    }
-    if (!term && TUNO.live) html += tunoCard();
     let hits = [];
     if (term.length >= 2) {
       hits = searchStations(term);
       const loading = prefetchState.done < prefetchState.total;
-      html += `<div class="label">Stations</div>` + (hits.length ? `<div class="list">${hits.map(stationRow).join('')}</div>` : `<div class="empty">${loading ? 'Searching…' : 'No station found.'}</div>`);
+      const mineHits = hits.filter((h) => h.country === mine);
+      const otherHits = hits.filter((h) => h.country !== mine);
+      if (mineHits.length) html += `<div class="label">In ${esc(countryName(mine))}</div><div class="list">${mineHits.map(stationRow).join('')}</div>`;
+      if (otherHits.length) html += `<div class="label">Other countries</div><div class="list">${otherHits.map(stationRow).join('')}</div>`;
+      if (!hits.length) html += `<div class="label">Stations</div><div class="empty">${loading ? 'Searching…' : 'No station found.'}</div>`;
       if (loading && hits.length) html += `<p class="note" style="text-align:center">Still searching: ${prefetchState.done} of ${prefetchState.total} countries</p>`;
     }
     $('home-lists').innerHTML = html || '<div class="empty">Nothing found.</div>';
     shown = hits.concat(favs, rec, recent, starters);
-    if (!term && returning) getNews(mine).then((n) => {
+    if (!term) getNews(mine).then((n) => {
       const box = $('home-news');
       if (box && route.code === null) box.innerHTML = n.length ? '<div class="label">News</div>' + n.slice(0, 2).map(newsRow).join('') : '';
     });
@@ -633,6 +710,7 @@ async function renderHome() {
   q.addEventListener('input', () => { if (q.value.trim().length >= 2) prefetchAll(() => { if (q.isConnected && q.value.trim().length >= 2) draw(); }); draw(); });
   q.addEventListener('focus', () => prefetchAll(() => { if (q.isConnected && q.value.trim().length >= 2) draw(); }), { once: true });
   draw();
+  paneStation(null);
   window.scrollTo(0, 0);
 }
 
@@ -660,6 +738,7 @@ async function renderCountry(code) {
   // Browsers block old http streams on a secure page, so only https stations are listed here (all of them play in the apps).
   const appOnly = stations.filter((s) => !s.stream.url.startsWith('https:')).length;
   stations = stations.filter((s) => s.stream.url.startsWith('https:'));
+  paneStation(stations[0]);
   const cats = ['all', 'fav', ...Object.keys(CATEGORY).filter((k) => stations.some((s) => s.category === k))];
   function radioTab() {
   $('ctab').innerHTML = `<div class="search">${ICON.search}<input id="q" type="search" placeholder="Search stations" autocomplete="off" aria-label="Search stations" value="${esc(listState.q)}"></div><div class="chips" id="chips"></div><div id="stations"></div>`;

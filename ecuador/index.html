@@ -11,8 +11,8 @@
 })();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Radio Ecuador: listen to 92 live stations online | TUNO</title>
-<meta name="description" content="Listen to 92 live radio stations from Ecuador online, free and without ads. Music, news, talk and sports: search, tap and play.">
+<title>Radio Ecuador: listen to 235 live stations online | TUNO</title>
+<meta name="description" content="Listen to 235 live radio stations from Ecuador online, free and without ads. Music, news, talk and sports: search, tap and play.">
 <meta name="theme-color" content="#0A1020">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="canonical" href="https://axarapps.github.io/radio/ecuador/">
@@ -22,8 +22,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="TUNO">
-<meta property="og:title" content="Radio Ecuador: listen to 92 live stations online | TUNO">
-<meta property="og:description" content="Listen to 92 live radio stations from Ecuador online, free and without ads. Music, news, talk and sports: search, tap and play.">
+<meta property="og:title" content="Radio Ecuador: listen to 235 live stations online | TUNO">
+<meta property="og:description" content="Listen to 235 live radio stations from Ecuador online, free and without ads. Music, news, talk and sports: search, tap and play.">
 <meta property="og:image" content="https://axarapps.github.io/radio/icons/og.png">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://axarapps.github.io/radio/ecuador/">
@@ -299,12 +299,13 @@
   .pempty b { font: 700 20px 'Sora', sans-serif; color: var(--text); }
   .pempty .tmark { transform: scale(2.4); margin: 0 0 10px; }
   @media (min-width: 900px) {
-    .wrap { max-width: none; margin: 0; width: 56%; }
-    .pview { left: 56%; z-index: 5; transform: none; visibility: visible; border-left: 1px solid var(--border); background: transparent; }
+    .wrap { max-width: none; margin: 0; width: 54%; }
+    .pview { left: 54%; z-index: 5; transform: none; visibility: visible; border-left: 1px solid var(--border); background: transparent; }
     .player { display: none !important; }
     body:has(#player.show) .wrap { padding-bottom: calc(20px + env(safe-area-inset-bottom)); }
     .pv-back { display: none !important; }
-    .pbgfade { background: linear-gradient(rgba(10,16,32,.5), rgba(10,16,32,.92)); }
+    /* the details pane continues the page background, like the tablet app (no blurred cover) */
+    .pbgimg, .pbgfade { display: none; }
   }
   @media (min-width: 600px) and (max-width: 899px) and (orientation: portrait) {
     /* portrait tablet: the list on top, the player as a strip at the bottom (cover on the left) */
@@ -322,6 +323,36 @@
     .pvlogo .tmark { transform: scale(1.3); }
     .pempty { grid-column: 1 / 3; }
   }
+  /* merged home: the search bar starts with the country chip */
+  .search.merged { display: flex; align-items: center; height: 50px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); padding: 0 6px; }
+  .search.merged:focus-within { border-color: var(--accent); }
+  .search.merged input { flex: 1; min-width: 0; height: 100%; border: 0; border-radius: 0; background: transparent; padding: 0 16px 0 12px; outline: 0; }
+  .cchip { all: unset; cursor: pointer; display: flex; align-items: center; gap: 6px; height: 38px; padding: 0 8px 0 4px; border-radius: 999px; background: var(--chip); flex: none; }
+  .cchip img { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; }
+  .cchip svg { position: static; width: 16px; height: 16px; color: var(--muted); }
+  .cchip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .sdiv { width: 1px; height: 24px; background: var(--border); margin-left: 8px; flex: none; }
+  .tlogo { position: relative; display: block; width: calc(var(--s) * 1px); height: calc(var(--s) * 1px); }
+  .tlogo .logo { width: 100%; height: 100%; }
+  .tlogo .fb { position: absolute; top: -4px; right: -4px; width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--bg); object-fit: cover; background: var(--tile); }
+  .label small { text-transform: none; letter-spacing: 0; font-weight: 600; color: var(--dim); margin-left: 8px; }
+  .labrow { display: flex; align-items: baseline; justify-content: space-between; }
+  .labrow .label small { text-transform: none; letter-spacing: 0; font-weight: 600; color: var(--dim); margin-left: 8px; }
+  .labrow a { color: var(--accent); font: 700 14px 'Figtree', sans-serif; text-decoration: none; margin-top: 22px; }
+  .csheet { position: fixed; inset: 0; z-index: 60; display: none; background: rgba(5,8,18,.62); }
+  .csheet.show { display: flex; align-items: flex-end; justify-content: center; }
+  .csheet .card { width: 100%; max-width: 560px; max-height: 86vh; display: flex; flex-direction: column; background: var(--bg); border: 1px solid var(--border); border-radius: 28px 28px 0 0; padding: 18px 16px 0; }
+  .csheet h3 { margin: 0 0 12px; font-size: 20px; }
+  .csheet .csearch { height: 46px; width: 100%; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text); padding: 0 16px; font: inherit; outline: 0; margin-bottom: 8px; }
+  .csheet .csearch:focus { border-color: var(--accent); }
+  .csheet .clist { overflow-y: auto; margin: 0 -8px; padding: 0 8px 16px; }
+  .crow { all: unset; cursor: pointer; display: flex; align-items: center; gap: 12px; width: 100%; box-sizing: border-box; padding: 9px 8px; border-radius: 14px; }
+  .crow:hover, .crow:focus-visible { background: var(--chip); }
+  .crow img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; flex: none; }
+  .crow b { flex: 1; font-weight: 700; }
+  .crow small { color: var(--dim); }
+  .crow.on b { color: var(--accent); }
+  @media (min-width: 600px) { .csheet.show { align-items: center; } .csheet .card { border-radius: 28px; max-height: 80vh; } }
   .btn.play { display: flex; align-items: center; justify-content: center; gap: 8px; background: var(--chip); }
   .btn.play svg { width: 18px; height: 18px; flex: none; }
   .shim { background: linear-gradient(90deg, rgba(255,255,255,.06), rgba(255,255,255,.15), rgba(255,255,255,.06)); background-size: 200% 100%; animation: shim 1.3s linear infinite; border-radius: 14px; }
@@ -334,11 +365,11 @@
   .toast.show { opacity: 1; }
   @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TUNO", "item": "https://axarapps.github.io/radio/"}, {"@type": "ListItem", "position": 2, "name": "Radio Ecuador", "item": "https://axarapps.github.io/radio/ecuador/"}]}, {"@type": "ItemList", "name": "Radio stations in Ecuador", "numberOfItems": 92, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Radio Canela Pichincha"}, {"@type": "ListItem", "position": 2, "name": "Radio Canela Guayas"}, {"@type": "ListItem", "position": 3, "name": "la chismosa"}, {"@type": "ListItem", "position": 4, "name": "Radio La Otra - 91.3 FM"}, {"@type": "ListItem", "position": 5, "name": "La Nueva Unica"}, {"@type": "ListItem", "position": 6, "name": "Radio América 104.5 FM"}, {"@type": "ListItem", "position": 7, "name": "Los 40 Ecuador"}, {"@type": "ListItem", "position": 8, "name": "Radio Canela Pichincha 106.5 FM"}, {"@type": "ListItem", "position": 9, "name": "La Main Street (Radios Ecuador Online)"}, {"@type": "ListItem", "position": 10, "name": "Radio Canela 106.5 FM"}, {"@type": "ListItem", "position": 11, "name": "Radio Onda Positiva 94.1 FM"}, {"@type": "ListItem", "position": 12, "name": "Radio Andina"}, {"@type": "ListItem", "position": 13, "name": "DIBLU FM 88.9"}, {"@type": "ListItem", "position": 14, "name": "Radio Canela Imbabura 92.7 FM"}, {"@type": "ListItem", "position": 15, "name": "Radio Armonía 100.1 FM"}, {"@type": "ListItem", "position": 16, "name": "La 961 - Suprema estacion"}, {"@type": "ListItem", "position": 17, "name": "Radio Rumba 107.3 FM"}, {"@type": "ListItem", "position": 18, "name": "Antena Uno 90.5"}, {"@type": "ListItem", "position": 19, "name": "HCJB La Voz de los Andes 89.3 FM"}, {"@type": "ListItem", "position": 20, "name": "Armonica FM"}, {"@type": "ListItem", "position": 21, "name": "Radio Canela Azuay 107.3 FM"}, {"@type": "ListItem", "position": 22, "name": "Cómplice FM 99.7 FM"}, {"@type": "ListItem", "position": 23, "name": "Música para ver llover"}, {"@type": "ListItem", "position": 24, "name": "RCN CATOLICA NACIONAL"}, {"@type": "ListItem", "position": 25, "name": "Gualaceo Stereo 92.7"}, {"@type": "ListItem", "position": 26, "name": "RTP 96.5 FM"}, {"@type": "ListItem", "position": 27, "name": "Rockeando con Reguetón"}, {"@type": "ListItem", "position": 28, "name": "No es merengue es una merengazo"}, {"@type": "ListItem", "position": 29, "name": "Radio Mágica 87.7 (Ecuador)"}, {"@type": "ListItem", "position": 30, "name": "Radio Super Sol - 96.3 FM"}, {"@type": "ListItem", "position": 31, "name": "Radio Eres"}, {"@type": "ListItem", "position": 32, "name": "Café Radio 91.7 FM"}, {"@type": "ListItem", "position": 33, "name": "R.S.N. La Indestructible"}, {"@type": "ListItem", "position": 34, "name": "machdeportes"}, {"@type": "ListItem", "position": 35, "name": "MANIATICARADIO"}, {"@type": "ListItem", "position": 36, "name": "Radio Activa"}, {"@type": "ListItem", "position": 37, "name": "Radio Canela Morona Santiago 91.7 FM"}, {"@type": "ListItem", "position": 38, "name": "La Metro"}, {"@type": "ListItem", "position": 39, "name": "Radio Rumba"}, {"@type": "ListItem", "position": 40, "name": "La Radio Redonda Guayaquil"}, {"@type": "ListItem", "position": 41, "name": "Amazonas FM 92.1"}, {"@type": "ListItem", "position": 42, "name": "Tropicalida"}, {"@type": "ListItem", "position": 43, "name": "Radio Canela Manabí 102.5 FM"}, {"@type": "ListItem", "position": 44, "name": "Radio Elite 99.7 FM"}, {"@type": "ListItem", "position": 45, "name": "Radio Canela Chimborazo 94.5 FM"}, {"@type": "ListItem", "position": 46, "name": "la voz del Tomebamba"}, {"@type": "ListItem", "position": 47, "name": "Radio Canela El Oro 100.7 FM"}, {"@type": "ListItem", "position": 48, "name": "Brisa Azul FM"}, {"@type": "ListItem", "position": 49, "name": "Pitazo Inicial - Radio Antena Uno"}, {"@type": "ListItem", "position": 50, "name": "Forever Radio 92.5"}, {"@type": "ListItem", "position": 51, "name": "Play Radio Online"}, {"@type": "ListItem", "position": 52, "name": "Católica Cuenca 98.1 FM"}, {"@type": "ListItem", "position": 53, "name": "Radio La Red 102.1 FM"}, {"@type": "ListItem", "position": 54, "name": "area deportiva"}, {"@type": "ListItem", "position": 55, "name": "Radio Pichincha"}, {"@type": "ListItem", "position": 56, "name": "Rosate con bachata"}, {"@type": "ListItem", "position": 57, "name": "Modelo 97.7 FM"}, {"@type": "ListItem", "position": 58, "name": "Play FM 95.3"}, {"@type": "ListItem", "position": 59, "name": "Radio Ultimito Mix"}, {"@type": "ListItem", "position": 60, "name": "Radio Gaviota 105.1 FM"}, {"@type": "ListItem", "position": 61, "name": "Radio Quito 760 AM"}, {"@type": "ListItem", "position": 62, "name": "FB Radio 105.7 FM"}, {"@type": "ListItem", "position": 63, "name": "Metro Stereo"}, {"@type": "ListItem", "position": 64, "name": "Pon salsa y todo norte"}, {"@type": "ListItem", "position": 65, "name": "Radio Platinum Fm"}, {"@type": "ListItem", "position": 66, "name": "Clásica FM"}, {"@type": "ListItem", "position": 67, "name": "RADIO ECOS DE RUMIÑAHUI 88.9 FM"}, {"@type": "ListItem", "position": 68, "name": "Radio11Q 104.9 FM"}, {"@type": "ListItem", "position": 69, "name": "Pa ti Pati cumbia"}, {"@type": "ListItem", "position": 70, "name": "Flama Plus 104.5 FM"}, {"@type": "ListItem", "position": 71, "name": "RADIO LA UNIKA 92.3FM"}, {"@type": "ListItem", "position": 72, "name": "FM MUNDO 98.1 FM"}, {"@type": "ListItem", "position": 73, "name": "Radio Alegria"}, {"@type": "ListItem", "position": 74, "name": "Contigo FM 104.9"}, {"@type": "ListItem", "position": 75, "name": "PM RADIO Quevedo"}, {"@type": "ListItem", "position": 76, "name": "Contigo Fm"}, {"@type": "ListItem", "position": 77, "name": "La99Radio"}, {"@type": "ListItem", "position": 78, "name": "Ecua Stereo Bohemia"}, {"@type": "ListItem", "position": 79, "name": "Cañar Stereo 97.3 FM"}, {"@type": "ListItem", "position": 80, "name": "Radio Evolución 107.7 FM"}, {"@type": "ListItem", "position": 81, "name": "super 949"}, {"@type": "ListItem", "position": 82, "name": "Radio Canela Napo 106.1 FM"}, {"@type": "ListItem", "position": 83, "name": "RADIO IMPACTO 107.9"}, {"@type": "ListItem", "position": 84, "name": "Radio DJ's Retro"}, {"@type": "ListItem", "position": 85, "name": "Radio Turbo 106.9 FM"}, {"@type": "ListItem", "position": 86, "name": "Expresiun FM 102.9"}, {"@type": "ListItem", "position": 87, "name": "TURBO FM - 93.3 FM TUNGURAHUA"}, {"@type": "ListItem", "position": 88, "name": "Radio Mix 105.7 FM"}, {"@type": "ListItem", "position": 89, "name": "Radio Xtrema FM"}, {"@type": "ListItem", "position": 90, "name": "MelodiaFM"}, {"@type": "ListItem", "position": 91, "name": "Radio Tambo Mix"}, {"@type": "ListItem", "position": 92, "name": "Radio 27 Electro"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TUNO", "item": "https://axarapps.github.io/radio/"}, {"@type": "ListItem", "position": 2, "name": "Radio Ecuador", "item": "https://axarapps.github.io/radio/ecuador/"}]}, {"@type": "ItemList", "name": "Radio stations in Ecuador", "numberOfItems": 100, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Radio Disney Ecuador 93.7 FM Guayaquil - Salinas"}, {"@type": "ListItem", "position": 2, "name": "Radio La Metro Stereo 88.5 FM Quito / 95.7 FM Guayaquil"}, {"@type": "ListItem", "position": 3, "name": "Radio Quito 760 AM"}, {"@type": "ListItem", "position": 4, "name": "La Main Street (Radios Ecuador Online)"}, {"@type": "ListItem", "position": 5, "name": "super 949"}, {"@type": "ListItem", "position": 6, "name": "Radio Urbana 96.1fm"}, {"@type": "ListItem", "position": 7, "name": "Armonica FM"}, {"@type": "ListItem", "position": 8, "name": "Forever Radio 92.5"}, {"@type": "ListItem", "position": 9, "name": "Radio Canela Imbabura 92.7 FM"}, {"@type": "ListItem", "position": 10, "name": "Ecuatorial fm"}, {"@type": "ListItem", "position": 11, "name": "Clásica FM"}, {"@type": "ListItem", "position": 12, "name": "Majestad FM 89.7 Quito"}, {"@type": "ListItem", "position": 13, "name": "Música para ver llover"}, {"@type": "ListItem", "position": 14, "name": "Pa ti Pati cumbia"}, {"@type": "ListItem", "position": 15, "name": "Radio Sucesos 101.7 FM"}, {"@type": "ListItem", "position": 16, "name": "No es merengue es una merengazo"}, {"@type": "ListItem", "position": 17, "name": "Rosate con bachata"}, {"@type": "ListItem", "position": 18, "name": "Radio Super Sol - 96.3 FM"}, {"@type": "ListItem", "position": 19, "name": "Radio Canela Manabí 102.5 FM"}, {"@type": "ListItem", "position": 20, "name": "Tu Consentida Radio Riobamba - Ecuador"}, {"@type": "ListItem", "position": 21, "name": "Rockeando con Reguetón"}, {"@type": "ListItem", "position": 22, "name": "Radio Centro Quito 97.7 FM"}, {"@type": "ListItem", "position": 23, "name": "Swing RadioTV"}, {"@type": "ListItem", "position": 24, "name": "Radio Canela El Oro 100.7 FM"}, {"@type": "ListItem", "position": 25, "name": "Radio Ultimito Mix"}, {"@type": "ListItem", "position": 26, "name": "Café Radio 91.7 FM"}, {"@type": "ListItem", "position": 27, "name": "Radio Canela Azuay 107.3 FM"}, {"@type": "ListItem", "position": 28, "name": "Salzuca Radio"}, {"@type": "ListItem", "position": 29, "name": "San Fernando Radio 94.5 FM"}, {"@type": "ListItem", "position": 30, "name": "San Lorenzo Online"}, {"@type": "ListItem", "position": 31, "name": "Sanga04 Stereo"}, {"@type": "ListItem", "position": 32, "name": "VivaCatamayo Radio Web"}, {"@type": "ListItem", "position": 33, "name": "Rstreaming.Net"}, {"@type": "ListItem", "position": 34, "name": "Sentimientos"}, {"@type": "ListItem", "position": 35, "name": "Rtv Tu Radio 95.9 FM"}, {"@type": "ListItem", "position": 36, "name": "Volcano Radio"}, {"@type": "ListItem", "position": 37, "name": "Voz del Upano"}, {"@type": "ListItem", "position": 38, "name": "RVT"}, {"@type": "ListItem", "position": 39, "name": "Radio Armonía 100.1 FM"}, {"@type": "ListItem", "position": 40, "name": "Wenza Radio"}, {"@type": "ListItem", "position": 41, "name": "AUTO DJ"}, {"@type": "ListItem", "position": 42, "name": "SR Radio"}, {"@type": "ListItem", "position": 43, "name": "Católica Cuenca 98.1 FM"}, {"@type": "ListItem", "position": 44, "name": "StacionFm"}, {"@type": "ListItem", "position": 45, "name": "RADIO IMPACTO 107.9"}, {"@type": "ListItem", "position": 46, "name": "Su Comadrita Radio"}, {"@type": "ListItem", "position": 47, "name": "Radio La Red 102.1 FM"}, {"@type": "ListItem", "position": 48, "name": "Antena Uno 90.5"}, {"@type": "ListItem", "position": 49, "name": "Radio Mix 105.7 FM"}, {"@type": "ListItem", "position": 50, "name": "Radio Carisma"}, {"@type": "ListItem", "position": 51, "name": "La N Radio 107.5 FM"}, {"@type": "ListItem", "position": 52, "name": "Amazonas FM 92.1"}, {"@type": "ListItem", "position": 53, "name": "Radio Pichincha"}, {"@type": "ListItem", "position": 54, "name": "MelodiaFM"}, {"@type": "ListItem", "position": 55, "name": "Radio Génesis"}, {"@type": "ListItem", "position": 56, "name": "Tomebamba FM"}, {"@type": "ListItem", "position": 57, "name": "Radio Elite 99.7 FM"}, {"@type": "ListItem", "position": 58, "name": "Old Robot Radio"}, {"@type": "ListItem", "position": 59, "name": "Tropicentro Radio"}, {"@type": "ListItem", "position": 60, "name": "Radio Jesús Fuente de Vida"}, {"@type": "ListItem", "position": 61, "name": "Modelo 97.7 FM"}, {"@type": "ListItem", "position": 62, "name": "Brisa Azul FM"}, {"@type": "ListItem", "position": 63, "name": "Panamericana FM"}, {"@type": "ListItem", "position": 64, "name": "Radio Colorado 91.7"}, {"@type": "ListItem", "position": 65, "name": "Koka Hit Radio"}, {"@type": "ListItem", "position": 66, "name": "Radio La Poderosa"}, {"@type": "ListItem", "position": 67, "name": "Radio Gaviota 105.1 FM"}, {"@type": "ListItem", "position": 68, "name": "R.S.N. La Indestructible"}, {"@type": "ListItem", "position": 69, "name": "La Buenota Radio"}, {"@type": "ListItem", "position": 70, "name": "Radio Cristo del consuelo"}, {"@type": "ListItem", "position": 71, "name": "La voz de Crucita"}, {"@type": "ListItem", "position": 72, "name": "Radical FM"}, {"@type": "ListItem", "position": 73, "name": "RCN CATOLICA NACIONAL"}, {"@type": "ListItem", "position": 74, "name": "Radio Los Lagos"}, {"@type": "ListItem", "position": 75, "name": "Play Radio Online"}, {"@type": "ListItem", "position": 76, "name": "Austral Radio 91.3 FM"}, {"@type": "ListItem", "position": 77, "name": "Radio Activa"}, {"@type": "ListItem", "position": 78, "name": "RTP 96.5 FM"}, {"@type": "ListItem", "position": 79, "name": "Radio Canela Morona Santiago 91.7 FM"}, {"@type": "ListItem", "position": 80, "name": "Radio Rumba"}, {"@type": "ListItem", "position": 81, "name": "Expresiun FM 102.9"}, {"@type": "ListItem", "position": 82, "name": "HCJB 2"}, {"@type": "ListItem", "position": 83, "name": "Ecua Zona Stereo"}, {"@type": "ListItem", "position": 84, "name": "Ecuador En Directo"}, {"@type": "ListItem", "position": 85, "name": "Radio Alegria"}, {"@type": "ListItem", "position": 86, "name": "La Xtrema FM (El Pangui)"}, {"@type": "ListItem", "position": 87, "name": "Radio Bonita 89.3 FM"}, {"@type": "ListItem", "position": 88, "name": "PM RADIO Quevedo"}, {"@type": "ListItem", "position": 89, "name": "Radio Paltas Stereo 106.9 Fm"}, {"@type": "ListItem", "position": 90, "name": "Contigo Fm"}, {"@type": "ListItem", "position": 91, "name": "Ecua Stereo Bohemia"}, {"@type": "ListItem", "position": 92, "name": "Radio Canela Chimborazo 94.5 FM"}, {"@type": "ListItem", "position": 93, "name": "Radio 27 Electro"}, {"@type": "ListItem", "position": 94, "name": "Ondas del Volante"}, {"@type": "ListItem", "position": 95, "name": "Oro Estereo"}, {"@type": "ListItem", "position": 96, "name": "Radio Complice Fm."}, {"@type": "ListItem", "position": 97, "name": "M&C RADIO"}, {"@type": "ListItem", "position": 98, "name": "Jumbo Retro Radio"}, {"@type": "ListItem", "position": 99, "name": "Kairosrc"}, {"@type": "ListItem", "position": 100, "name": "Radio Ciudad 101.7"}]}]}</script>
 </head>
 <body>
 <div id="glow" aria-hidden="true"></div>
-<div class="wrap" id="view"><!--prerender--><div class="prerender"><h1>Radio Ecuador</h1><p>92 live radio stations from Ecuador, free and without ads. <a href="./">All countries</a></p><ul><li>Radio Canela Pichincha · music</li><li>Radio Canela Guayas · music</li><li>la chismosa · music</li><li>Radio La Otra - 91.3 FM · music</li><li>La Nueva Unica · music</li><li>Radio América 104.5 FM · music</li><li>Los 40 Ecuador · music</li><li>Radio Canela Pichincha 106.5 FM · music</li><li>La Main Street (Radios Ecuador Online) · music</li><li>Radio Canela 106.5 FM · music</li><li>Radio Onda Positiva 94.1 FM · news</li><li>Radio Andina · music</li><li>DIBLU FM 88.9 · music</li><li>Radio Canela Imbabura 92.7 FM · music</li><li>Radio Armonía 100.1 FM · music</li><li>La 961 - Suprema estacion · music</li><li>Radio Rumba 107.3 FM · music</li><li>Antena Uno 90.5 · music</li><li>HCJB La Voz de los Andes 89.3 FM · news</li><li>Armonica FM · music</li><li>Radio Canela Azuay 107.3 FM · music</li><li>Cómplice FM 99.7 FM · music</li><li>Música para ver llover · music</li><li>RCN CATOLICA NACIONAL · music</li><li>Gualaceo Stereo 92.7 · music</li><li>RTP 96.5 FM · music</li><li>Rockeando con Reguetón · music</li><li>No es merengue es una merengazo · music</li><li>Radio Mágica 87.7 (Ecuador) · music</li><li>Radio Super Sol - 96.3 FM · music</li><li>Radio Eres · music</li><li>Café Radio 91.7 FM · music</li><li>R.S.N. La Indestructible · music</li><li>machdeportes · music</li><li>MANIATICARADIO · music</li><li>Radio Activa · music</li><li>Radio Canela Morona Santiago 91.7 FM · music</li><li>La Metro · music</li><li>Radio Rumba · music</li><li>La Radio Redonda Guayaquil · music</li><li>Amazonas FM 92.1 · music</li><li>Tropicalida · music</li><li>Radio Canela Manabí 102.5 FM · music</li><li>Radio Elite 99.7 FM · news</li><li>Radio Canela Chimborazo 94.5 FM · music</li><li>la voz del Tomebamba · music</li><li>Radio Canela El Oro 100.7 FM · music</li><li>Brisa Azul FM · music</li><li>Pitazo Inicial - Radio Antena Uno · news</li><li>Forever Radio 92.5 · music</li><li>Play Radio Online · music</li><li>Católica Cuenca 98.1 FM · music</li><li>Radio La Red 102.1 FM · music</li><li>area deportiva · music</li><li>Radio Pichincha · news</li><li>Rosate con bachata · music</li><li>Modelo 97.7 FM · news</li><li>Play FM 95.3 · music</li><li>Radio Ultimito Mix · music</li><li>Radio Gaviota 105.1 FM · news</li><li>Radio Quito 760 AM · music</li><li>FB Radio 105.7 FM · music</li><li>Metro Stereo · music</li><li>Pon salsa y todo norte · music</li><li>Radio Platinum Fm · news</li><li>Clásica FM · music</li><li>RADIO ECOS DE RUMIÑAHUI 88.9 FM · music</li><li>Radio11Q 104.9 FM · music</li><li>Pa ti Pati cumbia · music</li><li>Flama Plus 104.5 FM · music</li><li>RADIO LA UNIKA 92.3FM · music</li><li>FM MUNDO 98.1 FM · music</li><li>Radio Alegria · music</li><li>Contigo FM 104.9 · music</li><li>PM RADIO Quevedo · music</li><li>Contigo Fm · music</li><li>La99Radio · music</li><li>Ecua Stereo Bohemia · music</li><li>Cañar Stereo 97.3 FM · music</li><li>Radio Evolución 107.7 FM · music</li><li>super 949 · music</li><li>Radio Canela Napo 106.1 FM · music</li><li>RADIO IMPACTO 107.9 · music</li><li>Radio DJ&#x27;s Retro · music</li><li>Radio Turbo 106.9 FM · music</li><li>Expresiun FM 102.9 · music</li><li>TURBO FM - 93.3 FM TUNGURAHUA · music</li><li>Radio Mix 105.7 FM · music</li><li>Radio Xtrema FM · music</li><li>MelodiaFM · music</li><li>Radio Tambo Mix · music</li><li>Radio 27 Electro · music</li></ul></div><!--/prerender--></div>
+<div class="wrap" id="view"><!--prerender--><div class="prerender"><h1>Radio Ecuador</h1><p>235 live radio stations from Ecuador, free and without ads. <a href="./">All countries</a></p><ul><li>Radio Disney Ecuador 93.7 FM Guayaquil - Salinas · music</li><li>Radio La Metro Stereo 88.5 FM Quito / 95.7 FM Guayaquil · music</li><li>Radio Quito 760 AM · music</li><li>La Main Street (Radios Ecuador Online) · music</li><li>super 949 · music</li><li>Radio Urbana 96.1fm · music</li><li>Armonica FM · music</li><li>Forever Radio 92.5 · music</li><li>Radio Canela Imbabura 92.7 FM · music</li><li>Ecuatorial fm · music</li><li>Clásica FM · music</li><li>Majestad FM 89.7 Quito · music</li><li>Música para ver llover · music</li><li>Pa ti Pati cumbia · music</li><li>Radio Sucesos 101.7 FM · music</li><li>No es merengue es una merengazo · music</li><li>Rosate con bachata · music</li><li>Radio Super Sol - 96.3 FM · music</li><li>Radio Canela Manabí 102.5 FM · music</li><li>Tu Consentida Radio Riobamba - Ecuador · music</li><li>Rockeando con Reguetón · music</li><li>Radio Centro Quito 97.7 FM · music</li><li>Swing RadioTV · music</li><li>Radio Canela El Oro 100.7 FM · music</li><li>Radio Ultimito Mix · music</li><li>Café Radio 91.7 FM · music</li><li>Radio Canela Azuay 107.3 FM · music</li><li>Salzuca Radio · music</li><li>San Fernando Radio 94.5 FM · music</li><li>San Lorenzo Online · music</li><li>Sanga04 Stereo · music</li><li>VivaCatamayo Radio Web · music</li><li>Rstreaming.Net · music</li><li>Sentimientos · music</li><li>Rtv Tu Radio 95.9 FM · music</li><li>Volcano Radio · music</li><li>Voz del Upano · music</li><li>RVT · music</li><li>Radio Armonía 100.1 FM · music</li><li>Wenza Radio · music</li><li>AUTO DJ · music</li><li>SR Radio · music</li><li>Católica Cuenca 98.1 FM · music</li><li>StacionFm · music</li><li>RADIO IMPACTO 107.9 · music</li><li>Su Comadrita Radio · music</li><li>Radio La Red 102.1 FM · music</li><li>Antena Uno 90.5 · music</li><li>Radio Mix 105.7 FM · music</li><li>Radio Carisma · music</li><li>La N Radio 107.5 FM · music</li><li>Amazonas FM 92.1 · music</li><li>Radio Pichincha · news</li><li>MelodiaFM · music</li><li>Radio Génesis · music</li><li>Tomebamba FM · music</li><li>Radio Elite 99.7 FM · news</li><li>Old Robot Radio · music</li><li>Tropicentro Radio · music</li><li>Radio Jesús Fuente de Vida · music</li><li>Modelo 97.7 FM · news</li><li>Brisa Azul FM · music</li><li>Panamericana FM · music</li><li>Radio Colorado 91.7 · music</li><li>Koka Hit Radio · music</li><li>Radio La Poderosa · music</li><li>Radio Gaviota 105.1 FM · news</li><li>R.S.N. La Indestructible · music</li><li>La Buenota Radio · music</li><li>Radio Cristo del consuelo · music</li><li>La voz de Crucita · music</li><li>Radical FM · music</li><li>RCN CATOLICA NACIONAL · music</li><li>Radio Los Lagos · music</li><li>Play Radio Online · music</li><li>Austral Radio 91.3 FM · music</li><li>Radio Activa · music</li><li>RTP 96.5 FM · music</li><li>Radio Canela Morona Santiago 91.7 FM · music</li><li>Radio Rumba · music</li><li>Expresiun FM 102.9 · music</li><li>HCJB 2 · music</li><li>Ecua Zona Stereo · music</li><li>Ecuador En Directo · music</li><li>Radio Alegria · music</li><li>La Xtrema FM (El Pangui) · music</li><li>Radio Bonita 89.3 FM · music</li><li>PM RADIO Quevedo · music</li><li>Radio Paltas Stereo 106.9 Fm · music</li><li>Contigo Fm · music</li><li>Ecua Stereo Bohemia · music</li><li>Radio Canela Chimborazo 94.5 FM · music</li><li>Radio 27 Electro · music</li><li>Ondas del Volante · music</li><li>Oro Estereo · music</li><li>Radio Complice Fm. · music</li><li>M&amp;C RADIO · music</li><li>Jumbo Retro Radio · music</li><li>Kairosrc · music</li><li>Radio Ciudad 101.7 · music</li><li>Oro Verde · music</li><li>Radio La Barca 997 · music</li><li>Radio La Chicherita Del Austro · music</li><li>Radio Pura Vida Internacional · music</li><li>Radio La Consentida EC · music</li><li>Kipa Radio 91.3 Fm Saraguro · music</li><li>Play FM 95.3 · music</li><li>Radio recuerdos plus · music</li><li>Circuito En Linea · music</li><li>Radio La Nuestra FM · music</li><li>Radio La Reina De Biblián Internacional · music</li><li>Radio Reloj · music</li><li>Pitazo Inicial - Radio Antena Uno · news</li><li>Retro 66 · music</li><li>Radio La Rumbera 99.7 FM · music</li><li>Radio La Union · music</li><li>Activate Radio Ec · music</li><li>Radio Costa Mar 96.7 FM · music</li><li>Radio La Vida · music</li><li>Retroscratch Radio · music</li><li>Mass Medios Radio · music</li><li>Radio La voz de Ingapirca · music</li><li>Radio La voz del Santa Barbara · music</li><li>RG RADIO DONDE SEA · music</li><li>Radio La Zona 593 · music</li><li>La Cholita Radio · music</li><li>La Competencia Radio · music</li><li>Radio Las Chacras Manabi · music</li><li>Colambo Radio · music</li><li>Cañar Stereo 97.3 FM · music</li><li>Radio Deejay Ec · music</li><li>Radio Digital Ecuador · music</li><li>Constelacion 91.7 FM · music</li><li>Radio Selva · music</li><li>Construye Radio · music</li><li>Radio Semillas de Amor · music</li><li>Radio DJ Ecuador · music</li><li>La Intrusa Radio · music</li><li>machdeportes · music</li><li>Radio Luz · music</li><li>Radio Sin Fronteras · music</li><li>Radio Luz En Tu Vida · music</li><li>Radio Machala · music</li><li>Radio Magia Satelital · music</li><li>radio búfalo · music</li><li>Pon salsa y todo norte · music</li><li>La Mosita Radio · music</li><li>Radio El Rocio · music</li><li>MANIATICARADIO · music</li><li>Cuco · music</li></ul></div><!--/prerender--></div>
 
 <div class="player" id="player" aria-live="polite">
   <div class="in">
@@ -557,9 +588,49 @@ function ago(ms) {
 }
 ICON.news = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 9v11"/></svg>';
 const newsRow = (h) => `<a class="nrow" href="${esc(h.url)}" target="_blank" rel="noopener noreferrer"><span class="ni">${ICON.news}</span><span class="nt"><b>${esc(h.title)}</b><small>${esc(h.source || '')}${h.publishedAtEpochMillis ? ' · ' + ago(h.publishedAtEpochMillis) : ''}</small></span></a>`;
-const tile = (s, size) => `<button type="button" class="tile${current && current.id === s.id ? ' on' : ''}" data-id="${esc(s.id)}" data-size="${size}" style="--s:${size}">${logoHtml(s)}<b>${esc(s.name)}</b></button>`;
+const badge = (s) => s.country ? `<img class="fb" src="${flagUrl(s.country)}" alt="" width="24" height="24" loading="lazy">` : '';
+const tile = (s, size) => `<button type="button" class="tile${current && current.id === s.id ? ' on' : ''}" data-id="${esc(s.id)}" data-size="${size}" style="--s:${size}"><span class="tlogo" style="--s:${size}">${logoHtml(s)}${badge(s)}</span><b>${esc(s.name)}</b></button>`;
 const slot = (s) => `<button type="button" class="slot${current && current.id === s.id ? ' on' : ''}" data-id="${esc(s.id)}">${logoHtml(s)}<b>${esc(s.name)}</b>${ICON.play}</button>`;
 const yourCountry = (code) => `<a class="yourc" data-code="${code}" href="${slugOf(code)}/"><img class="flag" src="${flagUrl(code)}" alt="" width="56" height="56"><span class="tx"><small>Your country</small><b>${esc(countryName(code))}</b><em>Radio and news</em></span><span class="go">Open</span></a>`;
+
+let myCountry = load('radio.country', null);
+const wide = () => matchMedia('(min-width: 900px)').matches;
+
+/** On wide screens the details pane is never empty: it opens on the last played station, else the country's top one (not started). */
+function paneStation(fallback) {
+  if (current || !wide()) return;
+  const st = recent[0] || fallback;
+  if (!st) return;
+  current = st;
+  computeNeighbors(st);
+  renderPv();
+}
+
+const CHEV_DOWN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
+function openCountrySheet(onPick) {
+  let box = $('csheet');
+  if (!box) { box = document.createElement('div'); box.id = 'csheet'; box.className = 'csheet'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Choose a country'); document.body.appendChild(box); }
+  const list = COUNTRIES.map((c) => ({ code: c.code, name: countryName(c.code), n: (app(c.code) || {}).stations })).sort((a, b) => a.name.localeCompare(b.name));
+  box.innerHTML = '<div class="card"><h3>Choose a country</h3><input class="csearch" type="search" placeholder="Search countries" autocomplete="off" aria-label="Search countries"><div class="clist"></div></div>';
+  const q = box.querySelector('.csearch');
+  const out = box.querySelector('.clist');
+  const draw = () => {
+    const t = q.value.trim().toLowerCase();
+    const m = list.filter((c) => !t || c.name.toLowerCase().includes(t) || c.code.toLowerCase() === t);
+    out.innerHTML = m.map((c) => `<button type="button" class="crow${c.code === myCountry ? ' on' : ''}" data-code="${c.code}"><img src="${flagUrl(c.code)}" alt="" loading="lazy" width="34" height="34"><b>${esc(c.name)}</b><small>${c.n ?? ''}</small></button>`).join('') || '<div class="empty">No country found.</div>';
+  };
+  const close = () => { box.classList.remove('show'); document.removeEventListener('keydown', onKey); };
+  const onKey = (e) => { if (e.key === 'Escape') close(); };
+  box.onclick = (e) => {
+    const r = e.target.closest('.crow');
+    if (r) { close(); onPick(r.dataset.code); } else if (e.target === box) close();
+  };
+  document.addEventListener('keydown', onKey);
+  q.addEventListener('input', draw);
+  draw();
+  box.classList.add('show');
+  q.focus();
+}
 
 async function renderHome() {
   route = { code: null };
@@ -568,63 +639,69 @@ async function renderHome() {
   view.innerHTML = `
     <div class="top">${LOGO}<h1>TUNO</h1><a class="iconbtn about-btn" href="about.html" aria-label="About TUNO"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5.5M12 7.6v.1"/></svg></a></div>
     <div class="fixed">${supportHtml()}
-      <div class="search">${ICON.search}<input id="q" type="search" placeholder="Search a country or station" autocomplete="off" aria-label="Search a country or station"></div></div>
+      <div class="search merged"><button type="button" class="cchip" id="cchip" aria-label="Choose a country"></button><span class="sdiv"></span><input id="q" type="search" placeholder="Search stations or countries" autocomplete="off" aria-label="Search stations or countries"></div></div>
     <div id="home-lists"><div class="empty">Loading…</div></div>
     <footer><span>© aXar</span><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="https://axarapps.github.io/games/">Games</a><a href="mailto:akarafilovski@gmail.com">Contact</a></footer>`;
   wireSupport();
   await Promise.all([getIndex(), getCountries()]);
   if (route.code !== null) return;   // the user already moved on while this loaded
-  const mine = await detectCountry();
+  let mine = myCountry || await detectCountry();
   if (route.code !== null) return;
+  myCountry = mine;
   let starters = [];
   let startersLoaded = false;
-  getCountry(mine).then((l) => {
-    starters = l.filter((st) => st.stream.url.startsWith('https:')).slice(0, 6);
-  }).catch(() => {}).finally(() => { startersLoaded = true; if (route.code === null && homeDraw) homeDraw(); });
+  const chip = $('cchip');
+  const drawChip = () => { chip.innerHTML = `<img src="${flagUrl(mine)}" alt="" width="30" height="30">${CHEV_DOWN}`; chip.title = countryName(mine); };
+  const loadStarters = () => {
+    startersLoaded = false;
+    const code = mine;
+    getCountry(code).then((l) => {
+      if (code !== mine) return;
+      starters = l.filter((st) => st.stream.url.startsWith('https:')).slice(0, 8);
+      paneStation(starters[0]);
+    }).catch(() => { starters = []; }).finally(() => { if (code === mine) { startersLoaded = true; if (route.code === null && homeDraw) homeDraw(); } });
+  };
+  drawChip();
+  loadStarters();
+  chip.addEventListener('click', () => openCountrySheet((code) => {
+    mine = code; myCountry = code; save('radio.country', code);
+    drawChip(); loadStarters(); draw();
+  }));
   const q = $('q');
   const list = COUNTRIES.map((c) => app(c.code)).sort((a, b) => a.name.localeCompare(b.name));
   const card = (a) => `<a class="app" data-code="${a.code}" href="${slugOf(a.code)}/" style="--a:${a.accent}">
         <img class="flag" src="${flagUrl(a.code)}" alt="" loading="lazy" width="44" height="44"><b>${esc(a.name.replace(/^Radio /, ''))}</b><small>${a.stations}</small></a>`;
   const draw = () => {
     const term = q.value.trim().toLowerCase();
-    const match = (a) => !term || a.name.toLowerCase().includes(term) || countryName(a.code).toLowerCase().includes(term) || a.code.toLowerCase() === term;
-    const m = list.filter(match);
-    const rec = recent.filter((r) => !isFav(r.id)).slice(0, 8);
-    const returning = favs.length > 0 || recent.length > 0 || recentCountries.length > 0;
+    const match = (a) => a.name.toLowerCase().includes(term) || countryName(a.code).toLowerCase().includes(term) || a.code.toLowerCase() === term;
+    const rec = recent.filter((r) => !isFav(r.id)).slice(0, 10);
     const sk = '<div class="skslots">' + '<div class="shim"></div>'.repeat(6) + '</div>';
-    const start = !recent.length && (starters.length || !startersLoaded) ? `<div class="label">Start listening</div>` + (starters.length ? `<div class="slots">${starters.map(slot).join('')}</div>` : sk) : '';
     let html = '';
     if (!term) {
-      if (!returning) html += yourCountry(mine) + start;
-      html += `<div class="label">Favorites</div>`;
-      html += favs.length ? `<div class="tiles">${favs.map((f) => tile(f, 84)).join('')}</div>`
-        : returning ? '' : `<div class="favempty"><span>${ICON.star}</span><p>Your favorite stations will be here.<br>Tap the star next to a station to add it.</p></div>`;
-      if (returning && !favs.length) html = html.replace('<div class="label">Favorites</div>', '');
-      if (rec.length) html += `<div class="label">Recent</div><div class="tiles">${rec.map((r) => tile(r, 72)).join('')}</div>`;
-      // discovery (start listening, news) steps aside once you have played something and have your own content
-      const discovery = !(recent.length > 0 && (favs.length > 0 || rec.length > 0));
-      if (returning && discovery) html += start + '<div id="home-news"><div class="label">News</div>' + '<div class="sknews"><div class="shim"></div><div><div class="shim"></div><div class="shim"></div></div></div>'.repeat(2) + '</div>';
+      if (favs.length) html += `<div class="label">Favorites<small>all countries</small></div><div class="tiles">${favs.map((f) => tile(f, 84)).join('')}</div>`;
+      if (rec.length) html += `<div class="label">Recently played</div><div class="tiles">${rec.map((r) => tile(r, 72)).join('')}</div>`;
+      html += `<div class="labrow"><div class="label">Radio in ${esc(countryName(mine))}</div><a href="${slugOf(mine)}/" data-code="${mine}">See all</a></div>`;
+      html += starters.length ? `<div class="slots">${starters.map(slot).join('')}</div>` : startersLoaded ? '<div class="empty">No stations for this country yet.</div>' : sk;
+      html += '<div id="home-news"></div>';
+      if (TUNO.live) html += tunoCard();
+    } else {
+      const m = list.filter(match);
+      if (m.length) html += '<div class="label">Countries</div><div class="apps">' + m.map(card).join('') + '</div>';
     }
-    if (m.length) {
-      if (term) html += '<div class="label">Countries</div>';
-      else html += `<button type="button" class="label fold${countriesOpen ? ' open' : ''}" data-toggle="countries" aria-expanded="${countriesOpen}">Countries<span>${m.length}</span>${ICON.chev}</button>`;
-      if (term || countriesOpen) html += `<div class="apps">${m.map(card).join('')}</div>`;
-      else {
-        const quick = [...new Set([mine, ...recentCountries])].slice(0, 6).map((c) => list.find((x) => x.code === c)).filter(Boolean);
-        html += `<div class="quick">${quick.map(card).join('')}</div>`;
-      }
-    }
-    if (!term && TUNO.live) html += tunoCard();
     let hits = [];
     if (term.length >= 2) {
       hits = searchStations(term);
       const loading = prefetchState.done < prefetchState.total;
-      html += `<div class="label">Stations</div>` + (hits.length ? `<div class="list">${hits.map(stationRow).join('')}</div>` : `<div class="empty">${loading ? 'Searching…' : 'No station found.'}</div>`);
+      const mineHits = hits.filter((h) => h.country === mine);
+      const otherHits = hits.filter((h) => h.country !== mine);
+      if (mineHits.length) html += `<div class="label">In ${esc(countryName(mine))}</div><div class="list">${mineHits.map(stationRow).join('')}</div>`;
+      if (otherHits.length) html += `<div class="label">Other countries</div><div class="list">${otherHits.map(stationRow).join('')}</div>`;
+      if (!hits.length) html += `<div class="label">Stations</div><div class="empty">${loading ? 'Searching…' : 'No station found.'}</div>`;
       if (loading && hits.length) html += `<p class="note" style="text-align:center">Still searching: ${prefetchState.done} of ${prefetchState.total} countries</p>`;
     }
     $('home-lists').innerHTML = html || '<div class="empty">Nothing found.</div>';
     shown = hits.concat(favs, rec, recent, starters);
-    if (!term && returning) getNews(mine).then((n) => {
+    if (!term) getNews(mine).then((n) => {
       const box = $('home-news');
       if (box && route.code === null) box.innerHTML = n.length ? '<div class="label">News</div>' + n.slice(0, 2).map(newsRow).join('') : '';
     });
@@ -633,6 +710,7 @@ async function renderHome() {
   q.addEventListener('input', () => { if (q.value.trim().length >= 2) prefetchAll(() => { if (q.isConnected && q.value.trim().length >= 2) draw(); }); draw(); });
   q.addEventListener('focus', () => prefetchAll(() => { if (q.isConnected && q.value.trim().length >= 2) draw(); }), { once: true });
   draw();
+  paneStation(null);
   window.scrollTo(0, 0);
 }
 
@@ -660,6 +738,7 @@ async function renderCountry(code) {
   // Browsers block old http streams on a secure page, so only https stations are listed here (all of them play in the apps).
   const appOnly = stations.filter((s) => !s.stream.url.startsWith('https:')).length;
   stations = stations.filter((s) => s.stream.url.startsWith('https:'));
+  paneStation(stations[0]);
   const cats = ['all', 'fav', ...Object.keys(CATEGORY).filter((k) => stations.some((s) => s.category === k))];
   function radioTab() {
   $('ctab').innerHTML = `<div class="search">${ICON.search}<input id="q" type="search" placeholder="Search stations" autocomplete="off" aria-label="Search stations" value="${esc(listState.q)}"></div><div class="chips" id="chips"></div><div id="stations"></div>`;

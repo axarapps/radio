@@ -11,8 +11,8 @@
 })();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Radio Greece: listen to 185 live stations online | TUNO</title>
-<meta name="description" content="Listen to 185 live radio stations from Greece online, free and without ads. Music, news, talk and sports: search, tap and play.">
+<title>Radio Greece: listen to 206 live stations online | TUNO</title>
+<meta name="description" content="Listen to 206 live radio stations from Greece online, free and without ads. Music, news, talk and sports: search, tap and play.">
 <meta name="theme-color" content="#0A1020">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="canonical" href="https://axarapps.github.io/radio/greece/">
@@ -22,8 +22,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="TUNO">
-<meta property="og:title" content="Radio Greece: listen to 185 live stations online | TUNO">
-<meta property="og:description" content="Listen to 185 live radio stations from Greece online, free and without ads. Music, news, talk and sports: search, tap and play.">
+<meta property="og:title" content="Radio Greece: listen to 206 live stations online | TUNO">
+<meta property="og:description" content="Listen to 206 live radio stations from Greece online, free and without ads. Music, news, talk and sports: search, tap and play.">
 <meta property="og:image" content="https://axarapps.github.io/radio/icons/og.png">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://axarapps.github.io/radio/greece/">
@@ -299,12 +299,13 @@
   .pempty b { font: 700 20px 'Sora', sans-serif; color: var(--text); }
   .pempty .tmark { transform: scale(2.4); margin: 0 0 10px; }
   @media (min-width: 900px) {
-    .wrap { max-width: none; margin: 0; width: 56%; }
-    .pview { left: 56%; z-index: 5; transform: none; visibility: visible; border-left: 1px solid var(--border); background: transparent; }
+    .wrap { max-width: none; margin: 0; width: 54%; }
+    .pview { left: 54%; z-index: 5; transform: none; visibility: visible; border-left: 1px solid var(--border); background: transparent; }
     .player { display: none !important; }
     body:has(#player.show) .wrap { padding-bottom: calc(20px + env(safe-area-inset-bottom)); }
     .pv-back { display: none !important; }
-    .pbgfade { background: linear-gradient(rgba(10,16,32,.5), rgba(10,16,32,.92)); }
+    /* the details pane continues the page background, like the tablet app (no blurred cover) */
+    .pbgimg, .pbgfade { display: none; }
   }
   @media (min-width: 600px) and (max-width: 899px) and (orientation: portrait) {
     /* portrait tablet: the list on top, the player as a strip at the bottom (cover on the left) */
@@ -322,6 +323,36 @@
     .pvlogo .tmark { transform: scale(1.3); }
     .pempty { grid-column: 1 / 3; }
   }
+  /* merged home: the search bar starts with the country chip */
+  .search.merged { display: flex; align-items: center; height: 50px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); padding: 0 6px; }
+  .search.merged:focus-within { border-color: var(--accent); }
+  .search.merged input { flex: 1; min-width: 0; height: 100%; border: 0; border-radius: 0; background: transparent; padding: 0 16px 0 12px; outline: 0; }
+  .cchip { all: unset; cursor: pointer; display: flex; align-items: center; gap: 6px; height: 38px; padding: 0 8px 0 4px; border-radius: 999px; background: var(--chip); flex: none; }
+  .cchip img { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; }
+  .cchip svg { position: static; width: 16px; height: 16px; color: var(--muted); }
+  .cchip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .sdiv { width: 1px; height: 24px; background: var(--border); margin-left: 8px; flex: none; }
+  .tlogo { position: relative; display: block; width: calc(var(--s) * 1px); height: calc(var(--s) * 1px); }
+  .tlogo .logo { width: 100%; height: 100%; }
+  .tlogo .fb { position: absolute; top: -4px; right: -4px; width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--bg); object-fit: cover; background: var(--tile); }
+  .label small { text-transform: none; letter-spacing: 0; font-weight: 600; color: var(--dim); margin-left: 8px; }
+  .labrow { display: flex; align-items: baseline; justify-content: space-between; }
+  .labrow .label small { text-transform: none; letter-spacing: 0; font-weight: 600; color: var(--dim); margin-left: 8px; }
+  .labrow a { color: var(--accent); font: 700 14px 'Figtree', sans-serif; text-decoration: none; margin-top: 22px; }
+  .csheet { position: fixed; inset: 0; z-index: 60; display: none; background: rgba(5,8,18,.62); }
+  .csheet.show { display: flex; align-items: flex-end; justify-content: center; }
+  .csheet .card { width: 100%; max-width: 560px; max-height: 86vh; display: flex; flex-direction: column; background: var(--bg); border: 1px solid var(--border); border-radius: 28px 28px 0 0; padding: 18px 16px 0; }
+  .csheet h3 { margin: 0 0 12px; font-size: 20px; }
+  .csheet .csearch { height: 46px; width: 100%; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text); padding: 0 16px; font: inherit; outline: 0; margin-bottom: 8px; }
+  .csheet .csearch:focus { border-color: var(--accent); }
+  .csheet .clist { overflow-y: auto; margin: 0 -8px; padding: 0 8px 16px; }
+  .crow { all: unset; cursor: pointer; display: flex; align-items: center; gap: 12px; width: 100%; box-sizing: border-box; padding: 9px 8px; border-radius: 14px; }
+  .crow:hover, .crow:focus-visible { background: var(--chip); }
+  .crow img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; flex: none; }
+  .crow b { flex: 1; font-weight: 700; }
+  .crow small { color: var(--dim); }
+  .crow.on b { color: var(--accent); }
+  @media (min-width: 600px) { .csheet.show { align-items: center; } .csheet .card { border-radius: 28px; max-height: 80vh; } }
   .btn.play { display: flex; align-items: center; justify-content: center; gap: 8px; background: var(--chip); }
   .btn.play svg { width: 18px; height: 18px; flex: none; }
   .shim { background: linear-gradient(90deg, rgba(255,255,255,.06), rgba(255,255,255,.15), rgba(255,255,255,.06)); background-size: 200% 100%; animation: shim 1.3s linear infinite; border-radius: 14px; }
@@ -334,11 +365,11 @@
   .toast.show { opacity: 1; }
   @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TUNO", "item": "https://axarapps.github.io/radio/"}, {"@type": "ListItem", "position": 2, "name": "Radio Greece", "item": "https://axarapps.github.io/radio/greece/"}]}, {"@type": "ItemList", "name": "Radio stations in Greece", "numberOfItems": 100, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Zeppelin 106.7"}, {"@type": "ListItem", "position": 2, "name": "SKAI 100.3"}, {"@type": "ListItem", "position": 3, "name": "Electronica Vibes - Pirate Radio GR"}, {"@type": "ListItem", "position": 4, "name": "1st Greek Jazz FLAC Radio AAC+"}, {"@type": "ListItem", "position": 5, "name": "Pepper 96.6"}, {"@type": "ListItem", "position": 6, "name": "1055 Rock - Thessaloniki"}, {"@type": "ListItem", "position": 7, "name": "MENTA 88"}, {"@type": "ListItem", "position": 8, "name": "Mega News 104.6"}, {"@type": "ListItem", "position": 9, "name": "Vanilla Radio Deep Flavors"}, {"@type": "ListItem", "position": 10, "name": "sfera"}, {"@type": "ListItem", "position": 11, "name": "1st Greek Folk FLAC Radio AAC+"}, {"@type": "ListItem", "position": 12, "name": "OFFradio (320)"}, {"@type": "ListItem", "position": 13, "name": "1st Greek Classical FLAC Radio  Lossless"}, {"@type": "ListItem", "position": 14, "name": "Alexandroupolis Dee Jay 94.8"}, {"@type": "ListItem", "position": 15, "name": "Hit Ellinikos"}, {"@type": "ListItem", "position": 16, "name": "1st Greek Hits FLAC Non-Stop Radio"}, {"@type": "ListItem", "position": 17, "name": "Μάχη 99.8"}, {"@type": "ListItem", "position": 18, "name": "Club FM GR"}, {"@type": "ListItem", "position": 19, "name": "Vanilla Radio Smooth Flavors"}, {"@type": "ListItem", "position": 20, "name": "En Lefko 87.7"}, {"@type": "ListItem", "position": 21, "name": "1st Greek New Age FLAC Radio AAC+ 320kbps"}, {"@type": "ListItem", "position": 22, "name": "Εκκλησία της Ελλάδας 89.5"}, {"@type": "ListItem", "position": 23, "name": "Blues Radio Athens"}, {"@type": "ListItem", "position": 24, "name": "Imagine 897 Thessaloniki,gr"}, {"@type": "ListItem", "position": 25, "name": "Focus FM 103.6"}, {"@type": "ListItem", "position": 26, "name": "Derti 107,7 Heraklion Crete"}, {"@type": "ListItem", "position": 27, "name": "Disco Cafe"}, {"@type": "ListItem", "position": 28, "name": "1st Greek Jazz FLAC Radio Lossless"}, {"@type": "ListItem", "position": 29, "name": "Parapolitika 90.1"}, {"@type": "ListItem", "position": 30, "name": "Μελωδία Θεσσαλονίκης 98"}, {"@type": "ListItem", "position": 31, "name": "FLY 104"}, {"@type": "ListItem", "position": 32, "name": "Vanilla Radio.com - Fresh Flavours Stream"}, {"@type": "ListItem", "position": 33, "name": "Jazz Cafe"}, {"@type": "ListItem", "position": 34, "name": "bwin ΣΠΟΡ FM 94,6"}, {"@type": "ListItem", "position": 35, "name": "ERA Sport 101.8"}, {"@type": "ListItem", "position": 36, "name": "1st Greek Folk FLAC Radio Lossless"}, {"@type": "ListItem", "position": 37, "name": "Music 89.2"}, {"@type": "ListItem", "position": 38, "name": "105FM"}, {"@type": "ListItem", "position": 39, "name": "Athens Rock 96.9"}, {"@type": "ListItem", "position": 40, "name": "Disco Net"}, {"@type": "ListItem", "position": 41, "name": "Diesi 101.3"}, {"@type": "ListItem", "position": 42, "name": "Radio Art - Mellow Piano Jazz"}, {"@type": "ListItem", "position": 43, "name": "1st Greek 80s FLAC Radio"}, {"@type": "ListItem", "position": 44, "name": "1st Greek Jazz FLAC Radio"}, {"@type": "ListItem", "position": 45, "name": "ERT Radio 80s"}, {"@type": "ListItem", "position": 46, "name": "'Αρωμα 88.2"}, {"@type": "ListItem", "position": 47, "name": "Nitro 98.6"}, {"@type": "ListItem", "position": 48, "name": "1st Greek Hits FLAC Radio Lossless"}, {"@type": "ListItem", "position": 49, "name": "01.Στο κόκκινο 105.5"}, {"@type": "ListItem", "position": 50, "name": "Real 97.8"}, {"@type": "ListItem", "position": 51, "name": "Red 96.3"}, {"@type": "ListItem", "position": 52, "name": "Κρήτη 100.3"}, {"@type": "ListItem", "position": 53, "name": "Athens Deejay 95.2"}, {"@type": "ListItem", "position": 54, "name": "Rock FM 96.9"}, {"@type": "ListItem", "position": 55, "name": "easy"}, {"@type": "ListItem", "position": 56, "name": "Galaxy Music The Blues Rock"}, {"@type": "ListItem", "position": 57, "name": "Fidelio Erotica"}, {"@type": "ListItem", "position": 58, "name": "1st Greek New Age FLAC Radio (FLAC stream)"}, {"@type": "ListItem", "position": 59, "name": "RadioKyklos - Greek Hiphop"}, {"@type": "ListItem", "position": 60, "name": "Z Rock"}, {"@type": "ListItem", "position": 61, "name": "90s Heaven"}, {"@type": "ListItem", "position": 62, "name": "Radio Art - Guitar for Sleep"}, {"@type": "ListItem", "position": 63, "name": "Radio Art - Jazz Piano"}, {"@type": "ListItem", "position": 64, "name": "1st Greek Hits Radio MP3"}, {"@type": "ListItem", "position": 65, "name": "905 Rock 90.5"}, {"@type": "ListItem", "position": 66, "name": "Gold 2"}, {"@type": "ListItem", "position": 67, "name": "Μελωδία 99.2"}, {"@type": "ListItem", "position": 68, "name": "Akous Palko"}, {"@type": "ListItem", "position": 69, "name": "Easy 80s"}, {"@type": "ListItem", "position": 70, "name": "Chill FM GR"}, {"@type": "ListItem", "position": 71, "name": "Arion Kids"}, {"@type": "ListItem", "position": 72, "name": "Galaxy Music The Deep House"}, {"@type": "ListItem", "position": 73, "name": "Radio 98.4"}, {"@type": "ListItem", "position": 74, "name": "Blue Space 107,2 FM Athens"}, {"@type": "ListItem", "position": 75, "name": "Bar Legend Radio"}, {"@type": "ListItem", "position": 76, "name": "KIIS Extra 92.2"}, {"@type": "ListItem", "position": 77, "name": "zeno fm - Pame Rebetiko kai laiko"}, {"@type": "ListItem", "position": 78, "name": "Dalkas 88.2"}, {"@type": "ListItem", "position": 79, "name": "BEST GREEK"}, {"@type": "ListItem", "position": 80, "name": "SKYLINE THESSALONIKI"}, {"@type": "ListItem", "position": 81, "name": "Kiss 100.6"}, {"@type": "ListItem", "position": 82, "name": "Επιλογές 102.8"}, {"@type": "ListItem", "position": 83, "name": "Nea TV"}, {"@type": "ListItem", "position": 84, "name": "Backtorave.com - Old School Techno Rave"}, {"@type": "ListItem", "position": 85, "name": "ΕΡΤ Kosmos jazz"}, {"@type": "ListItem", "position": 86, "name": "G Radio (Garavelas Radio)"}, {"@type": "ListItem", "position": 87, "name": "Alpha 104.7"}, {"@type": "ListItem", "position": 88, "name": "Apps Greek 96.6"}, {"@type": "ListItem", "position": 89, "name": "Velvet Ballads 96.8"}, {"@type": "ListItem", "position": 90, "name": "Χρώμα 105,8 Θεσσαλονίκη"}, {"@type": "ListItem", "position": 91, "name": "Στουρναραίικα 92.5"}, {"@type": "ListItem", "position": 92, "name": "SokFM 104.8"}, {"@type": "ListItem", "position": 93, "name": "Ήπειρος 94.5"}, {"@type": "ListItem", "position": 94, "name": "Kids Radio"}, {"@type": "ListItem", "position": 95, "name": "Arion Radio"}, {"@type": "ListItem", "position": 96, "name": "Radio Art - Mellow Smooth Jazz"}, {"@type": "ListItem", "position": 97, "name": "2000staFM"}, {"@type": "ListItem", "position": 98, "name": "Happy 104"}, {"@type": "ListItem", "position": 99, "name": "RADIO AMORE 87,5 FM"}, {"@type": "ListItem", "position": 100, "name": "03.Στο κόκκινο Πάτρας 107,7"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TUNO", "item": "https://axarapps.github.io/radio/"}, {"@type": "ListItem", "position": 2, "name": "Radio Greece", "item": "https://axarapps.github.io/radio/greece/"}]}, {"@type": "ItemList", "name": "Radio stations in Greece", "numberOfItems": 100, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "MENTA 88"}, {"@type": "ListItem", "position": 2, "name": "Disco Cafe"}, {"@type": "ListItem", "position": 3, "name": "Rock FM 96.9"}, {"@type": "ListItem", "position": 4, "name": "Club FM GR"}, {"@type": "ListItem", "position": 5, "name": "Alexandroupolis Dee Jay 94.8"}, {"@type": "ListItem", "position": 6, "name": "1st Greek Jazz FLAC Radio AAC+"}, {"@type": "ListItem", "position": 7, "name": "Psyndora Psytrance"}, {"@type": "ListItem", "position": 8, "name": "BEST GREEK"}, {"@type": "ListItem", "position": 9, "name": "Imagine 897 Thessaloniki,gr"}, {"@type": "ListItem", "position": 10, "name": "Easy FM 972"}, {"@type": "ListItem", "position": 11, "name": "Μάχη FM"}, {"@type": "ListItem", "position": 12, "name": "Aktina 104.7 Της Καρδιάς σου Λαϊκά"}, {"@type": "ListItem", "position": 13, "name": "BluesWave Radio"}, {"@type": "ListItem", "position": 14, "name": "Mega News 104.6"}, {"@type": "ListItem", "position": 15, "name": "Μελωδία 99.2"}, {"@type": "ListItem", "position": 16, "name": "Greca Fm 99,4"}, {"@type": "ListItem", "position": 17, "name": "Blue Space 107,2 FM Athens"}, {"@type": "ListItem", "position": 18, "name": "1st Greek 80s FLAC Radio"}, {"@type": "ListItem", "position": 19, "name": "SokFM 104.8"}, {"@type": "ListItem", "position": 20, "name": "Ήπειρος 94.5"}, {"@type": "ListItem", "position": 21, "name": "7000FM"}, {"@type": "ListItem", "position": 22, "name": "OFFradio (320)"}, {"@type": "ListItem", "position": 23, "name": "Chillout TreePines"}, {"@type": "ListItem", "position": 24, "name": "1st Greek Hits FLAC Radio Lossless"}, {"@type": "ListItem", "position": 25, "name": "Metalradio.gr"}, {"@type": "ListItem", "position": 26, "name": "Real Xmas"}, {"@type": "ListItem", "position": 27, "name": "Electronica Vibes - Pirate Radio GR"}, {"@type": "ListItem", "position": 28, "name": "Corfu Dee Jay 97.5"}, {"@type": "ListItem", "position": 29, "name": "Kalithea"}, {"@type": "ListItem", "position": 30, "name": "EnLefko 87.7"}, {"@type": "ListItem", "position": 31, "name": "Kids Radio"}, {"@type": "ListItem", "position": 32, "name": "1st Greek Hits FLAC Non-Stop Radio"}, {"@type": "ListItem", "position": 33, "name": "2000staFM"}, {"@type": "ListItem", "position": 34, "name": "Άνοιξη 100.7"}, {"@type": "ListItem", "position": 35, "name": "focus fm 103.6  .gr"}, {"@type": "ListItem", "position": 36, "name": "Galaxy Music The Deep House"}, {"@type": "ListItem", "position": 37, "name": "Galaxy 106.1"}, {"@type": "ListItem", "position": 38, "name": "Red 96.3"}, {"@type": "ListItem", "position": 39, "name": "Radio Art - Cuban"}, {"@type": "ListItem", "position": 40, "name": "Ορθόδοξη Παρουσία 106.8"}, {"@type": "ListItem", "position": 41, "name": "1st Greek Classical FLAC Radio AAC+ 320k"}, {"@type": "ListItem", "position": 42, "name": "1st Greek Classical FLAC Radio  Lossless"}, {"@type": "ListItem", "position": 43, "name": "ΕΝΑ 90.5"}, {"@type": "ListItem", "position": 44, "name": "1st Greek New Age FLAC Radio (FLAC stream)"}, {"@type": "ListItem", "position": 45, "name": "1st Greek Jazz FLAC Radio"}, {"@type": "ListItem", "position": 46, "name": "1st Greek Jazz FLAC Radio Lossless"}, {"@type": "ListItem", "position": 47, "name": "Hit 93.5"}, {"@type": "ListItem", "position": 48, "name": "Chill FM GR"}, {"@type": "ListItem", "position": 49, "name": "MC45"}, {"@type": "ListItem", "position": 50, "name": "Athens Deejay 95.2"}, {"@type": "ListItem", "position": 51, "name": "Shook 104.4"}, {"@type": "ListItem", "position": 52, "name": "DeeJay 97.5 Greece Corfu"}, {"@type": "ListItem", "position": 53, "name": "Πειρατικός 99.5"}, {"@type": "ListItem", "position": 54, "name": "1055 Rock 105.5"}, {"@type": "ListItem", "position": 55, "name": "Ράδιο Θεσσαλονίκη 94.5 FM"}, {"@type": "ListItem", "position": 56, "name": "'Αρωμα 88.2"}, {"@type": "ListItem", "position": 57, "name": "Seven News 94.4"}, {"@type": "ListItem", "position": 58, "name": "97.3 Κανάλι 5"}, {"@type": "ListItem", "position": 59, "name": "Rock Melodic Radio"}, {"@type": "ListItem", "position": 60, "name": "Λάμψη 96.7"}, {"@type": "ListItem", "position": 61, "name": "Lamia Polis 87.7"}, {"@type": "ListItem", "position": 62, "name": "Πίνδος 107.7"}, {"@type": "ListItem", "position": 63, "name": "Streamee Noel"}, {"@type": "ListItem", "position": 64, "name": "Radio Art - Smooth Bossa Nova"}, {"@type": "ListItem", "position": 65, "name": "Studio12-22"}, {"@type": "ListItem", "position": 66, "name": "SUBURBiA Planet Hardcore"}, {"@type": "ListItem", "position": 67, "name": "Easy Love"}, {"@type": "ListItem", "position": 68, "name": "Kral 100"}, {"@type": "ListItem", "position": 69, "name": "High Hood Radio"}, {"@type": "ListItem", "position": 70, "name": "Zoo 90.8"}, {"@type": "ListItem", "position": 71, "name": "Radio Art - Guitar Jazz"}, {"@type": "ListItem", "position": 72, "name": "Minore 96.8"}, {"@type": "ListItem", "position": 73, "name": "Venus Mykonos"}, {"@type": "ListItem", "position": 74, "name": "Αλήτης 97.1"}, {"@type": "ListItem", "position": 75, "name": "Smooth Radio Thessaloniki"}, {"@type": "ListItem", "position": 76, "name": "TRT 95.1 Larisa"}, {"@type": "ListItem", "position": 77, "name": "SKAI TV"}, {"@type": "ListItem", "position": 78, "name": "En Lefko Dinner Jazz"}, {"@type": "ListItem", "position": 79, "name": "Radio Art - Roots Reggae"}, {"@type": "ListItem", "position": 80, "name": "Radio Art - Guitar for Sleep"}, {"@type": "ListItem", "position": 81, "name": "Republic 100.3"}, {"@type": "ListItem", "position": 82, "name": "Fun Radio 104.3 FM"}, {"@type": "ListItem", "position": 83, "name": "Radio Art - Jazz Piano"}, {"@type": "ListItem", "position": 84, "name": "Anemos 95.6"}, {"@type": "ListItem", "position": 85, "name": "Ερωτικός 103"}, {"@type": "ListItem", "position": 86, "name": "Laiko 107"}, {"@type": "ListItem", "position": 87, "name": "Ρυθμός Κέρκυρας 99.7"}, {"@type": "ListItem", "position": 88, "name": "Easy 80s"}, {"@type": "ListItem", "position": 89, "name": "Creta Fans"}, {"@type": "ListItem", "position": 90, "name": "Candia 93.6"}, {"@type": "ListItem", "position": 91, "name": "Legend FM 88.6"}, {"@type": "ListItem", "position": 92, "name": "Disco 101.1"}, {"@type": "ListItem", "position": 93, "name": "Paidaki 97.5"}, {"@type": "ListItem", "position": 94, "name": "Ark of Rare Sounds"}, {"@type": "ListItem", "position": 95, "name": "Melody 104.5"}, {"@type": "ListItem", "position": 96, "name": "Cosmos 93.2"}, {"@type": "ListItem", "position": 97, "name": "Diesi 101.3"}, {"@type": "ListItem", "position": 98, "name": "Fly 88.1"}, {"@type": "ListItem", "position": 99, "name": "SWU FM"}, {"@type": "ListItem", "position": 100, "name": "Skylos FM"}]}]}</script>
 </head>
 <body>
 <div id="glow" aria-hidden="true"></div>
-<div class="wrap" id="view"><!--prerender--><div class="prerender"><h1>Radio Greece</h1><p>185 live radio stations from Greece, free and without ads. <a href="./">All countries</a></p><ul><li>Zeppelin 106.7 · music</li><li>SKAI 100.3 · music</li><li>Electronica Vibes - Pirate Radio GR · music</li><li>1st Greek Jazz FLAC Radio AAC+ · music</li><li>Pepper 96.6 · music</li><li>1055 Rock - Thessaloniki · music</li><li>MENTA 88 · music</li><li>Mega News 104.6 · news</li><li>Vanilla Radio Deep Flavors · music</li><li>sfera · music</li><li>1st Greek Folk FLAC Radio AAC+ · music</li><li>OFFradio (320) · music</li><li>1st Greek Classical FLAC Radio  Lossless · music</li><li>Alexandroupolis Dee Jay 94.8 · music</li><li>Hit Ellinikos · music</li><li>1st Greek Hits FLAC Non-Stop Radio · music</li><li>Μάχη 99.8 · news</li><li>Club FM GR · music</li><li>Vanilla Radio Smooth Flavors · music</li><li>En Lefko 87.7 · music</li><li>1st Greek New Age FLAC Radio AAC+ 320kbps · music</li><li>Εκκλησία της Ελλάδας 89.5 · music</li><li>Blues Radio Athens · music</li><li>Imagine 897 Thessaloniki,gr · music</li><li>Focus FM 103.6 · music</li><li>Derti 107,7 Heraklion Crete · music</li><li>Disco Cafe · music</li><li>1st Greek Jazz FLAC Radio Lossless · music</li><li>Parapolitika 90.1 · news</li><li>Μελωδία Θεσσαλονίκης 98 · music</li><li>FLY 104 · music</li><li>Vanilla Radio.com - Fresh Flavours Stream · music</li><li>Jazz Cafe · music</li><li>bwin ΣΠΟΡ FM 94,6 · sports</li><li>ERA Sport 101.8 · music</li><li>1st Greek Folk FLAC Radio Lossless · music</li><li>Music 89.2 · music</li><li>105FM · news</li><li>Athens Rock 96.9 · music</li><li>Disco Net · music</li><li>Diesi 101.3 · music</li><li>Radio Art - Mellow Piano Jazz · music</li><li>1st Greek 80s FLAC Radio · music</li><li>1st Greek Jazz FLAC Radio · music</li><li>ERT Radio 80s · music</li><li>&#x27;Αρωμα 88.2 · music</li><li>Nitro 98.6 · music</li><li>1st Greek Hits FLAC Radio Lossless · music</li><li>01.Στο κόκκινο 105.5 · music</li><li>Real 97.8 · news</li><li>Red 96.3 · music</li><li>Κρήτη 100.3 · talk</li><li>Athens Deejay 95.2 · music</li><li>Rock FM 96.9 · music</li><li>easy · music</li><li>Galaxy Music The Blues Rock · music</li><li>Fidelio Erotica · music</li><li>1st Greek New Age FLAC Radio (FLAC stream) · music</li><li>RadioKyklos - Greek Hiphop · music</li><li>Z Rock · music</li><li>90s Heaven · music</li><li>Radio Art - Guitar for Sleep · music</li><li>Radio Art - Jazz Piano · music</li><li>1st Greek Hits Radio MP3 · music</li><li>905 Rock 90.5 · music</li><li>Gold 2 · music</li><li>Μελωδία 99.2 · music</li><li>Akous Palko · music</li><li>Easy 80s · music</li><li>Chill FM GR · music</li><li>Arion Kids · music</li><li>Galaxy Music The Deep House · music</li><li>Radio 98.4 · music</li><li>Blue Space 107,2 FM Athens · music</li><li>Bar Legend Radio · music</li><li>KIIS Extra 92.2 · music</li><li>zeno fm - Pame Rebetiko kai laiko · music</li><li>Dalkas 88.2 · music</li><li>BEST GREEK · music</li><li>SKYLINE THESSALONIKI · music</li><li>Kiss 100.6 · music</li><li>Επιλογές 102.8 · music</li><li>Nea TV · music</li><li>Backtorave.com - Old School Techno Rave · music</li><li>ΕΡΤ Kosmos jazz · music</li><li>G Radio (Garavelas Radio) · music</li><li>Alpha 104.7 · music</li><li>Apps Greek 96.6 · music</li><li>Velvet Ballads 96.8 · music</li><li>Χρώμα 105,8 Θεσσαλονίκη · music</li><li>Στουρναραίικα 92.5 · music</li><li>SokFM 104.8 · music</li><li>Ήπειρος 94.5 · music</li><li>Kids Radio · music</li><li>Arion Radio · music</li><li>Radio Art - Mellow Smooth Jazz · music</li><li>2000staFM · music</li><li>Happy 104 · music</li><li>RADIO AMORE 87,5 FM · music</li><li>03.Στο κόκκινο Πάτρας 107,7 · music</li><li>92.9 KISS · music</li><li>Rock and Blues Athens · music</li><li>Easy 93.2 · music</li><li>Scorpios Athens Radio · music</li><li>DRS FM 95.3 · music</li><li>Galaxy Music Greek Mix · music</li><li>Red 80s · music</li><li>Radio 9 Θεσσαλονίκη · music</li><li>Akous Jazz in · music</li><li>Karamela 92.4 · music</li><li>Skylos FM · music</li><li>Δημοτικό Ραδιόφωνο Ορεστιάδας 101.5 · music</li><li>Deep Web Radio · music</li><li>PLANET RADIO · music</li><li>Easy Love · music</li><li>Easy Chill · music</li><li>Alpha 98.9 Athens · news</li><li>Radio Locomotiva · music</li><li>Zucca Radio · music</li><li>DeeJay 97.5 Greece Corfu · music</li><li>1st Greek Classical FLAC Radio AAC+ 320k · music</li><li>Tracksaudio.com - Chill House Music · music</li><li>Rythmos FM.GR · news</li><li>Galaxy Music The Rock Metal Ballads · music</li><li>Greek-gold Classic Radio · music</li><li>7000FM · music</li><li>Smooth Radio Thessaloniki · music</li><li>ΕΝΑ 90.5 · music</li><li>Κόσμος 93.8 · news</li><li>Sfera 98.7 · music</li><li>ELLADA SPORTS · music</li><li>Rock Angels · music</li><li>FreshRadio · music</li><li>1st Greek New Age FLAC Radio · music</li><li>Team 102 · news</li><li>Radio Rebetikes Melodies · music</li><li>Μουσική Λάμψη 103.3 · music</li><li>Alpha &amp; Omega 107.3 · music</li><li>Radio5 · music</li><li>Styl FM 104.8 · music</li><li>Radio Art - Roots Reggae · music</li><li>D-code 96.2 · music</li><li>Memories Radio · music</li><li>Γαλαξίας 92.1 Σέρρες · music</li><li>Νότες 96 · music</li><li>RadioActive · music</li><li>Mousiko Kanali 105.1 · music</li><li>Oixalia · music</li><li>eMusic Site · music</li><li>1431AM · news</li></ul></div><!--/prerender--></div>
+<div class="wrap" id="view"><!--prerender--><div class="prerender"><h1>Radio Greece</h1><p>206 live radio stations from Greece, free and without ads. <a href="./">All countries</a></p><ul><li>MENTA 88 · music</li><li>Disco Cafe · music</li><li>Rock FM 96.9 · music</li><li>Club FM GR · music</li><li>Alexandroupolis Dee Jay 94.8 · music</li><li>1st Greek Jazz FLAC Radio AAC+ · music</li><li>Psyndora Psytrance · music</li><li>BEST GREEK · music</li><li>Imagine 897 Thessaloniki,gr · music</li><li>Easy FM 972 · music</li><li>Μάχη FM · music</li><li>Aktina 104.7 Της Καρδιάς σου Λαϊκά · music</li><li>BluesWave Radio · music</li><li>Mega News 104.6 · news</li><li>Μελωδία 99.2 · music</li><li>Greca Fm 99,4 · music</li><li>Blue Space 107,2 FM Athens · music</li><li>1st Greek 80s FLAC Radio · music</li><li>SokFM 104.8 · music</li><li>Ήπειρος 94.5 · music</li><li>7000FM · music</li><li>OFFradio (320) · music</li><li>Chillout TreePines · music</li><li>1st Greek Hits FLAC Radio Lossless · music</li><li>Metalradio.gr · music</li><li>Real Xmas · music</li><li>Electronica Vibes - Pirate Radio GR · music</li><li>Corfu Dee Jay 97.5 · music</li><li>Kalithea · music</li><li>EnLefko 87.7 · music</li><li>Kids Radio · music</li><li>1st Greek Hits FLAC Non-Stop Radio · music</li><li>2000staFM · music</li><li>Άνοιξη 100.7 · music</li><li>focus fm 103.6  .gr · news</li><li>Galaxy Music The Deep House · music</li><li>Galaxy 106.1 · music</li><li>Red 96.3 · music</li><li>Radio Art - Cuban · music</li><li>Ορθόδοξη Παρουσία 106.8 · music</li><li>1st Greek Classical FLAC Radio AAC+ 320k · music</li><li>1st Greek Classical FLAC Radio  Lossless · music</li><li>ΕΝΑ 90.5 · music</li><li>1st Greek New Age FLAC Radio (FLAC stream) · music</li><li>1st Greek Jazz FLAC Radio · music</li><li>1st Greek Jazz FLAC Radio Lossless · music</li><li>Hit 93.5 · music</li><li>Chill FM GR · music</li><li>MC45 · music</li><li>Athens Deejay 95.2 · music</li><li>Shook 104.4 · music</li><li>DeeJay 97.5 Greece Corfu · music</li><li>Πειρατικός 99.5 · music</li><li>1055 Rock 105.5 · music</li><li>Ράδιο Θεσσαλονίκη 94.5 FM · music</li><li>&#x27;Αρωμα 88.2 · music</li><li>Seven News 94.4 · music</li><li>97.3 Κανάλι 5 · music</li><li>Rock Melodic Radio · music</li><li>Λάμψη 96.7 · music</li><li>Lamia Polis 87.7 · news</li><li>Πίνδος 107.7 · music</li><li>Streamee Noel · music</li><li>Radio Art - Smooth Bossa Nova · music</li><li>Studio12-22 · music</li><li>SUBURBiA Planet Hardcore · music</li><li>Easy Love · music</li><li>Kral 100 · music</li><li>High Hood Radio · music</li><li>Zoo 90.8 · music</li><li>Radio Art - Guitar Jazz · music</li><li>Minore 96.8 · music</li><li>Venus Mykonos · music</li><li>Αλήτης 97.1 · music</li><li>Smooth Radio Thessaloniki · music</li><li>TRT 95.1 Larisa · news</li><li>SKAI TV · music</li><li>En Lefko Dinner Jazz · music</li><li>Radio Art - Roots Reggae · music</li><li>Radio Art - Guitar for Sleep · music</li><li>Republic 100.3 · music</li><li>Fun Radio 104.3 FM · music</li><li>Radio Art - Jazz Piano · music</li><li>Anemos 95.6 · music</li><li>Ερωτικός 103 · music</li><li>Laiko 107 · music</li><li>Ρυθμός Κέρκυρας 99.7 · music</li><li>Easy 80s · music</li><li>Creta Fans · music</li><li>Candia 93.6 · music</li><li>Legend FM 88.6 · music</li><li>Disco 101.1 · music</li><li>Paidaki 97.5 · music</li><li>Ark of Rare Sounds · music</li><li>Melody 104.5 · music</li><li>Cosmos 93.2 · music</li><li>Diesi 101.3 · music</li><li>Fly 88.1 · music</li><li>SWU FM · music</li><li>Skylos FM · music</li><li>Metal Lab · music</li><li>Nitro Radio · music</li><li>Backtorave.com - Old School Techno Rave · music</li><li>Kefalonication Radio · music</li><li>Flash 99.4 · news</li><li>AiSoto Radio · music</li><li>Γνώμη 93.7 · news</li><li>Play Lounge · music</li><li>Melody 100.5 · music</li><li>Sto Kokkino FM · music</li><li>Stegi Radio 1 · music</li><li>Rythmos FM.GR · news</li><li>Alepou Radio · music</li><li>Hit Ellinikos · music</li><li>Kasseta · music</li><li>ERT-kosmos-jazz · music</li><li>Galaxy Music The Blues Rock · music</li><li>Fidelio Erotica · music</li><li>Liquid fm · music</li><li>Athens Rock 96.9 · music</li><li>Χρώμα 105,8 Θεσσαλονίκη · music</li><li>Rockarolla Radio · music</li><li>1st Greek New Age FLAC Radio · music</li><li>Mastixa 107.7 · music</li><li>Yorgos Music · music</li><li>Αιγαίο Live 95.8 · music</li><li>eMusic Site · music</li><li>Arion Radio · music</li><li>1431AM · news</li><li>JAZZ TUNE RADIO · music</li><li>Ερωτικός FM 94.8 · music</li><li>Radio X · music</li><li>Disco Net Radio Athens · music</li><li>P.R.S. Web Radio GR · music</li><li>Energy 88.9 · music</li><li>Psiloritis FM · music</li><li>Baraza Radio · music</li><li>ΔΡΟΜΟΣ 89,8 · music</li><li>New Wave 80s Earth Radio · music</li><li>Arion Kids · music</li><li>Nterti · music</li><li>Alfa 96 · music</li><li>Scorpios Athens Radio · music</li><li>2000 FM 99.8 · news</li><li>Amvrakia 91.9 · music</li><li>Νότες 97.4 · music</li><li>Smooth Jazz 111 · music</li><li>Arcadia Τρίπολη · news</li><li>zeno fm - Pame Rebetiko kai laiko · music</li><li>Kokkini Velona · music</li></ul></div><!--/prerender--></div>
 
 <div class="player" id="player" aria-live="polite">
   <div class="in">
@@ -557,9 +588,49 @@ function ago(ms) {
 }
 ICON.news = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 9v11"/></svg>';
 const newsRow = (h) => `<a class="nrow" href="${esc(h.url)}" target="_blank" rel="noopener noreferrer"><span class="ni">${ICON.news}</span><span class="nt"><b>${esc(h.title)}</b><small>${esc(h.source || '')}${h.publishedAtEpochMillis ? ' · ' + ago(h.publishedAtEpochMillis) : ''}</small></span></a>`;
-const tile = (s, size) => `<button type="button" class="tile${current && current.id === s.id ? ' on' : ''}" data-id="${esc(s.id)}" data-size="${size}" style="--s:${size}">${logoHtml(s)}<b>${esc(s.name)}</b></button>`;
+const badge = (s) => s.country ? `<img class="fb" src="${flagUrl(s.country)}" alt="" width="24" height="24" loading="lazy">` : '';
+const tile = (s, size) => `<button type="button" class="tile${current && current.id === s.id ? ' on' : ''}" data-id="${esc(s.id)}" data-size="${size}" style="--s:${size}"><span class="tlogo" style="--s:${size}">${logoHtml(s)}${badge(s)}</span><b>${esc(s.name)}</b></button>`;
 const slot = (s) => `<button type="button" class="slot${current && current.id === s.id ? ' on' : ''}" data-id="${esc(s.id)}">${logoHtml(s)}<b>${esc(s.name)}</b>${ICON.play}</button>`;
 const yourCountry = (code) => `<a class="yourc" data-code="${code}" href="${slugOf(code)}/"><img class="flag" src="${flagUrl(code)}" alt="" width="56" height="56"><span class="tx"><small>Your country</small><b>${esc(countryName(code))}</b><em>Radio and news</em></span><span class="go">Open</span></a>`;
+
+let myCountry = load('radio.country', null);
+const wide = () => matchMedia('(min-width: 900px)').matches;
+
+/** On wide screens the details pane is never empty: it opens on the last played station, else the country's top one (not started). */
+function paneStation(fallback) {
+  if (current || !wide()) return;
+  const st = recent[0] || fallback;
+  if (!st) return;
+  current = st;
+  computeNeighbors(st);
+  renderPv();
+}
+
+const CHEV_DOWN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
+function openCountrySheet(onPick) {
+  let box = $('csheet');
+  if (!box) { box = document.createElement('div'); box.id = 'csheet'; box.className = 'csheet'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Choose a country'); document.body.appendChild(box); }
+  const list = COUNTRIES.map((c) => ({ code: c.code, name: countryName(c.code), n: (app(c.code) || {}).stations })).sort((a, b) => a.name.localeCompare(b.name));
+  box.innerHTML = '<div class="card"><h3>Choose a country</h3><input class="csearch" type="search" placeholder="Search countries" autocomplete="off" aria-label="Search countries"><div class="clist"></div></div>';
+  const q = box.querySelector('.csearch');
+  const out = box.querySelector('.clist');
+  const draw = () => {
+    const t = q.value.trim().toLowerCase();
+    const m = list.filter((c) => !t || c.name.toLowerCase().includes(t) || c.code.toLowerCase() === t);
+    out.innerHTML = m.map((c) => `<button type="button" class="crow${c.code === myCountry ? ' on' : ''}" data-code="${c.code}"><img src="${flagUrl(c.code)}" alt="" loading="lazy" width="34" height="34"><b>${esc(c.name)}</b><small>${c.n ?? ''}</small></button>`).join('') || '<div class="empty">No country found.</div>';
+  };
+  const close = () => { box.classList.remove('show'); document.removeEventListener('keydown', onKey); };
+  const onKey = (e) => { if (e.key === 'Escape') close(); };
+  box.onclick = (e) => {
+    const r = e.target.closest('.crow');
+    if (r) { close(); onPick(r.dataset.code); } else if (e.target === box) close();
+  };
+  document.addEventListener('keydown', onKey);
+  q.addEventListener('input', draw);
+  draw();
+  box.classList.add('show');
+  q.focus();
+}
 
 async function renderHome() {
   route = { code: null };
@@ -568,63 +639,69 @@ async function renderHome() {
   view.innerHTML = `
     <div class="top">${LOGO}<h1>TUNO</h1><a class="iconbtn about-btn" href="about.html" aria-label="About TUNO"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5.5M12 7.6v.1"/></svg></a></div>
     <div class="fixed">${supportHtml()}
-      <div class="search">${ICON.search}<input id="q" type="search" placeholder="Search a country or station" autocomplete="off" aria-label="Search a country or station"></div></div>
+      <div class="search merged"><button type="button" class="cchip" id="cchip" aria-label="Choose a country"></button><span class="sdiv"></span><input id="q" type="search" placeholder="Search stations or countries" autocomplete="off" aria-label="Search stations or countries"></div></div>
     <div id="home-lists"><div class="empty">Loading…</div></div>
     <footer><span>© aXar</span><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="https://axarapps.github.io/games/">Games</a><a href="mailto:akarafilovski@gmail.com">Contact</a></footer>`;
   wireSupport();
   await Promise.all([getIndex(), getCountries()]);
   if (route.code !== null) return;   // the user already moved on while this loaded
-  const mine = await detectCountry();
+  let mine = myCountry || await detectCountry();
   if (route.code !== null) return;
+  myCountry = mine;
   let starters = [];
   let startersLoaded = false;
-  getCountry(mine).then((l) => {
-    starters = l.filter((st) => st.stream.url.startsWith('https:')).slice(0, 6);
-  }).catch(() => {}).finally(() => { startersLoaded = true; if (route.code === null && homeDraw) homeDraw(); });
+  const chip = $('cchip');
+  const drawChip = () => { chip.innerHTML = `<img src="${flagUrl(mine)}" alt="" width="30" height="30">${CHEV_DOWN}`; chip.title = countryName(mine); };
+  const loadStarters = () => {
+    startersLoaded = false;
+    const code = mine;
+    getCountry(code).then((l) => {
+      if (code !== mine) return;
+      starters = l.filter((st) => st.stream.url.startsWith('https:')).slice(0, 8);
+      paneStation(starters[0]);
+    }).catch(() => { starters = []; }).finally(() => { if (code === mine) { startersLoaded = true; if (route.code === null && homeDraw) homeDraw(); } });
+  };
+  drawChip();
+  loadStarters();
+  chip.addEventListener('click', () => openCountrySheet((code) => {
+    mine = code; myCountry = code; save('radio.country', code);
+    drawChip(); loadStarters(); draw();
+  }));
   const q = $('q');
   const list = COUNTRIES.map((c) => app(c.code)).sort((a, b) => a.name.localeCompare(b.name));
   const card = (a) => `<a class="app" data-code="${a.code}" href="${slugOf(a.code)}/" style="--a:${a.accent}">
         <img class="flag" src="${flagUrl(a.code)}" alt="" loading="lazy" width="44" height="44"><b>${esc(a.name.replace(/^Radio /, ''))}</b><small>${a.stations}</small></a>`;
   const draw = () => {
     const term = q.value.trim().toLowerCase();
-    const match = (a) => !term || a.name.toLowerCase().includes(term) || countryName(a.code).toLowerCase().includes(term) || a.code.toLowerCase() === term;
-    const m = list.filter(match);
-    const rec = recent.filter((r) => !isFav(r.id)).slice(0, 8);
-    const returning = favs.length > 0 || recent.length > 0 || recentCountries.length > 0;
+    const match = (a) => a.name.toLowerCase().includes(term) || countryName(a.code).toLowerCase().includes(term) || a.code.toLowerCase() === term;
+    const rec = recent.filter((r) => !isFav(r.id)).slice(0, 10);
     const sk = '<div class="skslots">' + '<div class="shim"></div>'.repeat(6) + '</div>';
-    const start = !recent.length && (starters.length || !startersLoaded) ? `<div class="label">Start listening</div>` + (starters.length ? `<div class="slots">${starters.map(slot).join('')}</div>` : sk) : '';
     let html = '';
     if (!term) {
-      if (!returning) html += yourCountry(mine) + start;
-      html += `<div class="label">Favorites</div>`;
-      html += favs.length ? `<div class="tiles">${favs.map((f) => tile(f, 84)).join('')}</div>`
-        : returning ? '' : `<div class="favempty"><span>${ICON.star}</span><p>Your favorite stations will be here.<br>Tap the star next to a station to add it.</p></div>`;
-      if (returning && !favs.length) html = html.replace('<div class="label">Favorites</div>', '');
-      if (rec.length) html += `<div class="label">Recent</div><div class="tiles">${rec.map((r) => tile(r, 72)).join('')}</div>`;
-      // discovery (start listening, news) steps aside once you have played something and have your own content
-      const discovery = !(recent.length > 0 && (favs.length > 0 || rec.length > 0));
-      if (returning && discovery) html += start + '<div id="home-news"><div class="label">News</div>' + '<div class="sknews"><div class="shim"></div><div><div class="shim"></div><div class="shim"></div></div></div>'.repeat(2) + '</div>';
+      if (favs.length) html += `<div class="label">Favorites<small>all countries</small></div><div class="tiles">${favs.map((f) => tile(f, 84)).join('')}</div>`;
+      if (rec.length) html += `<div class="label">Recently played</div><div class="tiles">${rec.map((r) => tile(r, 72)).join('')}</div>`;
+      html += `<div class="labrow"><div class="label">Radio in ${esc(countryName(mine))}</div><a href="${slugOf(mine)}/" data-code="${mine}">See all</a></div>`;
+      html += starters.length ? `<div class="slots">${starters.map(slot).join('')}</div>` : startersLoaded ? '<div class="empty">No stations for this country yet.</div>' : sk;
+      html += '<div id="home-news"></div>';
+      if (TUNO.live) html += tunoCard();
+    } else {
+      const m = list.filter(match);
+      if (m.length) html += '<div class="label">Countries</div><div class="apps">' + m.map(card).join('') + '</div>';
     }
-    if (m.length) {
-      if (term) html += '<div class="label">Countries</div>';
-      else html += `<button type="button" class="label fold${countriesOpen ? ' open' : ''}" data-toggle="countries" aria-expanded="${countriesOpen}">Countries<span>${m.length}</span>${ICON.chev}</button>`;
-      if (term || countriesOpen) html += `<div class="apps">${m.map(card).join('')}</div>`;
-      else {
-        const quick = [...new Set([mine, ...recentCountries])].slice(0, 6).map((c) => list.find((x) => x.code === c)).filter(Boolean);
-        html += `<div class="quick">${quick.map(card).join('')}</div>`;
-      }
-    }
-    if (!term && TUNO.live) html += tunoCard();
     let hits = [];
     if (term.length >= 2) {
       hits = searchStations(term);
       const loading = prefetchState.done < prefetchState.total;
-      html += `<div class="label">Stations</div>` + (hits.length ? `<div class="list">${hits.map(stationRow).join('')}</div>` : `<div class="empty">${loading ? 'Searching…' : 'No station found.'}</div>`);
+      const mineHits = hits.filter((h) => h.country === mine);
+      const otherHits = hits.filter((h) => h.country !== mine);
+      if (mineHits.length) html += `<div class="label">In ${esc(countryName(mine))}</div><div class="list">${mineHits.map(stationRow).join('')}</div>`;
+      if (otherHits.length) html += `<div class="label">Other countries</div><div class="list">${otherHits.map(stationRow).join('')}</div>`;
+      if (!hits.length) html += `<div class="label">Stations</div><div class="empty">${loading ? 'Searching…' : 'No station found.'}</div>`;
       if (loading && hits.length) html += `<p class="note" style="text-align:center">Still searching: ${prefetchState.done} of ${prefetchState.total} countries</p>`;
     }
     $('home-lists').innerHTML = html || '<div class="empty">Nothing found.</div>';
     shown = hits.concat(favs, rec, recent, starters);
-    if (!term && returning) getNews(mine).then((n) => {
+    if (!term) getNews(mine).then((n) => {
       const box = $('home-news');
       if (box && route.code === null) box.innerHTML = n.length ? '<div class="label">News</div>' + n.slice(0, 2).map(newsRow).join('') : '';
     });
@@ -633,6 +710,7 @@ async function renderHome() {
   q.addEventListener('input', () => { if (q.value.trim().length >= 2) prefetchAll(() => { if (q.isConnected && q.value.trim().length >= 2) draw(); }); draw(); });
   q.addEventListener('focus', () => prefetchAll(() => { if (q.isConnected && q.value.trim().length >= 2) draw(); }), { once: true });
   draw();
+  paneStation(null);
   window.scrollTo(0, 0);
 }
 
@@ -660,6 +738,7 @@ async function renderCountry(code) {
   // Browsers block old http streams on a secure page, so only https stations are listed here (all of them play in the apps).
   const appOnly = stations.filter((s) => !s.stream.url.startsWith('https:')).length;
   stations = stations.filter((s) => s.stream.url.startsWith('https:'));
+  paneStation(stations[0]);
   const cats = ['all', 'fav', ...Object.keys(CATEGORY).filter((k) => stations.some((s) => s.category === k))];
   function radioTab() {
   $('ctab').innerHTML = `<div class="search">${ICON.search}<input id="q" type="search" placeholder="Search stations" autocomplete="off" aria-label="Search stations" value="${esc(listState.q)}"></div><div class="chips" id="chips"></div><div id="stations"></div>`;

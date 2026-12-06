@@ -11,8 +11,8 @@
 })();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Radio South Africa: listen to 141 live stations online | TUNO</title>
-<meta name="description" content="Listen to 141 live radio stations from South Africa online, free and without ads. Music, news, talk and sports: search, tap and play.">
+<title>Radio South Africa: listen to 179 live stations online | TUNO</title>
+<meta name="description" content="Listen to 179 live radio stations from South Africa online, free and without ads. Music, news, talk and sports: search, tap and play.">
 <meta name="theme-color" content="#0A1020">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="canonical" href="https://axarapps.github.io/radio/south-africa/">
@@ -22,8 +22,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="TUNO">
-<meta property="og:title" content="Radio South Africa: listen to 141 live stations online | TUNO">
-<meta property="og:description" content="Listen to 141 live radio stations from South Africa online, free and without ads. Music, news, talk and sports: search, tap and play.">
+<meta property="og:title" content="Radio South Africa: listen to 179 live stations online | TUNO">
+<meta property="og:description" content="Listen to 179 live radio stations from South Africa online, free and without ads. Music, news, talk and sports: search, tap and play.">
 <meta property="og:image" content="https://axarapps.github.io/radio/icons/og.png">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://axarapps.github.io/radio/south-africa/">
@@ -299,12 +299,13 @@
   .pempty b { font: 700 20px 'Sora', sans-serif; color: var(--text); }
   .pempty .tmark { transform: scale(2.4); margin: 0 0 10px; }
   @media (min-width: 900px) {
-    .wrap { max-width: none; margin: 0; width: 56%; }
-    .pview { left: 56%; z-index: 5; transform: none; visibility: visible; border-left: 1px solid var(--border); background: transparent; }
+    .wrap { max-width: none; margin: 0; width: 54%; }
+    .pview { left: 54%; z-index: 5; transform: none; visibility: visible; border-left: 1px solid var(--border); background: transparent; }
     .player { display: none !important; }
     body:has(#player.show) .wrap { padding-bottom: calc(20px + env(safe-area-inset-bottom)); }
     .pv-back { display: none !important; }
-    .pbgfade { background: linear-gradient(rgba(10,16,32,.5), rgba(10,16,32,.92)); }
+    /* the details pane continues the page background, like the tablet app (no blurred cover) */
+    .pbgimg, .pbgfade { display: none; }
   }
   @media (min-width: 600px) and (max-width: 899px) and (orientation: portrait) {
     /* portrait tablet: the list on top, the player as a strip at the bottom (cover on the left) */
@@ -322,6 +323,36 @@
     .pvlogo .tmark { transform: scale(1.3); }
     .pempty { grid-column: 1 / 3; }
   }
+  /* merged home: the search bar starts with the country chip */
+  .search.merged { display: flex; align-items: center; height: 50px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); padding: 0 6px; }
+  .search.merged:focus-within { border-color: var(--accent); }
+  .search.merged input { flex: 1; min-width: 0; height: 100%; border: 0; border-radius: 0; background: transparent; padding: 0 16px 0 12px; outline: 0; }
+  .cchip { all: unset; cursor: pointer; display: flex; align-items: center; gap: 6px; height: 38px; padding: 0 8px 0 4px; border-radius: 999px; background: var(--chip); flex: none; }
+  .cchip img { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; }
+  .cchip svg { position: static; width: 16px; height: 16px; color: var(--muted); }
+  .cchip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .sdiv { width: 1px; height: 24px; background: var(--border); margin-left: 8px; flex: none; }
+  .tlogo { position: relative; display: block; width: calc(var(--s) * 1px); height: calc(var(--s) * 1px); }
+  .tlogo .logo { width: 100%; height: 100%; }
+  .tlogo .fb { position: absolute; top: -4px; right: -4px; width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--bg); object-fit: cover; background: var(--tile); }
+  .label small { text-transform: none; letter-spacing: 0; font-weight: 600; color: var(--dim); margin-left: 8px; }
+  .labrow { display: flex; align-items: baseline; justify-content: space-between; }
+  .labrow .label small { text-transform: none; letter-spacing: 0; font-weight: 600; color: var(--dim); margin-left: 8px; }
+  .labrow a { color: var(--accent); font: 700 14px 'Figtree', sans-serif; text-decoration: none; margin-top: 22px; }
+  .csheet { position: fixed; inset: 0; z-index: 60; display: none; background: rgba(5,8,18,.62); }
+  .csheet.show { display: flex; align-items: flex-end; justify-content: center; }
+  .csheet .card { width: 100%; max-width: 560px; max-height: 86vh; display: flex; flex-direction: column; background: var(--bg); border: 1px solid var(--border); border-radius: 28px 28px 0 0; padding: 18px 16px 0; }
+  .csheet h3 { margin: 0 0 12px; font-size: 20px; }
+  .csheet .csearch { height: 46px; width: 100%; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text); padding: 0 16px; font: inherit; outline: 0; margin-bottom: 8px; }
+  .csheet .csearch:focus { border-color: var(--accent); }
+  .csheet .clist { overflow-y: auto; margin: 0 -8px; padding: 0 8px 16px; }
+  .crow { all: unset; cursor: pointer; display: flex; align-items: center; gap: 12px; width: 100%; box-sizing: border-box; padding: 9px 8px; border-radius: 14px; }
+  .crow:hover, .crow:focus-visible { background: var(--chip); }
+  .crow img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; flex: none; }
+  .crow b { flex: 1; font-weight: 700; }
+  .crow small { color: var(--dim); }
+  .crow.on b { color: var(--accent); }
+  @media (min-width: 600px) { .csheet.show { align-items: center; } .csheet .card { border-radius: 28px; max-height: 80vh; } }
   .btn.play { display: flex; align-items: center; justify-content: center; gap: 8px; background: var(--chip); }
   .btn.play svg { width: 18px; height: 18px; flex: none; }
   .shim { background: linear-gradient(90deg, rgba(255,255,255,.06), rgba(255,255,255,.15), rgba(255,255,255,.06)); background-size: 200% 100%; animation: shim 1.3s linear infinite; border-radius: 14px; }
@@ -334,11 +365,11 @@
   .toast.show { opacity: 1; }
   @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TUNO", "item": "https://axarapps.github.io/radio/"}, {"@type": "ListItem", "position": 2, "name": "Radio South Africa", "item": "https://axarapps.github.io/radio/south-africa/"}]}, {"@type": "ItemList", "name": "Radio stations in South Africa", "numberOfItems": 100, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Ukhozi FM S.A"}, {"@type": "ListItem", "position": 2, "name": "Jacaranda FM"}, {"@type": "ListItem", "position": 3, "name": "ThobelaFM"}, {"@type": "ListItem", "position": 4, "name": "KFM 94.5"}, {"@type": "ListItem", "position": 5, "name": "Lesedi"}, {"@type": "ListItem", "position": 6, "name": "Power 98.7"}, {"@type": "ListItem", "position": 7, "name": "Talk Radio 702"}, {"@type": "ListItem", "position": 8, "name": "ECR - East Coast Radio -KwaZulu Natal"}, {"@type": "ListItem", "position": 9, "name": "Gagasi FM"}, {"@type": "ListItem", "position": 10, "name": "Hot 102.7 FM"}, {"@type": "ListItem", "position": 11, "name": "Jozi FM"}, {"@type": "ListItem", "position": 12, "name": "Pretoria FM"}, {"@type": "ListItem", "position": 13, "name": "Munghana Lonene"}, {"@type": "ListItem", "position": 14, "name": "Metro FM"}, {"@type": "ListItem", "position": 15, "name": "East Coast Radio"}, {"@type": "ListItem", "position": 16, "name": "Amapiano FM"}, {"@type": "ListItem", "position": 17, "name": "5FM"}, {"@type": "ListItem", "position": 18, "name": "Link FM (RSA-EC)"}, {"@type": "ListItem", "position": 19, "name": "Izwi LoMzansi"}, {"@type": "ListItem", "position": 20, "name": "UbuntuFM Radio Africa"}, {"@type": "ListItem", "position": 21, "name": "Fine Music Radio"}, {"@type": "ListItem", "position": 22, "name": "GospelBluesRadio"}, {"@type": "ListItem", "position": 23, "name": "Smile 90.4 FM"}, {"@type": "ListItem", "position": 24, "name": "Kaya FM"}, {"@type": "ListItem", "position": 25, "name": "AFROBEATS FM"}, {"@type": "ListItem", "position": 26, "name": "GROOTfm 90.5"}, {"@type": "ListItem", "position": 27, "name": "Jacaranda"}, {"@type": "ListItem", "position": 28, "name": "Jakaranda FM"}, {"@type": "ListItem", "position": 29, "name": "Jozi FM (HiFi aac)"}, {"@type": "ListItem", "position": 30, "name": "The Grind Radio"}, {"@type": "ListItem", "position": 31, "name": "Megazone Bollywood"}, {"@type": "ListItem", "position": 32, "name": "GaySA Radio"}, {"@type": "ListItem", "position": 33, "name": "LM Radio"}, {"@type": "ListItem", "position": 34, "name": "Lekker FM"}, {"@type": "ListItem", "position": 35, "name": "The Voice of the Cape"}, {"@type": "ListItem", "position": 36, "name": "UbuntuFM"}, {"@type": "ListItem", "position": 37, "name": "RISE FM"}, {"@type": "ListItem", "position": 38, "name": "Hot 102.7 FM Rock"}, {"@type": "ListItem", "position": 39, "name": "Phalaphala FM"}, {"@type": "ListItem", "position": 40, "name": "Afrobeat N1 FM"}, {"@type": "ListItem", "position": 41, "name": "94.7 Highveld Stereo"}, {"@type": "ListItem", "position": 42, "name": "GrootFM"}, {"@type": "ListItem", "position": 43, "name": "Lekoa fm"}, {"@type": "ListItem", "position": 44, "name": "Radio Vilakku"}, {"@type": "ListItem", "position": 45, "name": "Heart FM"}, {"@type": "ListItem", "position": 46, "name": "Loca FM"}, {"@type": "ListItem", "position": 47, "name": "Rainbow FM"}, {"@type": "ListItem", "position": 48, "name": "SekhukhuneFM"}, {"@type": "ListItem", "position": 49, "name": "Hot 102.7 FM Club"}, {"@type": "ListItem", "position": 50, "name": "CCFM 107.5"}, {"@type": "ListItem", "position": 51, "name": "Cape Talk 567"}, {"@type": "ListItem", "position": 52, "name": "Pan African Space Station"}, {"@type": "ListItem", "position": 53, "name": "Inanda FM"}, {"@type": "ListItem", "position": 54, "name": "uMgungundlovu FM 107.6"}, {"@type": "ListItem", "position": 55, "name": "UbuntuFM Radio International"}, {"@type": "ListItem", "position": 56, "name": "World Gospel Radio"}, {"@type": "ListItem", "position": 57, "name": "Radio Veritas"}, {"@type": "ListItem", "position": 58, "name": "Radio Atlantis 107.9FM"}, {"@type": "ListItem", "position": 59, "name": "Simply Making Success Radio"}, {"@type": "ListItem", "position": 60, "name": "Eden FM"}, {"@type": "ListItem", "position": 61, "name": "Perron FM"}, {"@type": "ListItem", "position": 62, "name": "Impala Radio"}, {"@type": "ListItem", "position": 63, "name": "Radio Pulpit"}, {"@type": "ListItem", "position": 64, "name": "Atiawa Toa FM"}, {"@type": "ListItem", "position": 65, "name": "Pep Feel good fm"}, {"@type": "ListItem", "position": 66, "name": "Radiio"}, {"@type": "ListItem", "position": 67, "name": "Radio Saranghae"}, {"@type": "ListItem", "position": 68, "name": "Good Hope FM"}, {"@type": "ListItem", "position": 69, "name": "JOY GOSPEL RADIO"}, {"@type": "ListItem", "position": 70, "name": "Capital Radio 604"}, {"@type": "ListItem", "position": 71, "name": "Kakarela FM"}, {"@type": "ListItem", "position": 72, "name": "TAMBO FM"}, {"@type": "ListItem", "position": 73, "name": "East Coast Gold"}, {"@type": "ListItem", "position": 74, "name": "Ballito 88 FM - Radio Life & Style"}, {"@type": "ListItem", "position": 75, "name": "theradio.fm"}, {"@type": "ListItem", "position": 76, "name": "ultracol FM"}, {"@type": "ListItem", "position": 77, "name": "Mirchi FM"}, {"@type": "ListItem", "position": 78, "name": "RadioCross"}, {"@type": "ListItem", "position": 79, "name": "Harties FM"}, {"@type": "ListItem", "position": 80, "name": "Radio Rosestad 100.6 FM"}, {"@type": "ListItem", "position": 81, "name": "Rockbox! Radio"}, {"@type": "ListItem", "position": 82, "name": "Radio Daspoort"}, {"@type": "ListItem", "position": 83, "name": "Mzansi FM"}, {"@type": "ListItem", "position": 84, "name": "AUDIO LOUNGE 247"}, {"@type": "ListItem", "position": 85, "name": "African Praise Radio"}, {"@type": "ListItem", "position": 86, "name": "Heaven FM"}, {"@type": "ListItem", "position": 87, "name": "Diamond Radio"}, {"@type": "ListItem", "position": 88, "name": "011 Radio"}, {"@type": "ListItem", "position": 89, "name": "MERAFONG 360 ONLINE RADIO"}, {"@type": "ListItem", "position": 90, "name": "Lifted Radio"}, {"@type": "ListItem", "position": 91, "name": "Kingdom Sounds Radio"}, {"@type": "ListItem", "position": 92, "name": "Cassette Radio"}, {"@type": "ListItem", "position": 93, "name": "MFM"}, {"@type": "ListItem", "position": 94, "name": "salaammedia"}, {"@type": "ListItem", "position": 95, "name": "919"}, {"@type": "ListItem", "position": 96, "name": "zoibicube"}, {"@type": "ListItem", "position": 97, "name": "Radio Laeveld"}, {"@type": "ListItem", "position": 98, "name": "osmarks internet radio"}, {"@type": "ListItem", "position": 99, "name": "afrobeat radio"}, {"@type": "ListItem", "position": 100, "name": "BurgStudio"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TUNO", "item": "https://axarapps.github.io/radio/"}, {"@type": "ListItem", "position": 2, "name": "Radio South Africa", "item": "https://axarapps.github.io/radio/south-africa/"}]}, {"@type": "ItemList", "name": "Radio stations in South Africa", "numberOfItems": 100, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Lesedi"}, {"@type": "ListItem", "position": 2, "name": "Metro FM"}, {"@type": "ListItem", "position": 3, "name": "Gagasi FM"}, {"@type": "ListItem", "position": 4, "name": "ThobelaFM"}, {"@type": "ListItem", "position": 5, "name": "Amapiano FM"}, {"@type": "ListItem", "position": 6, "name": "Jacaranda FM"}, {"@type": "ListItem", "position": 7, "name": "Ukhozi FM S.A"}, {"@type": "ListItem", "position": 8, "name": "Jakaranda FM"}, {"@type": "ListItem", "position": 9, "name": "Lekker FM"}, {"@type": "ListItem", "position": 10, "name": "ECR - East Coast Radio -KwaZulu Natal"}, {"@type": "ListItem", "position": 11, "name": "East Coast Radio"}, {"@type": "ListItem", "position": 12, "name": "Hot 102.7 FM"}, {"@type": "ListItem", "position": 13, "name": "Kaya FM"}, {"@type": "ListItem", "position": 14, "name": "Heart FM"}, {"@type": "ListItem", "position": 15, "name": "AFROBEATS FM"}, {"@type": "ListItem", "position": 16, "name": "Talk Radio 702"}, {"@type": "ListItem", "position": 17, "name": "World Gospel Radio"}, {"@type": "ListItem", "position": 18, "name": "Pretoria FM"}, {"@type": "ListItem", "position": 19, "name": "Cape Talk 567"}, {"@type": "ListItem", "position": 20, "name": "Munghana Lonene"}, {"@type": "ListItem", "position": 21, "name": "Harties FM"}, {"@type": "ListItem", "position": 22, "name": "Ukhozi FM"}, {"@type": "ListItem", "position": 23, "name": "UbuntuFM"}, {"@type": "ListItem", "position": 24, "name": "Afrobeat N1 FM"}, {"@type": "ListItem", "position": 25, "name": "Power 98.7"}, {"@type": "ListItem", "position": 26, "name": "Smile 90.4 FM"}, {"@type": "ListItem", "position": 27, "name": "Jozi FM"}, {"@type": "ListItem", "position": 28, "name": "Al Husnaa Quran Radio"}, {"@type": "ListItem", "position": 29, "name": "Hot 102.7 FM Rock"}, {"@type": "ListItem", "position": 30, "name": "Umhlobo Wenene FM"}, {"@type": "ListItem", "position": 31, "name": "GROOTfm 90.5"}, {"@type": "ListItem", "position": 32, "name": "Classic FM"}, {"@type": "ListItem", "position": 33, "name": "Izwi LoMzansi"}, {"@type": "ListItem", "position": 34, "name": "5FM"}, {"@type": "ListItem", "position": 35, "name": "Mirchi FM"}, {"@type": "ListItem", "position": 36, "name": "The Grind Radio"}, {"@type": "ListItem", "position": 37, "name": "Megazone Bollywood"}, {"@type": "ListItem", "position": 38, "name": "StarFM"}, {"@type": "ListItem", "position": 39, "name": "African Praise Radio"}, {"@type": "ListItem", "position": 40, "name": "Rainbow FM"}, {"@type": "ListItem", "position": 41, "name": "Viper-Oceania Sound Revolution"}, {"@type": "ListItem", "position": 42, "name": "Kudu FM"}, {"@type": "ListItem", "position": 43, "name": "Jozi FM (HiFi aac)"}, {"@type": "ListItem", "position": 44, "name": "Bigode Grosso"}, {"@type": "ListItem", "position": 45, "name": "Mzansi FM"}, {"@type": "ListItem", "position": 46, "name": "Mix 93.8 FM"}, {"@type": "ListItem", "position": 47, "name": "uMgungundlovu FM 107.6"}, {"@type": "ListItem", "position": 48, "name": "Good Hope FM"}, {"@type": "ListItem", "position": 49, "name": "Joe FM"}, {"@type": "ListItem", "position": 50, "name": "TWR Africa"}, {"@type": "ListItem", "position": 51, "name": "Umsinga Fm"}, {"@type": "ListItem", "position": 52, "name": "Voice of the Cape"}, {"@type": "ListItem", "position": 53, "name": "Vuma FM"}, {"@type": "ListItem", "position": 54, "name": "Hot 102.7 FM Club"}, {"@type": "ListItem", "position": 55, "name": "RISE FM"}, {"@type": "ListItem", "position": 56, "name": "RSG - Radio Sonder Grense"}, {"@type": "ListItem", "position": 57, "name": "Pan African Space Station"}, {"@type": "ListItem", "position": 58, "name": "Phalaphala FM"}, {"@type": "ListItem", "position": 59, "name": "Springbok Radio"}, {"@type": "ListItem", "position": 60, "name": "salaammedia"}, {"@type": "ListItem", "position": 61, "name": "Daybreak Radio"}, {"@type": "ListItem", "position": 62, "name": "mc90.3fm"}, {"@type": "ListItem", "position": 63, "name": "Loca FM"}, {"@type": "ListItem", "position": 64, "name": "Sikanye Nawe"}, {"@type": "ListItem", "position": 65, "name": "Radio Today"}, {"@type": "ListItem", "position": 66, "name": "Stefan Botha"}, {"@type": "ListItem", "position": 67, "name": "Radio Saranghae"}, {"@type": "ListItem", "position": 68, "name": "Helderberg FM"}, {"@type": "ListItem", "position": 69, "name": "Plaas Radio - Rad's Vibes"}, {"@type": "ListItem", "position": 70, "name": "KASIE FM"}, {"@type": "ListItem", "position": 71, "name": "JOY GOSPEL RADIO"}, {"@type": "ListItem", "position": 72, "name": "Capital Radio 604"}, {"@type": "ListItem", "position": 73, "name": "Magic 828"}, {"@type": "ListItem", "position": 74, "name": "TruLight Radio XM"}, {"@type": "ListItem", "position": 75, "name": "jacaranda_high"}, {"@type": "ListItem", "position": 76, "name": "SekhukhuneFM"}, {"@type": "ListItem", "position": 77, "name": "Southside Stereo"}, {"@type": "ListItem", "position": 78, "name": "919"}, {"@type": "ListItem", "position": 79, "name": "theradio.fm"}, {"@type": "ListItem", "position": 80, "name": "Soweto Underground"}, {"@type": "ListItem", "position": 81, "name": "RADIO NAMAKWALAND"}, {"@type": "ListItem", "position": 82, "name": "CCFM 107.5"}, {"@type": "ListItem", "position": 83, "name": "Kariega Online Radio"}, {"@type": "ListItem", "position": 84, "name": "Zone Radio"}, {"@type": "ListItem", "position": 85, "name": "UbuntuFM Africa"}, {"@type": "ListItem", "position": 86, "name": "Diamond Radio"}, {"@type": "ListItem", "position": 87, "name": "KwaZulu-Natal - 104.4 FM  SAfm"}, {"@type": "ListItem", "position": 88, "name": "Inanda FM"}, {"@type": "ListItem", "position": 89, "name": "Radio Cape Pulpit"}, {"@type": "ListItem", "position": 90, "name": "Cassette Radio"}, {"@type": "ListItem", "position": 91, "name": "Radio Veritas"}, {"@type": "ListItem", "position": 92, "name": "94.7 Highveld Stereo"}, {"@type": "ListItem", "position": 93, "name": "Simply Making Success Radio"}, {"@type": "ListItem", "position": 94, "name": "GrootFM"}, {"@type": "ListItem", "position": 95, "name": "Perron FM"}, {"@type": "ListItem", "position": 96, "name": "Megazone South"}, {"@type": "ListItem", "position": 97, "name": "Vault Radio 404"}, {"@type": "ListItem", "position": 98, "name": "Radio Pulpit"}, {"@type": "ListItem", "position": 99, "name": "BurgStudio"}, {"@type": "ListItem", "position": 100, "name": "Bok Radio"}]}]}</script>
 </head>
 <body>
 <div id="glow" aria-hidden="true"></div>
-<div class="wrap" id="view"><!--prerender--><div class="prerender"><h1>Radio South Africa</h1><p>141 live radio stations from South Africa, free and without ads. <a href="./">All countries</a></p><ul><li>Ukhozi FM S.A · music</li><li>Jacaranda FM · talk</li><li>ThobelaFM · music</li><li>KFM 94.5 · music</li><li>Lesedi · music</li><li>Power 98.7 · news</li><li>Talk Radio 702 · music</li><li>ECR - East Coast Radio -KwaZulu Natal · news</li><li>Gagasi FM · music</li><li>Hot 102.7 FM · music</li><li>Jozi FM · music</li><li>Pretoria FM · music</li><li>Munghana Lonene · music</li><li>Metro FM · music</li><li>East Coast Radio · music</li><li>Amapiano FM · music</li><li>5FM · music</li><li>Link FM (RSA-EC) · news</li><li>Izwi LoMzansi · music</li><li>UbuntuFM Radio Africa · music</li><li>Fine Music Radio · music</li><li>GospelBluesRadio · music</li><li>Smile 90.4 FM · music</li><li>Kaya FM · talk</li><li>AFROBEATS FM · music</li><li>GROOTfm 90.5 · music</li><li>Jacaranda · music</li><li>Jakaranda FM · music</li><li>Jozi FM (HiFi aac) · music</li><li>The Grind Radio · music</li><li>Megazone Bollywood · music</li><li>GaySA Radio · music</li><li>LM Radio · music</li><li>Lekker FM · music</li><li>The Voice of the Cape · music</li><li>UbuntuFM · music</li><li>RISE FM · music</li><li>Hot 102.7 FM Rock · music</li><li>Phalaphala FM · music</li><li>Afrobeat N1 FM · music</li><li>94.7 Highveld Stereo · music</li><li>GrootFM · music</li><li>Lekoa fm · music</li><li>Radio Vilakku · music</li><li>Heart FM · music</li><li>Loca FM · music</li><li>Rainbow FM · music</li><li>SekhukhuneFM · music</li><li>Hot 102.7 FM Club · music</li><li>CCFM 107.5 · music</li><li>Cape Talk 567 · talk</li><li>Pan African Space Station · music</li><li>Inanda FM · music</li><li>uMgungundlovu FM 107.6 · music</li><li>UbuntuFM Radio International · music</li><li>World Gospel Radio · music</li><li>Radio Veritas · music</li><li>Radio Atlantis 107.9FM · music</li><li>Simply Making Success Radio · music</li><li>Eden FM · music</li><li>Perron FM · music</li><li>Impala Radio · music</li><li>Radio Pulpit · music</li><li>Atiawa Toa FM · music</li><li>Pep Feel good fm · music</li><li>Radiio · music</li><li>Radio Saranghae · music</li><li>Good Hope FM · talk</li><li>JOY GOSPEL RADIO · music</li><li>Capital Radio 604 · music</li><li>Kakarela FM · news</li><li>TAMBO FM · music</li><li>East Coast Gold · music</li><li>Ballito 88 FM - Radio Life &amp; Style · music</li><li>theradio.fm · music</li><li>ultracol FM · music</li><li>Mirchi FM · music</li><li>RadioCross · music</li><li>Harties FM · music</li><li>Radio Rosestad 100.6 FM · music</li><li>Rockbox! Radio · music</li><li>Radio Daspoort · music</li><li>Mzansi FM · music</li><li>AUDIO LOUNGE 247 · music</li><li>African Praise Radio · music</li><li>Heaven FM · music</li><li>Diamond Radio · music</li><li>011 Radio · music</li><li>MERAFONG 360 ONLINE RADIO · music</li><li>Lifted Radio · music</li><li>Kingdom Sounds Radio · music</li><li>Cassette Radio · music</li><li>MFM · music</li><li>salaammedia · music</li><li>919 · music</li><li>zoibicube · music</li><li>Radio Laeveld · music</li><li>osmarks internet radio · music</li><li>afrobeat radio · music</li><li>BurgStudio · music</li><li>Befonk in stereo · music</li><li>Plaas Radio - Rad&#x27;s Vibes · music</li><li>KASIE FM · music</li><li>NCDOH Radio The Healthy Sound from Northern Cape Department of Health · music</li><li>KM RADIO · music</li><li>BOX : Chillwave · music</li><li>Radio Hallelujah · music</li><li>Al Husnaa Quran Radio · music</li><li>Radio Orania · music</li><li>jacaranda_high · music</li><li>More Bounce to the Ounce · music</li><li>TUKS FM 107.2 · music</li><li>Southside Stereo · music</li><li>Megazone South · music</li><li>RADIO NAMAKWALAND · music</li><li>Victors Radio · music</li><li>Maluti FM · music</li><li>Zone Radio · talk</li><li>Chai FM · music</li><li>Cliff Central · music</li><li>Viva Nation Radio · music</li><li>zoibi FM · music</li><li>Mix 93.8 FM · music</li><li>Springbok Radio Revisited · music</li><li>Radio Fynbos - Stilbaai · music</li><li>Springbok Radio · music</li><li>Vault Radio 404 · music</li><li>Radio Namaste · music</li><li>Ramkat Radio Kaapstad · music</li><li>Radio Today · music</li><li>AGANANG FM · music</li><li>Helderberg FM · music</li><li>BOX Dreamscapes · music</li><li>Radio Yaadien · music</li><li>Bush Radio · music</li><li>Kudu FM · music</li><li>Marley Music Radio · music</li><li>Kariega Online Radio · music</li><li>Radio Bloem · music</li><li>Radio Turf · music</li><li>VCR - 90.6 FM Stereo · music</li></ul></div><!--/prerender--></div>
+<div class="wrap" id="view"><!--prerender--><div class="prerender"><h1>Radio South Africa</h1><p>179 live radio stations from South Africa, free and without ads. <a href="./">All countries</a></p><ul><li>Lesedi · music</li><li>Metro FM · music</li><li>Gagasi FM · music</li><li>ThobelaFM · music</li><li>Amapiano FM · music</li><li>Jacaranda FM · music</li><li>Ukhozi FM S.A · music</li><li>Jakaranda FM · music</li><li>Lekker FM · music</li><li>ECR - East Coast Radio -KwaZulu Natal · news</li><li>East Coast Radio · music</li><li>Hot 102.7 FM · music</li><li>Kaya FM · talk</li><li>Heart FM · music</li><li>AFROBEATS FM · music</li><li>Talk Radio 702 · music</li><li>World Gospel Radio · music</li><li>Pretoria FM · music</li><li>Cape Talk 567 · talk</li><li>Munghana Lonene · music</li><li>Harties FM · music</li><li>Ukhozi FM · music</li><li>UbuntuFM · music</li><li>Afrobeat N1 FM · music</li><li>Power 98.7 · news</li><li>Smile 90.4 FM · music</li><li>Jozi FM · music</li><li>Al Husnaa Quran Radio · music</li><li>Hot 102.7 FM Rock · music</li><li>Umhlobo Wenene FM · news</li><li>GROOTfm 90.5 · music</li><li>Classic FM · music</li><li>Izwi LoMzansi · music</li><li>5FM · music</li><li>Mirchi FM · music</li><li>The Grind Radio · music</li><li>Megazone Bollywood · music</li><li>StarFM · music</li><li>African Praise Radio · music</li><li>Rainbow FM · music</li><li>Viper-Oceania Sound Revolution · music</li><li>Kudu FM · music</li><li>Jozi FM (HiFi aac) · music</li><li>Bigode Grosso · music</li><li>Mzansi FM · music</li><li>Mix 93.8 FM · music</li><li>uMgungundlovu FM 107.6 · music</li><li>Good Hope FM · talk</li><li>Joe FM · music</li><li>TWR Africa · music</li><li>Umsinga Fm · music</li><li>Voice of the Cape · music</li><li>Vuma FM · music</li><li>Hot 102.7 FM Club · music</li><li>RISE FM · music</li><li>RSG - Radio Sonder Grense · music</li><li>Pan African Space Station · music</li><li>Phalaphala FM · music</li><li>Springbok Radio · music</li><li>salaammedia · music</li><li>Daybreak Radio · talk</li><li>mc90.3fm · music</li><li>Loca FM · music</li><li>Sikanye Nawe · music</li><li>Radio Today · music</li><li>Stefan Botha · music</li><li>Radio Saranghae · music</li><li>Helderberg FM · music</li><li>Plaas Radio - Rad&#x27;s Vibes · music</li><li>KASIE FM · music</li><li>JOY GOSPEL RADIO · music</li><li>Capital Radio 604 · music</li><li>Magic 828 · music</li><li>TruLight Radio XM · music</li><li>jacaranda_high · music</li><li>SekhukhuneFM · music</li><li>Southside Stereo · music</li><li>919 · music</li><li>theradio.fm · music</li><li>Soweto Underground · music</li><li>RADIO NAMAKWALAND · music</li><li>CCFM 107.5 · music</li><li>Kariega Online Radio · music</li><li>Zone Radio · talk</li><li>UbuntuFM Africa · music</li><li>Diamond Radio · music</li><li>KwaZulu-Natal - 104.4 FM  SAfm · music</li><li>Inanda FM · music</li><li>Radio Cape Pulpit · music</li><li>Cassette Radio · music</li><li>Radio Veritas · music</li><li>94.7 Highveld Stereo · music</li><li>Simply Making Success Radio · music</li><li>GrootFM · music</li><li>Perron FM · music</li><li>Megazone South · music</li><li>Vault Radio 404 · music</li><li>Radio Pulpit · music</li><li>BurgStudio · music</li><li>Bok Radio · music</li><li>VOC · music</li><li>Bush Radio · music</li><li>Kaleidoscope Online · music</li><li>Kakarela FM · news</li><li>Radio Orania · music</li><li>90.6 FM · music</li><li>Vibe FM · music</li><li>Spirit Radio · music</li><li>All Jazz Radio ZA · music</li><li>Mbhashe FM · music</li><li>Marley Music Radio · music</li><li>Chai FM · music</li><li>Link FM EC · music</li><li>GospelBluesRadio · music</li><li>VCR - 90.6 FM Stereo · music</li><li>Springbok Radio Revisited · music</li><li>Radio Fynbos - Stilbaai · music</li><li>Channel Islam · music</li><li>Worcester FM1 · music</li><li>Lekoa fm · music</li><li>MFM · music</li><li>Radio Vilakku · music</li><li>Kingdom Sounds Radio · music</li><li>Voetsek FM · talk</li><li>Good News Community · music</li><li>Radio Laeveld · music</li><li>osmarks internet radio · music</li><li>BOX Chillwave · music</li><li>Radio Namaste · music</li><li>Ramkat Radio Kaapstad · music</li><li>Inanda FM 884 · music</li><li>Radio Free Tankwa · music</li><li>Radio Yaadien · music</li><li>NCDOH Radio The Healthy Sound from Northern Cape Department of Health · music</li><li>KM RADIO · music</li><li>Cape Town Classic · music</li><li>Radio Hallelujah · music</li><li>TAMBO FM · music</li><li>East Coast Gold · music</li><li>Ballito 88 FM - Radio Life &amp; Style · music</li><li>Radio Overberg 2 · music</li><li>ultracol FM · music</li><li>Radio Inspirers · talk</li><li>Victors Radio · music</li><li>Maluti FM · music</li><li>RadioCross · music</li><li>Moutse Community · music</li><li>CAPE COAST RADIO · music</li><li>MPM · music</li><li>Cliff Central · music</li></ul></div><!--/prerender--></div>
 
 <div class="player" id="player" aria-live="polite">
   <div class="in">
@@ -557,9 +588,49 @@ function ago(ms) {
 }
 ICON.news = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 9v11"/></svg>';
 const newsRow = (h) => `<a class="nrow" href="${esc(h.url)}" target="_blank" rel="noopener noreferrer"><span class="ni">${ICON.news}</span><span class="nt"><b>${esc(h.title)}</b><small>${esc(h.source || '')}${h.publishedAtEpochMillis ? ' · ' + ago(h.publishedAtEpochMillis) : ''}</small></span></a>`;
-const tile = (s, size) => `<button type="button" class="tile${current && current.id === s.id ? ' on' : ''}" data-id="${esc(s.id)}" data-size="${size}" style="--s:${size}">${logoHtml(s)}<b>${esc(s.name)}</b></button>`;
+const badge = (s) => s.country ? `<img class="fb" src="${flagUrl(s.country)}" alt="" width="24" height="24" loading="lazy">` : '';
+const tile = (s, size) => `<button type="button" class="tile${current && current.id === s.id ? ' on' : ''}" data-id="${esc(s.id)}" data-size="${size}" style="--s:${size}"><span class="tlogo" style="--s:${size}">${logoHtml(s)}${badge(s)}</span><b>${esc(s.name)}</b></button>`;
 const slot = (s) => `<button type="button" class="slot${current && current.id === s.id ? ' on' : ''}" data-id="${esc(s.id)}">${logoHtml(s)}<b>${esc(s.name)}</b>${ICON.play}</button>`;
 const yourCountry = (code) => `<a class="yourc" data-code="${code}" href="${slugOf(code)}/"><img class="flag" src="${flagUrl(code)}" alt="" width="56" height="56"><span class="tx"><small>Your country</small><b>${esc(countryName(code))}</b><em>Radio and news</em></span><span class="go">Open</span></a>`;
+
+let myCountry = load('radio.country', null);
+const wide = () => matchMedia('(min-width: 900px)').matches;
+
+/** On wide screens the details pane is never empty: it opens on the last played station, else the country's top one (not started). */
+function paneStation(fallback) {
+  if (current || !wide()) return;
+  const st = recent[0] || fallback;
+  if (!st) return;
+  current = st;
+  computeNeighbors(st);
+  renderPv();
+}
+
+const CHEV_DOWN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
+function openCountrySheet(onPick) {
+  let box = $('csheet');
+  if (!box) { box = document.createElement('div'); box.id = 'csheet'; box.className = 'csheet'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Choose a country'); document.body.appendChild(box); }
+  const list = COUNTRIES.map((c) => ({ code: c.code, name: countryName(c.code), n: (app(c.code) || {}).stations })).sort((a, b) => a.name.localeCompare(b.name));
+  box.innerHTML = '<div class="card"><h3>Choose a country</h3><input class="csearch" type="search" placeholder="Search countries" autocomplete="off" aria-label="Search countries"><div class="clist"></div></div>';
+  const q = box.querySelector('.csearch');
+  const out = box.querySelector('.clist');
+  const draw = () => {
+    const t = q.value.trim().toLowerCase();
+    const m = list.filter((c) => !t || c.name.toLowerCase().includes(t) || c.code.toLowerCase() === t);
+    out.innerHTML = m.map((c) => `<button type="button" class="crow${c.code === myCountry ? ' on' : ''}" data-code="${c.code}"><img src="${flagUrl(c.code)}" alt="" loading="lazy" width="34" height="34"><b>${esc(c.name)}</b><small>${c.n ?? ''}</small></button>`).join('') || '<div class="empty">No country found.</div>';
+  };
+  const close = () => { box.classList.remove('show'); document.removeEventListener('keydown', onKey); };
+  const onKey = (e) => { if (e.key === 'Escape') close(); };
+  box.onclick = (e) => {
+    const r = e.target.closest('.crow');
+    if (r) { close(); onPick(r.dataset.code); } else if (e.target === box) close();
+  };
+  document.addEventListener('keydown', onKey);
+  q.addEventListener('input', draw);
+  draw();
+  box.classList.add('show');
+  q.focus();
+}
 
 async function renderHome() {
   route = { code: null };
@@ -568,63 +639,69 @@ async function renderHome() {
   view.innerHTML = `
     <div class="top">${LOGO}<h1>TUNO</h1><a class="iconbtn about-btn" href="about.html" aria-label="About TUNO"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5.5M12 7.6v.1"/></svg></a></div>
     <div class="fixed">${supportHtml()}
-      <div class="search">${ICON.search}<input id="q" type="search" placeholder="Search a country or station" autocomplete="off" aria-label="Search a country or station"></div></div>
+      <div class="search merged"><button type="button" class="cchip" id="cchip" aria-label="Choose a country"></button><span class="sdiv"></span><input id="q" type="search" placeholder="Search stations or countries" autocomplete="off" aria-label="Search stations or countries"></div></div>
     <div id="home-lists"><div class="empty">Loading…</div></div>
     <footer><span>© aXar</span><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="https://axarapps.github.io/games/">Games</a><a href="mailto:akarafilovski@gmail.com">Contact</a></footer>`;
   wireSupport();
   await Promise.all([getIndex(), getCountries()]);
   if (route.code !== null) return;   // the user already moved on while this loaded
-  const mine = await detectCountry();
+  let mine = myCountry || await detectCountry();
   if (route.code !== null) return;
+  myCountry = mine;
   let starters = [];
   let startersLoaded = false;
-  getCountry(mine).then((l) => {
-    starters = l.filter((st) => st.stream.url.startsWith('https:')).slice(0, 6);
-  }).catch(() => {}).finally(() => { startersLoaded = true; if (route.code === null && homeDraw) homeDraw(); });
+  const chip = $('cchip');
+  const drawChip = () => { chip.innerHTML = `<img src="${flagUrl(mine)}" alt="" width="30" height="30">${CHEV_DOWN}`; chip.title = countryName(mine); };
+  const loadStarters = () => {
+    startersLoaded = false;
+    const code = mine;
+    getCountry(code).then((l) => {
+      if (code !== mine) return;
+      starters = l.filter((st) => st.stream.url.startsWith('https:')).slice(0, 8);
+      paneStation(starters[0]);
+    }).catch(() => { starters = []; }).finally(() => { if (code === mine) { startersLoaded = true; if (route.code === null && homeDraw) homeDraw(); } });
+  };
+  drawChip();
+  loadStarters();
+  chip.addEventListener('click', () => openCountrySheet((code) => {
+    mine = code; myCountry = code; save('radio.country', code);
+    drawChip(); loadStarters(); draw();
+  }));
   const q = $('q');
   const list = COUNTRIES.map((c) => app(c.code)).sort((a, b) => a.name.localeCompare(b.name));
   const card = (a) => `<a class="app" data-code="${a.code}" href="${slugOf(a.code)}/" style="--a:${a.accent}">
         <img class="flag" src="${flagUrl(a.code)}" alt="" loading="lazy" width="44" height="44"><b>${esc(a.name.replace(/^Radio /, ''))}</b><small>${a.stations}</small></a>`;
   const draw = () => {
     const term = q.value.trim().toLowerCase();
-    const match = (a) => !term || a.name.toLowerCase().includes(term) || countryName(a.code).toLowerCase().includes(term) || a.code.toLowerCase() === term;
-    const m = list.filter(match);
-    const rec = recent.filter((r) => !isFav(r.id)).slice(0, 8);
-    const returning = favs.length > 0 || recent.length > 0 || recentCountries.length > 0;
+    const match = (a) => a.name.toLowerCase().includes(term) || countryName(a.code).toLowerCase().includes(term) || a.code.toLowerCase() === term;
+    const rec = recent.filter((r) => !isFav(r.id)).slice(0, 10);
     const sk = '<div class="skslots">' + '<div class="shim"></div>'.repeat(6) + '</div>';
-    const start = !recent.length && (starters.length || !startersLoaded) ? `<div class="label">Start listening</div>` + (starters.length ? `<div class="slots">${starters.map(slot).join('')}</div>` : sk) : '';
     let html = '';
     if (!term) {
-      if (!returning) html += yourCountry(mine) + start;
-      html += `<div class="label">Favorites</div>`;
-      html += favs.length ? `<div class="tiles">${favs.map((f) => tile(f, 84)).join('')}</div>`
-        : returning ? '' : `<div class="favempty"><span>${ICON.star}</span><p>Your favorite stations will be here.<br>Tap the star next to a station to add it.</p></div>`;
-      if (returning && !favs.length) html = html.replace('<div class="label">Favorites</div>', '');
-      if (rec.length) html += `<div class="label">Recent</div><div class="tiles">${rec.map((r) => tile(r, 72)).join('')}</div>`;
-      // discovery (start listening, news) steps aside once you have played something and have your own content
-      const discovery = !(recent.length > 0 && (favs.length > 0 || rec.length > 0));
-      if (returning && discovery) html += start + '<div id="home-news"><div class="label">News</div>' + '<div class="sknews"><div class="shim"></div><div><div class="shim"></div><div class="shim"></div></div></div>'.repeat(2) + '</div>';
+      if (favs.length) html += `<div class="label">Favorites<small>all countries</small></div><div class="tiles">${favs.map((f) => tile(f, 84)).join('')}</div>`;
+      if (rec.length) html += `<div class="label">Recently played</div><div class="tiles">${rec.map((r) => tile(r, 72)).join('')}</div>`;
+      html += `<div class="labrow"><div class="label">Radio in ${esc(countryName(mine))}</div><a href="${slugOf(mine)}/" data-code="${mine}">See all</a></div>`;
+      html += starters.length ? `<div class="slots">${starters.map(slot).join('')}</div>` : startersLoaded ? '<div class="empty">No stations for this country yet.</div>' : sk;
+      html += '<div id="home-news"></div>';
+      if (TUNO.live) html += tunoCard();
+    } else {
+      const m = list.filter(match);
+      if (m.length) html += '<div class="label">Countries</div><div class="apps">' + m.map(card).join('') + '</div>';
     }
-    if (m.length) {
-      if (term) html += '<div class="label">Countries</div>';
-      else html += `<button type="button" class="label fold${countriesOpen ? ' open' : ''}" data-toggle="countries" aria-expanded="${countriesOpen}">Countries<span>${m.length}</span>${ICON.chev}</button>`;
-      if (term || countriesOpen) html += `<div class="apps">${m.map(card).join('')}</div>`;
-      else {
-        const quick = [...new Set([mine, ...recentCountries])].slice(0, 6).map((c) => list.find((x) => x.code === c)).filter(Boolean);
-        html += `<div class="quick">${quick.map(card).join('')}</div>`;
-      }
-    }
-    if (!term && TUNO.live) html += tunoCard();
     let hits = [];
     if (term.length >= 2) {
       hits = searchStations(term);
       const loading = prefetchState.done < prefetchState.total;
-      html += `<div class="label">Stations</div>` + (hits.length ? `<div class="list">${hits.map(stationRow).join('')}</div>` : `<div class="empty">${loading ? 'Searching…' : 'No station found.'}</div>`);
+      const mineHits = hits.filter((h) => h.country === mine);
+      const otherHits = hits.filter((h) => h.country !== mine);
+      if (mineHits.length) html += `<div class="label">In ${esc(countryName(mine))}</div><div class="list">${mineHits.map(stationRow).join('')}</div>`;
+      if (otherHits.length) html += `<div class="label">Other countries</div><div class="list">${otherHits.map(stationRow).join('')}</div>`;
+      if (!hits.length) html += `<div class="label">Stations</div><div class="empty">${loading ? 'Searching…' : 'No station found.'}</div>`;
       if (loading && hits.length) html += `<p class="note" style="text-align:center">Still searching: ${prefetchState.done} of ${prefetchState.total} countries</p>`;
     }
     $('home-lists').innerHTML = html || '<div class="empty">Nothing found.</div>';
     shown = hits.concat(favs, rec, recent, starters);
-    if (!term && returning) getNews(mine).then((n) => {
+    if (!term) getNews(mine).then((n) => {
       const box = $('home-news');
       if (box && route.code === null) box.innerHTML = n.length ? '<div class="label">News</div>' + n.slice(0, 2).map(newsRow).join('') : '';
     });
@@ -633,6 +710,7 @@ async function renderHome() {
   q.addEventListener('input', () => { if (q.value.trim().length >= 2) prefetchAll(() => { if (q.isConnected && q.value.trim().length >= 2) draw(); }); draw(); });
   q.addEventListener('focus', () => prefetchAll(() => { if (q.isConnected && q.value.trim().length >= 2) draw(); }), { once: true });
   draw();
+  paneStation(null);
   window.scrollTo(0, 0);
 }
 
@@ -660,6 +738,7 @@ async function renderCountry(code) {
   // Browsers block old http streams on a secure page, so only https stations are listed here (all of them play in the apps).
   const appOnly = stations.filter((s) => !s.stream.url.startsWith('https:')).length;
   stations = stations.filter((s) => s.stream.url.startsWith('https:'));
+  paneStation(stations[0]);
   const cats = ['all', 'fav', ...Object.keys(CATEGORY).filter((k) => stations.some((s) => s.category === k))];
   function radioTab() {
   $('ctab').innerHTML = `<div class="search">${ICON.search}<input id="q" type="search" placeholder="Search stations" autocomplete="off" aria-label="Search stations" value="${esc(listState.q)}"></div><div class="chips" id="chips"></div><div id="stations"></div>`;

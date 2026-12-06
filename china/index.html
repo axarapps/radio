@@ -11,8 +11,8 @@
 })();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Radio China: listen to 112 live stations online | TUNO</title>
-<meta name="description" content="Listen to 112 live radio stations from China online, free and without ads. Music, news, talk and sports: search, tap and play.">
+<title>Radio China: listen to 146 live stations online | TUNO</title>
+<meta name="description" content="Listen to 146 live radio stations from China online, free and without ads. Music, news, talk and sports: search, tap and play.">
 <meta name="theme-color" content="#0A1020">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="canonical" href="https://axarapps.github.io/radio/china/">
@@ -22,8 +22,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="TUNO">
-<meta property="og:title" content="Radio China: listen to 112 live stations online | TUNO">
-<meta property="og:description" content="Listen to 112 live radio stations from China online, free and without ads. Music, news, talk and sports: search, tap and play.">
+<meta property="og:title" content="Radio China: listen to 146 live stations online | TUNO">
+<meta property="og:description" content="Listen to 146 live radio stations from China online, free and without ads. Music, news, talk and sports: search, tap and play.">
 <meta property="og:image" content="https://axarapps.github.io/radio/icons/og.png">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://axarapps.github.io/radio/china/">
@@ -299,12 +299,13 @@
   .pempty b { font: 700 20px 'Sora', sans-serif; color: var(--text); }
   .pempty .tmark { transform: scale(2.4); margin: 0 0 10px; }
   @media (min-width: 900px) {
-    .wrap { max-width: none; margin: 0; width: 56%; }
-    .pview { left: 56%; z-index: 5; transform: none; visibility: visible; border-left: 1px solid var(--border); background: transparent; }
+    .wrap { max-width: none; margin: 0; width: 54%; }
+    .pview { left: 54%; z-index: 5; transform: none; visibility: visible; border-left: 1px solid var(--border); background: transparent; }
     .player { display: none !important; }
     body:has(#player.show) .wrap { padding-bottom: calc(20px + env(safe-area-inset-bottom)); }
     .pv-back { display: none !important; }
-    .pbgfade { background: linear-gradient(rgba(10,16,32,.5), rgba(10,16,32,.92)); }
+    /* the details pane continues the page background, like the tablet app (no blurred cover) */
+    .pbgimg, .pbgfade { display: none; }
   }
   @media (min-width: 600px) and (max-width: 899px) and (orientation: portrait) {
     /* portrait tablet: the list on top, the player as a strip at the bottom (cover on the left) */
@@ -322,6 +323,36 @@
     .pvlogo .tmark { transform: scale(1.3); }
     .pempty { grid-column: 1 / 3; }
   }
+  /* merged home: the search bar starts with the country chip */
+  .search.merged { display: flex; align-items: center; height: 50px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); padding: 0 6px; }
+  .search.merged:focus-within { border-color: var(--accent); }
+  .search.merged input { flex: 1; min-width: 0; height: 100%; border: 0; border-radius: 0; background: transparent; padding: 0 16px 0 12px; outline: 0; }
+  .cchip { all: unset; cursor: pointer; display: flex; align-items: center; gap: 6px; height: 38px; padding: 0 8px 0 4px; border-radius: 999px; background: var(--chip); flex: none; }
+  .cchip img { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; }
+  .cchip svg { position: static; width: 16px; height: 16px; color: var(--muted); }
+  .cchip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .sdiv { width: 1px; height: 24px; background: var(--border); margin-left: 8px; flex: none; }
+  .tlogo { position: relative; display: block; width: calc(var(--s) * 1px); height: calc(var(--s) * 1px); }
+  .tlogo .logo { width: 100%; height: 100%; }
+  .tlogo .fb { position: absolute; top: -4px; right: -4px; width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--bg); object-fit: cover; background: var(--tile); }
+  .label small { text-transform: none; letter-spacing: 0; font-weight: 600; color: var(--dim); margin-left: 8px; }
+  .labrow { display: flex; align-items: baseline; justify-content: space-between; }
+  .labrow .label small { text-transform: none; letter-spacing: 0; font-weight: 600; color: var(--dim); margin-left: 8px; }
+  .labrow a { color: var(--accent); font: 700 14px 'Figtree', sans-serif; text-decoration: none; margin-top: 22px; }
+  .csheet { position: fixed; inset: 0; z-index: 60; display: none; background: rgba(5,8,18,.62); }
+  .csheet.show { display: flex; align-items: flex-end; justify-content: center; }
+  .csheet .card { width: 100%; max-width: 560px; max-height: 86vh; display: flex; flex-direction: column; background: var(--bg); border: 1px solid var(--border); border-radius: 28px 28px 0 0; padding: 18px 16px 0; }
+  .csheet h3 { margin: 0 0 12px; font-size: 20px; }
+  .csheet .csearch { height: 46px; width: 100%; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text); padding: 0 16px; font: inherit; outline: 0; margin-bottom: 8px; }
+  .csheet .csearch:focus { border-color: var(--accent); }
+  .csheet .clist { overflow-y: auto; margin: 0 -8px; padding: 0 8px 16px; }
+  .crow { all: unset; cursor: pointer; display: flex; align-items: center; gap: 12px; width: 100%; box-sizing: border-box; padding: 9px 8px; border-radius: 14px; }
+  .crow:hover, .crow:focus-visible { background: var(--chip); }
+  .crow img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; flex: none; }
+  .crow b { flex: 1; font-weight: 700; }
+  .crow small { color: var(--dim); }
+  .crow.on b { color: var(--accent); }
+  @media (min-width: 600px) { .csheet.show { align-items: center; } .csheet .card { border-radius: 28px; max-height: 80vh; } }
   .btn.play { display: flex; align-items: center; justify-content: center; gap: 8px; background: var(--chip); }
   .btn.play svg { width: 18px; height: 18px; flex: none; }
   .shim { background: linear-gradient(90deg, rgba(255,255,255,.06), rgba(255,255,255,.15), rgba(255,255,255,.06)); background-size: 200% 100%; animation: shim 1.3s linear infinite; border-radius: 14px; }
@@ -334,11 +365,11 @@
   .toast.show { opacity: 1; }
   @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TUNO", "item": "https://axarapps.github.io/radio/"}, {"@type": "ListItem", "position": 2, "name": "Radio China", "item": "https://axarapps.github.io/radio/china/"}]}, {"@type": "ItemList", "name": "Radio stations in China", "numberOfItems": 100, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CCTV-13新闻伴音"}, {"@type": "ListItem", "position": 2, "name": "CNR-1 中国之声"}, {"@type": "ListItem", "position": 3, "name": "CRI环球资迅广播"}, {"@type": "ListItem", "position": 4, "name": "CCTV-4中文国际伴音"}, {"@type": "ListItem", "position": 5, "name": "Fm891线上音乐台"}, {"@type": "ListItem", "position": 6, "name": "AisaFM亚洲粤语台"}, {"@type": "ListItem", "position": 7, "name": "CNR-3 音乐之声"}, {"@type": "ListItem", "position": 8, "name": "Chinese Music World"}, {"@type": "ListItem", "position": 9, "name": "AsiaFM 亚洲粤语台"}, {"@type": "ListItem", "position": 10, "name": "REPLAY NEWS - 中文 每5分钟播报一次新闻的电台"}, {"@type": "ListItem", "position": 11, "name": "CCTV-1综合伴音"}, {"@type": "ListItem", "position": 12, "name": "上海经典金曲广播 FM103.7"}, {"@type": "ListItem", "position": 13, "name": "CCTV-6电影频道伴音"}, {"@type": "ListItem", "position": 14, "name": "50首经典古典音乐"}, {"@type": "ListItem", "position": 15, "name": "BBN 中文"}, {"@type": "ListItem", "position": 16, "name": "星空电台 STAR RADIO"}, {"@type": "ListItem", "position": 17, "name": "CCTV-8电视剧伴音"}, {"@type": "ListItem", "position": 18, "name": "CCTV-2财经伴音"}, {"@type": "ListItem", "position": 19, "name": "CCTV-10科教伴音"}, {"@type": "ListItem", "position": 20, "name": "KBS韩国国际广播电台"}, {"@type": "ListItem", "position": 21, "name": "80后音悦台"}, {"@type": "ListItem", "position": 22, "name": "CCTV-9纪录伴音"}, {"@type": "ListItem", "position": 23, "name": "CGTN - English"}, {"@type": "ListItem", "position": 24, "name": "CCTV-12社会与法伴音"}, {"@type": "ListItem", "position": 25, "name": "Phate Radio 飛特電台 - anime, games and pop"}, {"@type": "ListItem", "position": 26, "name": "Fred Film Radio(中文)"}, {"@type": "ListItem", "position": 27, "name": "Bridge Radio - 华语 HITS （2）"}, {"@type": "ListItem", "position": 28, "name": "Chinese Classical Music (Ogg stream)"}, {"@type": "ListItem", "position": 29, "name": "Tiktok网络电台-英语频道"}, {"@type": "ListItem", "position": 30, "name": "CNR-15 中国交通广播"}, {"@type": "ListItem", "position": 31, "name": "CCTV-15音乐伴音"}, {"@type": "ListItem", "position": 32, "name": "CCTV-3综艺伴音"}, {"@type": "ListItem", "position": 33, "name": "FM98.6城市音乐广播·信都区融媒体中心"}, {"@type": "ListItem", "position": 34, "name": "上海流行音乐广播 动感101 FM101.7"}, {"@type": "ListItem", "position": 35, "name": "BRTV北京音乐广播"}, {"@type": "ListItem", "position": 36, "name": "CCTV-5体育伴音"}, {"@type": "ListItem", "position": 37, "name": "CCTV-11戏曲伴音"}, {"@type": "ListItem", "position": 38, "name": "上海经典音乐广播 FM94.7"}, {"@type": "ListItem", "position": 39, "name": "广西教育广播 私家车930"}, {"@type": "ListItem", "position": 40, "name": "上海麗都廣播電台 1940's Shanghai Vintage Jazz Shidaiqu Radio"}, {"@type": "ListItem", "position": 41, "name": "CityFM城市音乐台"}, {"@type": "ListItem", "position": 42, "name": "891线上音乐台"}, {"@type": "ListItem", "position": 43, "name": "上海第一财经广播 FM90.9"}, {"@type": "ListItem", "position": 44, "name": "佛山电台真爱946"}, {"@type": "ListItem", "position": 45, "name": "上海新闻广播 FM93.4 AM990"}, {"@type": "ListItem", "position": 46, "name": "AsiaFM HD音乐台【HTTPS】"}, {"@type": "ListItem", "position": 47, "name": "FM100.8 包河之声"}, {"@type": "ListItem", "position": 48, "name": "BIG BIG MIX 精选歌单"}, {"@type": "ListItem", "position": 49, "name": "Big B Radio亚洲音乐台"}, {"@type": "ListItem", "position": 50, "name": "东莞阳光1008"}, {"@type": "ListItem", "position": 51, "name": "中山环保旅游之声·快乐888"}, {"@type": "ListItem", "position": 52, "name": "CCTV-7国防军事伴音"}, {"@type": "ListItem", "position": 53, "name": "CETV早期教育广播"}, {"@type": "ListItem", "position": 54, "name": "济源广播电台FM102.0"}, {"@type": "ListItem", "position": 55, "name": "179music"}, {"@type": "ListItem", "position": 56, "name": "他她说：EP.3 读本书吧《百岁人生》"}, {"@type": "ListItem", "position": 57, "name": "179白陽經典"}, {"@type": "ListItem", "position": 58, "name": "Universal Health Radio (中文)"}, {"@type": "ListItem", "position": 59, "name": "SDBA Classics 94.7 Shanghai"}, {"@type": "ListItem", "position": 60, "name": "Shanghai FM 101 上海动感101"}, {"@type": "ListItem", "position": 61, "name": "上海交通广播 FM105.7"}, {"@type": "ListItem", "position": 62, "name": "叙州综合广播 汽车音乐广播FM94.2"}, {"@type": "ListItem", "position": 63, "name": "FM101仙居融媒体广播"}, {"@type": "ListItem", "position": 64, "name": "FM104.7 澧县人民广播电台"}, {"@type": "ListItem", "position": 65, "name": "CCTV农业节目伴音"}, {"@type": "ListItem", "position": 66, "name": "恐怖在線（周一至周五23:11）"}, {"@type": "ListItem", "position": 67, "name": "百色音乐广播 FM87.6"}, {"@type": "ListItem", "position": 68, "name": ".Quran"}, {"@type": "ListItem", "position": 69, "name": "中江综合广播年代音乐994"}, {"@type": "ListItem", "position": 70, "name": "北海交通音乐广播 BTR FM99.1"}, {"@type": "ListItem", "position": 71, "name": "house remix set2023"}, {"@type": "ListItem", "position": 72, "name": "上海长三角之声广播 FM89.9"}, {"@type": "ListItem", "position": 73, "name": "DLR-5 大连音乐广播"}, {"@type": "ListItem", "position": 74, "name": "幻想乡电台Gensokyo Radio"}, {"@type": "ListItem", "position": 75, "name": "FM105平阳电台"}, {"@type": "ListItem", "position": 76, "name": "唐县经典913"}, {"@type": "ListItem", "position": 77, "name": "北京BTV新闻伴音"}, {"@type": "ListItem", "position": 78, "name": "90.7mixfm"}, {"@type": "ListItem", "position": 79, "name": "FM97 舟山交通音乐广播"}, {"@type": "ListItem", "position": 80, "name": "佛山电台FM92.4交通广播"}, {"@type": "ListItem", "position": 81, "name": "陕西青少广播好听1055（经典流行金曲）"}, {"@type": "ListItem", "position": 82, "name": "FM102.4 靖江广播电台（蜻蜓mp3线路）"}, {"@type": "ListItem", "position": 83, "name": "CETV-3伴音"}, {"@type": "ListItem", "position": 84, "name": "广西经济广播 970女主播电台"}, {"@type": "ListItem", "position": 85, "name": "Hong Kong Radio Community"}, {"@type": "ListItem", "position": 86, "name": "FM103.3 AM882 大连新闻综合广播"}, {"@type": "ListItem", "position": 87, "name": "澄海电台FM100.5"}, {"@type": "ListItem", "position": 88, "name": "濮阳县FM1053快乐调频"}, {"@type": "ListItem", "position": 89, "name": "嘉兴交通经济广播 FM92.2"}, {"@type": "ListItem", "position": 90, "name": "临淄广播·公信971"}, {"@type": "ListItem", "position": 91, "name": "Big B Radio - Cpop"}, {"@type": "ListItem", "position": 92, "name": "湖北之声（调频版）（2）"}, {"@type": "ListItem", "position": 93, "name": "丹阳市融媒体中心综合广播 FM97.9 丹阳之声"}, {"@type": "ListItem", "position": 94, "name": "GLRADIO"}, {"@type": "ListItem", "position": 95, "name": "怀远人民广播电台 FM95.1"}, {"@type": "ListItem", "position": 96, "name": "青岛FM9.26"}, {"@type": "ListItem", "position": 97, "name": "Bridge Radio - BEATS E.D.M. （2）"}, {"@type": "ListItem", "position": 98, "name": "孟村综合广播 沧州1058汽车音乐广播"}, {"@type": "ListItem", "position": 99, "name": "永昌综合广播FM106.2"}, {"@type": "ListItem", "position": 100, "name": "A Radio for OST"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TUNO", "item": "https://axarapps.github.io/radio/"}, {"@type": "ListItem", "position": 2, "name": "Radio China", "item": "https://axarapps.github.io/radio/china/"}]}, {"@type": "ItemList", "name": "Radio stations in China", "numberOfItems": 100, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CCTV-4中文国际伴音"}, {"@type": "ListItem", "position": 2, "name": "CNR-3 音乐之声"}, {"@type": "ListItem", "position": 3, "name": "REPLAY NEWS - 中文 每5分钟播报一次新闻的电台"}, {"@type": "ListItem", "position": 4, "name": "891线上音乐台 高清"}, {"@type": "ListItem", "position": 5, "name": "CCTV-2财经伴音"}, {"@type": "ListItem", "position": 6, "name": "上海流行音乐广播 动感101 FM101.7"}, {"@type": "ListItem", "position": 7, "name": "50首经典古典音乐"}, {"@type": "ListItem", "position": 8, "name": "KBS韩国国际广播电台"}, {"@type": "ListItem", "position": 9, "name": "CGTN - English"}, {"@type": "ListItem", "position": 10, "name": "CNR-2 经济之声"}, {"@type": "ListItem", "position": 11, "name": "CCTV-15音乐伴音"}, {"@type": "ListItem", "position": 12, "name": "Big B Radio亚洲音乐台"}, {"@type": "ListItem", "position": 13, "name": "上海经典音乐广播 FM94.7"}, {"@type": "ListItem", "position": 14, "name": "Fm891线上音乐台"}, {"@type": "ListItem", "position": 15, "name": "80后音悦台"}, {"@type": "ListItem", "position": 16, "name": "星空电台 STAR RADIO"}, {"@type": "ListItem", "position": 17, "name": "CCTV-5体育伴音"}, {"@type": "ListItem", "position": 18, "name": "SDBA Classics 94.7 Shanghai"}, {"@type": "ListItem", "position": 19, "name": "Big B Radio - Cpop"}, {"@type": "ListItem", "position": 20, "name": "CityFM城市音乐台"}, {"@type": "ListItem", "position": 21, "name": "上海经典金曲广播 FM103.7"}, {"@type": "ListItem", "position": 22, "name": "CCTV-6电影频道伴音"}, {"@type": "ListItem", "position": 23, "name": "CCTV-8电视剧伴音"}, {"@type": "ListItem", "position": 24, "name": "BRTV北京音乐广播"}, {"@type": "ListItem", "position": 25, "name": "HardBestFM-Hardcore"}, {"@type": "ListItem", "position": 26, "name": "Bridge Radio - 华语 HITS"}, {"@type": "ListItem", "position": 27, "name": "CMG环球资讯广播"}, {"@type": "ListItem", "position": 28, "name": "CCTV-9纪录伴音"}, {"@type": "ListItem", "position": 29, "name": "90.7mixfm"}, {"@type": "ListItem", "position": 30, "name": "上海第一财经广播 FM90.9"}, {"@type": "ListItem", "position": 31, "name": "CCTV-12社会与法伴音"}, {"@type": "ListItem", "position": 32, "name": "Shenzhen Music Radio 深圳飞扬971"}, {"@type": "ListItem", "position": 33, "name": "PlayFM 89.7"}, {"@type": "ListItem", "position": 34, "name": "恐怖在線（周一至周五23:11）"}, {"@type": "ListItem", "position": 35, "name": "947爱乐厅·欧洲现场"}, {"@type": "ListItem", "position": 36, "name": "Russian Chinese Music Radio 俄中音乐台"}, {"@type": "ListItem", "position": 37, "name": "AsiaFM HD音乐台【HTTPS】"}, {"@type": "ListItem", "position": 38, "name": "上海麗都廣播電台 1940's Shanghai Vintage Jazz Shidaiqu Radio"}, {"@type": "ListItem", "position": 39, "name": "CCTV-10科教伴音"}, {"@type": "ListItem", "position": 40, "name": "HardBestFM"}, {"@type": "ListItem", "position": 41, "name": "Phate Radio 飛特電台 - anime, games and pop"}, {"@type": "ListItem", "position": 42, "name": "Tiktok网络电台-英语频道"}, {"@type": "ListItem", "position": 43, "name": "Radio Impetus 心动电台"}, {"@type": "ListItem", "position": 44, "name": "刑警803"}, {"@type": "ListItem", "position": 45, "name": "Radio Maria Chinese"}, {"@type": "ListItem", "position": 46, "name": "179music"}, {"@type": "ListItem", "position": 47, "name": "CNR-15 中国交通广播"}, {"@type": "ListItem", "position": 48, "name": "深圳飞扬971 FM97.1"}, {"@type": "ListItem", "position": 49, "name": "北京BTV新闻伴音"}, {"@type": "ListItem", "position": 50, "name": "佛山电台FM94.6真爱946"}, {"@type": "ListItem", "position": 51, "name": "佛山电台真爱946"}, {"@type": "ListItem", "position": 52, "name": "CCTV-11戏曲伴音"}, {"@type": "ListItem", "position": 53, "name": "夜愿电台Nightwish Radio"}, {"@type": "ListItem", "position": 54, "name": "house remix set2023"}, {"@type": "ListItem", "position": 55, "name": "Radio 7 Tazas de Molina FM"}, {"@type": "ListItem", "position": 56, "name": "Auto FM汽车联播网"}, {"@type": "ListItem", "position": 57, "name": "CCTV农业节目伴音"}, {"@type": "ListItem", "position": 58, "name": "上海新闻广播 FM93.4 AM990"}, {"@type": "ListItem", "position": 59, "name": "CGTN Documentary TV audio 伴音"}, {"@type": "ListItem", "position": 60, "name": "海口音乐广播 WHIZRADIO"}, {"@type": "ListItem", "position": 61, "name": "179白陽經典"}, {"@type": "ListItem", "position": 62, "name": "ANISON.FM"}, {"@type": "ListItem", "position": 63, "name": "青岛FM96.4 CGTN Radio"}, {"@type": "ListItem", "position": 64, "name": "涿州综合广播年代音乐959"}, {"@type": "ListItem", "position": 65, "name": "杭州城市资讯广播 FM90.7杭州潮流音乐电台"}, {"@type": "ListItem", "position": 66, "name": "NUGS-China Radio"}, {"@type": "ListItem", "position": 67, "name": "Heart FM冰城102.6·哈尔滨古典音乐广播"}, {"@type": "ListItem", "position": 68, "name": "CCTV-3综艺伴音"}, {"@type": "ListItem", "position": 69, "name": "湖南金鹰955|Hunan"}, {"@type": "ListItem", "position": 70, "name": "FM103.3 AM882 大连新闻综合广播"}, {"@type": "ListItem", "position": 71, "name": "Taiyuan Private Car"}, {"@type": "ListItem", "position": 72, "name": "长兴人民广播电台·Up Radio FM97.3太湖之声"}, {"@type": "ListItem", "position": 73, "name": "Universal Health Radio (中文)"}, {"@type": "ListItem", "position": 74, "name": "深圳交通广播 FM106.2"}, {"@type": "ListItem", "position": 75, "name": "AikosRadio"}, {"@type": "ListItem", "position": 76, "name": "深圳私家车广播 FM94.2"}, {"@type": "ListItem", "position": 77, "name": "衢州综合广播 FM105.3"}, {"@type": "ListItem", "position": 78, "name": "Sichuan News 四川综合广播FM98.1"}, {"@type": "ListItem", "position": 79, "name": "KRadio 若望三電台"}, {"@type": "ListItem", "position": 80, "name": "Bridge Radio - BEATS E.D.M."}, {"@type": "ListItem", "position": 81, "name": "CHTV百姓健康频道"}, {"@type": "ListItem", "position": 82, "name": "无锡新闻综合广播AM1161"}, {"@type": "ListItem", "position": 83, "name": "Asia Extreme FM"}, {"@type": "ListItem", "position": 84, "name": "爱上海 LIVE 24"}, {"@type": "ListItem", "position": 85, "name": "Hong Kong Radio Community"}, {"@type": "ListItem", "position": 86, "name": "Radio Liangyou Tongxing Channel"}, {"@type": "ListItem", "position": 87, "name": "Shanghai Traffic"}, {"@type": "ListItem", "position": 88, "name": "Zhejiang Economic"}, {"@type": "ListItem", "position": 89, "name": "云南国际广播 Yunnan International Radio"}, {"@type": "ListItem", "position": 90, "name": "怀远人民广播电台 FM95.1"}, {"@type": "ListItem", "position": 91, "name": "Bridge Radio - BEATS E.D.M. （2）"}, {"@type": "ListItem", "position": 92, "name": "LA SALSERA Solo salsa...."}, {"@type": "ListItem", "position": 93, "name": "A Radio for OST"}, {"@type": "ListItem", "position": 94, "name": "上海长三角之声广播 FM89.9"}, {"@type": "ListItem", "position": 95, "name": "固安综合广播 1079音乐有话说"}, {"@type": "ListItem", "position": 96, "name": "1分钟推理"}, {"@type": "ListItem", "position": 97, "name": "涞水县怀旧音乐广播895"}, {"@type": "ListItem", "position": 98, "name": "CCTV-7国防军事伴音"}, {"@type": "ListItem", "position": 99, "name": "DukeBox Radio中国站 惠灵顿国际学校中国校区电台"}, {"@type": "ListItem", "position": 100, "name": "Hk"}]}]}</script>
 </head>
 <body>
 <div id="glow" aria-hidden="true"></div>
-<div class="wrap" id="view"><!--prerender--><div class="prerender"><h1>Radio China</h1><p>112 live radio stations from China, free and without ads. <a href="./">All countries</a></p><ul><li>CCTV-13新闻伴音 · music</li><li>CNR-1 中国之声 · news</li><li>CRI环球资迅广播 · news</li><li>CCTV-4中文国际伴音 · news</li><li>Fm891线上音乐台 · music</li><li>AisaFM亚洲粤语台 · music</li><li>CNR-3 音乐之声 · music</li><li>Chinese Music World · music</li><li>AsiaFM 亚洲粤语台 · music</li><li>REPLAY NEWS - 中文 每5分钟播报一次新闻的电台 · news</li><li>CCTV-1综合伴音 · music</li><li>上海经典金曲广播 FM103.7 · music</li><li>CCTV-6电影频道伴音 · music</li><li>50首经典古典音乐 · music</li><li>BBN 中文 · music</li><li>星空电台 STAR RADIO · music</li><li>CCTV-8电视剧伴音 · music</li><li>CCTV-2财经伴音 · music</li><li>CCTV-10科教伴音 · music</li><li>KBS韩国国际广播电台 · music</li><li>80后音悦台 · music</li><li>CCTV-9纪录伴音 · music</li><li>CGTN - English · news</li><li>CCTV-12社会与法伴音 · music</li><li>Phate Radio 飛特電台 - anime, games and pop · music</li><li>Fred Film Radio(中文) · music</li><li>Bridge Radio - 华语 HITS （2） · music</li><li>Chinese Classical Music (Ogg stream) · music</li><li>Tiktok网络电台-英语频道 · music</li><li>CNR-15 中国交通广播 · music</li><li>CCTV-15音乐伴音 · music</li><li>CCTV-3综艺伴音 · music</li><li>FM98.6城市音乐广播·信都区融媒体中心 · music</li><li>上海流行音乐广播 动感101 FM101.7 · music</li><li>BRTV北京音乐广播 · music</li><li>CCTV-5体育伴音 · sports</li><li>CCTV-11戏曲伴音 · music</li><li>上海经典音乐广播 FM94.7 · music</li><li>广西教育广播 私家车930 · music</li><li>上海麗都廣播電台 1940&#x27;s Shanghai Vintage Jazz Shidaiqu Radio · music</li><li>CityFM城市音乐台 · music</li><li>891线上音乐台 · music</li><li>上海第一财经广播 FM90.9 · music</li><li>佛山电台真爱946 · music</li><li>上海新闻广播 FM93.4 AM990 · music</li><li>AsiaFM HD音乐台【HTTPS】 · music</li><li>FM100.8 包河之声 · music</li><li>BIG BIG MIX 精选歌单 · music</li><li>Big B Radio亚洲音乐台 · music</li><li>东莞阳光1008 · music</li><li>中山环保旅游之声·快乐888 · music</li><li>CCTV-7国防军事伴音 · music</li><li>CETV早期教育广播 · music</li><li>济源广播电台FM102.0 · music</li><li>179music · music</li><li>他她说：EP.3 读本书吧《百岁人生》 · music</li><li>179白陽經典 · music</li><li>Universal Health Radio (中文) · news</li><li>SDBA Classics 94.7 Shanghai · music</li><li>Shanghai FM 101 上海动感101 · music</li><li>上海交通广播 FM105.7 · music</li><li>叙州综合广播 汽车音乐广播FM94.2 · music</li><li>FM101仙居融媒体广播 · music</li><li>FM104.7 澧县人民广播电台 · music</li><li>CCTV农业节目伴音 · music</li><li>恐怖在線（周一至周五23:11） · music</li><li>百色音乐广播 FM87.6 · music</li><li>.Quran · music</li><li>中江综合广播年代音乐994 · music</li><li>北海交通音乐广播 BTR FM99.1 · music</li><li>house remix set2023 · music</li><li>上海长三角之声广播 FM89.9 · music</li><li>DLR-5 大连音乐广播 · music</li><li>幻想乡电台Gensokyo Radio · music</li><li>FM105平阳电台 · music</li><li>唐县经典913 · music</li><li>北京BTV新闻伴音 · music</li><li>90.7mixfm · music</li><li>FM97 舟山交通音乐广播 · talk</li><li>佛山电台FM92.4交通广播 · music</li><li>陕西青少广播好听1055（经典流行金曲） · music</li><li>FM102.4 靖江广播电台（蜻蜓mp3线路） · music</li><li>CETV-3伴音 · music</li><li>广西经济广播 970女主播电台 · music</li><li>Hong Kong Radio Community · music</li><li>FM103.3 AM882 大连新闻综合广播 · news</li><li>澄海电台FM100.5 · music</li><li>濮阳县FM1053快乐调频 · music</li><li>嘉兴交通经济广播 FM92.2 · music</li><li>临淄广播·公信971 · news</li><li>Big B Radio - Cpop · music</li><li>湖北之声（调频版）（2） · news</li><li>丹阳市融媒体中心综合广播 FM97.9 丹阳之声 · music</li><li>GLRADIO · music</li><li>怀远人民广播电台 FM95.1 · news</li><li>青岛FM9.26 · music</li><li>Bridge Radio - BEATS E.D.M. （2） · music</li><li>孟村综合广播 沧州1058汽车音乐广播 · music</li><li>永昌综合广播FM106.2 · music</li><li>A Radio for OST · music</li><li>固安县融媒体中心综合广播 FM107.9 · music</li><li>https://satellitepull.cnr.cn/live/wxahjtgb/playlist.m3u8?wsSession=99789a08add4ecdbfe9421e3-173752435390509&amp;wsIPSercert=74983ed8210fffe44d53c2a258bb9a5d · music</li><li>固安综合广播 1079音乐有话说 · music</li><li>龙游人民广播电台FM95.4 · music</li><li>Radio 7 Tazas de Molina FM · music</li><li>FM99.1大连都市之声广播 · music</li><li>江门新会电台 mp3 · music</li><li>Sichuan News 四川综合广播FM98.1 · music</li><li>NUGS-China Radio · music</li><li>KRadio 若望三電台 · music</li><li>安阳县Top Radio 88.1 · music</li><li>高安电台 最爱942 · music</li></ul></div><!--/prerender--></div>
+<div class="wrap" id="view"><!--prerender--><div class="prerender"><h1>Radio China</h1><p>146 live radio stations from China, free and without ads. <a href="./">All countries</a></p><ul><li>CCTV-4中文国际伴音 · news</li><li>CNR-3 音乐之声 · music</li><li>REPLAY NEWS - 中文 每5分钟播报一次新闻的电台 · news</li><li>891线上音乐台 高清 · music</li><li>CCTV-2财经伴音 · music</li><li>上海流行音乐广播 动感101 FM101.7 · music</li><li>50首经典古典音乐 · music</li><li>KBS韩国国际广播电台 · music</li><li>CGTN - English · news</li><li>CNR-2 经济之声 · music</li><li>CCTV-15音乐伴音 · music</li><li>Big B Radio亚洲音乐台 · music</li><li>上海经典音乐广播 FM94.7 · music</li><li>Fm891线上音乐台 · music</li><li>80后音悦台 · music</li><li>星空电台 STAR RADIO · music</li><li>CCTV-5体育伴音 · sports</li><li>SDBA Classics 94.7 Shanghai · music</li><li>Big B Radio - Cpop · music</li><li>CityFM城市音乐台 · music</li><li>上海经典金曲广播 FM103.7 · music</li><li>CCTV-6电影频道伴音 · music</li><li>CCTV-8电视剧伴音 · music</li><li>BRTV北京音乐广播 · music</li><li>HardBestFM-Hardcore · music</li><li>Bridge Radio - 华语 HITS · music</li><li>CMG环球资讯广播 · music</li><li>CCTV-9纪录伴音 · music</li><li>90.7mixfm · music</li><li>上海第一财经广播 FM90.9 · music</li><li>CCTV-12社会与法伴音 · music</li><li>Shenzhen Music Radio 深圳飞扬971 · music</li><li>PlayFM 89.7 · music</li><li>恐怖在線（周一至周五23:11） · music</li><li>947爱乐厅·欧洲现场 · music</li><li>Russian Chinese Music Radio 俄中音乐台 · music</li><li>AsiaFM HD音乐台【HTTPS】 · music</li><li>上海麗都廣播電台 1940&#x27;s Shanghai Vintage Jazz Shidaiqu Radio · music</li><li>CCTV-10科教伴音 · music</li><li>HardBestFM · music</li><li>Phate Radio 飛特電台 - anime, games and pop · music</li><li>Tiktok网络电台-英语频道 · music</li><li>Radio Impetus 心动电台 · music</li><li>刑警803 · music</li><li>Radio Maria Chinese · music</li><li>179music · music</li><li>CNR-15 中国交通广播 · music</li><li>深圳飞扬971 FM97.1 · music</li><li>北京BTV新闻伴音 · music</li><li>佛山电台FM94.6真爱946 · music</li><li>佛山电台真爱946 · music</li><li>CCTV-11戏曲伴音 · music</li><li>夜愿电台Nightwish Radio · music</li><li>house remix set2023 · music</li><li>Radio 7 Tazas de Molina FM · music</li><li>Auto FM汽车联播网 · music</li><li>CCTV农业节目伴音 · music</li><li>上海新闻广播 FM93.4 AM990 · music</li><li>CGTN Documentary TV audio 伴音 · music</li><li>海口音乐广播 WHIZRADIO · music</li><li>179白陽經典 · music</li><li>ANISON.FM · music</li><li>青岛FM96.4 CGTN Radio · news</li><li>涿州综合广播年代音乐959 · music</li><li>杭州城市资讯广播 FM90.7杭州潮流音乐电台 · music</li><li>NUGS-China Radio · music</li><li>Heart FM冰城102.6·哈尔滨古典音乐广播 · music</li><li>CCTV-3综艺伴音 · music</li><li>湖南金鹰955|Hunan · music</li><li>FM103.3 AM882 大连新闻综合广播 · news</li><li>Taiyuan Private Car · music</li><li>长兴人民广播电台·Up Radio FM97.3太湖之声 · music</li><li>Universal Health Radio (中文) · news</li><li>深圳交通广播 FM106.2 · music</li><li>AikosRadio · music</li><li>深圳私家车广播 FM94.2 · music</li><li>衢州综合广播 FM105.3 · music</li><li>Sichuan News 四川综合广播FM98.1 · music</li><li>KRadio 若望三電台 · music</li><li>Bridge Radio - BEATS E.D.M. · music</li><li>CHTV百姓健康频道 · music</li><li>无锡新闻综合广播AM1161 · news</li><li>Asia Extreme FM · music</li><li>爱上海 LIVE 24 · music</li><li>Hong Kong Radio Community · music</li><li>Radio Liangyou Tongxing Channel · music</li><li>Shanghai Traffic · music</li><li>Zhejiang Economic · music</li><li>云南国际广播 Yunnan International Radio · music</li><li>怀远人民广播电台 FM95.1 · news</li><li>Bridge Radio - BEATS E.D.M. （2） · music</li><li>LA SALSERA Solo salsa.... · music</li><li>A Radio for OST · music</li><li>上海长三角之声广播 FM89.9 · music</li><li>固安综合广播 1079音乐有话说 · music</li><li>1分钟推理 · music</li><li>涞水县怀旧音乐广播895 · music</li><li>CCTV-7国防军事伴音 · music</li><li>DukeBox Radio中国站 惠灵顿国际学校中国校区电台 · music</li><li>Hk · music</li><li>莫旗融媒FM103.5莫力达瓦综合广播 · music</li><li>上海戏剧曲艺广播 AM1197 FM97.2 · music</li><li>LIVESSHHS · music</li><li>Beijing Metro · music</li><li>FM101仙居融媒体广播 · music</li><li>幻想乡电台Gensokyo Radio · music</li><li>Fujian News · music</li><li>Hebei Rural · music</li><li>Ningbo Traffic · music</li><li>say whaaaaaaaaaaaaaaat · music</li><li>测试3 · music</li><li>嘉兴对农广播 FM88.2 · music</li><li>昌黎广播 FM97.8 · music</li><li>衡阳县综合广播 FM105.6汽车音乐电台 · music</li><li>张家口986音乐广播 · music</li><li>Live Online Radio - FOL · music</li><li>OnFM 最舒服歌曲 · music</li><li>吉林旅游广播(2) · music</li><li>Bridge Radio - HOT MIX UNCENSORED · music</li><li>项城广播-国风国潮105.9 · music</li><li>FM99.1大连都市之声广播 · music</li><li>DLR-3 大连体育广播 · sports</li><li>CETV-2伴音 · music</li><li>枣强综合广播 年代995 · music</li><li>李大爷9527 · music</li><li>BIG BIG MIX – 乐享音乐 标清 · music</li><li>Chinese Music World · music</li><li>CCTV-13新闻伴音 · music</li><li>华语金曲500首 · music</li><li>Hit FM · music</li><li>CNR-1 中国之声 · music</li><li>FRED FILM RADIO · music</li><li>怀集音乐之声 · music</li><li>国际新闻 · music</li><li>广东音乐之声 · music</li><li>Kiss China · music</li><li>天籁之音 - 经典正流行 · music</li><li>Shanghai FM Radio · music</li><li>清晨音乐台 · music</li><li>Love Radio · music</li><li>CRI英语资讯广播 China Plus Radio · music</li><li>True Life in God Radio Chinese · music</li><li>北京交通广播 · music</li><li>Zhejiang Music Radio · music</li><li>江苏经典流行音乐广播 · music</li><li>Antenna Web Tibet · music</li></ul></div><!--/prerender--></div>
 
 <div class="player" id="player" aria-live="polite">
   <div class="in">
@@ -557,9 +588,49 @@ function ago(ms) {
 }
 ICON.news = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 9v11"/></svg>';
 const newsRow = (h) => `<a class="nrow" href="${esc(h.url)}" target="_blank" rel="noopener noreferrer"><span class="ni">${ICON.news}</span><span class="nt"><b>${esc(h.title)}</b><small>${esc(h.source || '')}${h.publishedAtEpochMillis ? ' · ' + ago(h.publishedAtEpochMillis) : ''}</small></span></a>`;
-const tile = (s, size) => `<button type="button" class="tile${current && current.id === s.id ? ' on' : ''}" data-id="${esc(s.id)}" data-size="${size}" style="--s:${size}">${logoHtml(s)}<b>${esc(s.name)}</b></button>`;
+const badge = (s) => s.country ? `<img class="fb" src="${flagUrl(s.country)}" alt="" width="24" height="24" loading="lazy">` : '';
+const tile = (s, size) => `<button type="button" class="tile${current && current.id === s.id ? ' on' : ''}" data-id="${esc(s.id)}" data-size="${size}" style="--s:${size}"><span class="tlogo" style="--s:${size}">${logoHtml(s)}${badge(s)}</span><b>${esc(s.name)}</b></button>`;
 const slot = (s) => `<button type="button" class="slot${current && current.id === s.id ? ' on' : ''}" data-id="${esc(s.id)}">${logoHtml(s)}<b>${esc(s.name)}</b>${ICON.play}</button>`;
 const yourCountry = (code) => `<a class="yourc" data-code="${code}" href="${slugOf(code)}/"><img class="flag" src="${flagUrl(code)}" alt="" width="56" height="56"><span class="tx"><small>Your country</small><b>${esc(countryName(code))}</b><em>Radio and news</em></span><span class="go">Open</span></a>`;
+
+let myCountry = load('radio.country', null);
+const wide = () => matchMedia('(min-width: 900px)').matches;
+
+/** On wide screens the details pane is never empty: it opens on the last played station, else the country's top one (not started). */
+function paneStation(fallback) {
+  if (current || !wide()) return;
+  const st = recent[0] || fallback;
+  if (!st) return;
+  current = st;
+  computeNeighbors(st);
+  renderPv();
+}
+
+const CHEV_DOWN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
+function openCountrySheet(onPick) {
+  let box = $('csheet');
+  if (!box) { box = document.createElement('div'); box.id = 'csheet'; box.className = 'csheet'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Choose a country'); document.body.appendChild(box); }
+  const list = COUNTRIES.map((c) => ({ code: c.code, name: countryName(c.code), n: (app(c.code) || {}).stations })).sort((a, b) => a.name.localeCompare(b.name));
+  box.innerHTML = '<div class="card"><h3>Choose a country</h3><input class="csearch" type="search" placeholder="Search countries" autocomplete="off" aria-label="Search countries"><div class="clist"></div></div>';
+  const q = box.querySelector('.csearch');
+  const out = box.querySelector('.clist');
+  const draw = () => {
+    const t = q.value.trim().toLowerCase();
+    const m = list.filter((c) => !t || c.name.toLowerCase().includes(t) || c.code.toLowerCase() === t);
+    out.innerHTML = m.map((c) => `<button type="button" class="crow${c.code === myCountry ? ' on' : ''}" data-code="${c.code}"><img src="${flagUrl(c.code)}" alt="" loading="lazy" width="34" height="34"><b>${esc(c.name)}</b><small>${c.n ?? ''}</small></button>`).join('') || '<div class="empty">No country found.</div>';
+  };
+  const close = () => { box.classList.remove('show'); document.removeEventListener('keydown', onKey); };
+  const onKey = (e) => { if (e.key === 'Escape') close(); };
+  box.onclick = (e) => {
+    const r = e.target.closest('.crow');
+    if (r) { close(); onPick(r.dataset.code); } else if (e.target === box) close();
+  };
+  document.addEventListener('keydown', onKey);
+  q.addEventListener('input', draw);
+  draw();
+  box.classList.add('show');
+  q.focus();
+}
 
 async function renderHome() {
   route = { code: null };
@@ -568,63 +639,69 @@ async function renderHome() {
   view.innerHTML = `
     <div class="top">${LOGO}<h1>TUNO</h1><a class="iconbtn about-btn" href="about.html" aria-label="About TUNO"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5.5M12 7.6v.1"/></svg></a></div>
     <div class="fixed">${supportHtml()}
-      <div class="search">${ICON.search}<input id="q" type="search" placeholder="Search a country or station" autocomplete="off" aria-label="Search a country or station"></div></div>
+      <div class="search merged"><button type="button" class="cchip" id="cchip" aria-label="Choose a country"></button><span class="sdiv"></span><input id="q" type="search" placeholder="Search stations or countries" autocomplete="off" aria-label="Search stations or countries"></div></div>
     <div id="home-lists"><div class="empty">Loading…</div></div>
     <footer><span>© aXar</span><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="https://axarapps.github.io/games/">Games</a><a href="mailto:akarafilovski@gmail.com">Contact</a></footer>`;
   wireSupport();
   await Promise.all([getIndex(), getCountries()]);
   if (route.code !== null) return;   // the user already moved on while this loaded
-  const mine = await detectCountry();
+  let mine = myCountry || await detectCountry();
   if (route.code !== null) return;
+  myCountry = mine;
   let starters = [];
   let startersLoaded = false;
-  getCountry(mine).then((l) => {
-    starters = l.filter((st) => st.stream.url.startsWith('https:')).slice(0, 6);
-  }).catch(() => {}).finally(() => { startersLoaded = true; if (route.code === null && homeDraw) homeDraw(); });
+  const chip = $('cchip');
+  const drawChip = () => { chip.innerHTML = `<img src="${flagUrl(mine)}" alt="" width="30" height="30">${CHEV_DOWN}`; chip.title = countryName(mine); };
+  const loadStarters = () => {
+    startersLoaded = false;
+    const code = mine;
+    getCountry(code).then((l) => {
+      if (code !== mine) return;
+      starters = l.filter((st) => st.stream.url.startsWith('https:')).slice(0, 8);
+      paneStation(starters[0]);
+    }).catch(() => { starters = []; }).finally(() => { if (code === mine) { startersLoaded = true; if (route.code === null && homeDraw) homeDraw(); } });
+  };
+  drawChip();
+  loadStarters();
+  chip.addEventListener('click', () => openCountrySheet((code) => {
+    mine = code; myCountry = code; save('radio.country', code);
+    drawChip(); loadStarters(); draw();
+  }));
   const q = $('q');
   const list = COUNTRIES.map((c) => app(c.code)).sort((a, b) => a.name.localeCompare(b.name));
   const card = (a) => `<a class="app" data-code="${a.code}" href="${slugOf(a.code)}/" style="--a:${a.accent}">
         <img class="flag" src="${flagUrl(a.code)}" alt="" loading="lazy" width="44" height="44"><b>${esc(a.name.replace(/^Radio /, ''))}</b><small>${a.stations}</small></a>`;
   const draw = () => {
     const term = q.value.trim().toLowerCase();
-    const match = (a) => !term || a.name.toLowerCase().includes(term) || countryName(a.code).toLowerCase().includes(term) || a.code.toLowerCase() === term;
-    const m = list.filter(match);
-    const rec = recent.filter((r) => !isFav(r.id)).slice(0, 8);
-    const returning = favs.length > 0 || recent.length > 0 || recentCountries.length > 0;
+    const match = (a) => a.name.toLowerCase().includes(term) || countryName(a.code).toLowerCase().includes(term) || a.code.toLowerCase() === term;
+    const rec = recent.filter((r) => !isFav(r.id)).slice(0, 10);
     const sk = '<div class="skslots">' + '<div class="shim"></div>'.repeat(6) + '</div>';
-    const start = !recent.length && (starters.length || !startersLoaded) ? `<div class="label">Start listening</div>` + (starters.length ? `<div class="slots">${starters.map(slot).join('')}</div>` : sk) : '';
     let html = '';
     if (!term) {
-      if (!returning) html += yourCountry(mine) + start;
-      html += `<div class="label">Favorites</div>`;
-      html += favs.length ? `<div class="tiles">${favs.map((f) => tile(f, 84)).join('')}</div>`
-        : returning ? '' : `<div class="favempty"><span>${ICON.star}</span><p>Your favorite stations will be here.<br>Tap the star next to a station to add it.</p></div>`;
-      if (returning && !favs.length) html = html.replace('<div class="label">Favorites</div>', '');
-      if (rec.length) html += `<div class="label">Recent</div><div class="tiles">${rec.map((r) => tile(r, 72)).join('')}</div>`;
-      // discovery (start listening, news) steps aside once you have played something and have your own content
-      const discovery = !(recent.length > 0 && (favs.length > 0 || rec.length > 0));
-      if (returning && discovery) html += start + '<div id="home-news"><div class="label">News</div>' + '<div class="sknews"><div class="shim"></div><div><div class="shim"></div><div class="shim"></div></div></div>'.repeat(2) + '</div>';
+      if (favs.length) html += `<div class="label">Favorites<small>all countries</small></div><div class="tiles">${favs.map((f) => tile(f, 84)).join('')}</div>`;
+      if (rec.length) html += `<div class="label">Recently played</div><div class="tiles">${rec.map((r) => tile(r, 72)).join('')}</div>`;
+      html += `<div class="labrow"><div class="label">Radio in ${esc(countryName(mine))}</div><a href="${slugOf(mine)}/" data-code="${mine}">See all</a></div>`;
+      html += starters.length ? `<div class="slots">${starters.map(slot).join('')}</div>` : startersLoaded ? '<div class="empty">No stations for this country yet.</div>' : sk;
+      html += '<div id="home-news"></div>';
+      if (TUNO.live) html += tunoCard();
+    } else {
+      const m = list.filter(match);
+      if (m.length) html += '<div class="label">Countries</div><div class="apps">' + m.map(card).join('') + '</div>';
     }
-    if (m.length) {
-      if (term) html += '<div class="label">Countries</div>';
-      else html += `<button type="button" class="label fold${countriesOpen ? ' open' : ''}" data-toggle="countries" aria-expanded="${countriesOpen}">Countries<span>${m.length}</span>${ICON.chev}</button>`;
-      if (term || countriesOpen) html += `<div class="apps">${m.map(card).join('')}</div>`;
-      else {
-        const quick = [...new Set([mine, ...recentCountries])].slice(0, 6).map((c) => list.find((x) => x.code === c)).filter(Boolean);
-        html += `<div class="quick">${quick.map(card).join('')}</div>`;
-      }
-    }
-    if (!term && TUNO.live) html += tunoCard();
     let hits = [];
     if (term.length >= 2) {
       hits = searchStations(term);
       const loading = prefetchState.done < prefetchState.total;
-      html += `<div class="label">Stations</div>` + (hits.length ? `<div class="list">${hits.map(stationRow).join('')}</div>` : `<div class="empty">${loading ? 'Searching…' : 'No station found.'}</div>`);
+      const mineHits = hits.filter((h) => h.country === mine);
+      const otherHits = hits.filter((h) => h.country !== mine);
+      if (mineHits.length) html += `<div class="label">In ${esc(countryName(mine))}</div><div class="list">${mineHits.map(stationRow).join('')}</div>`;
+      if (otherHits.length) html += `<div class="label">Other countries</div><div class="list">${otherHits.map(stationRow).join('')}</div>`;
+      if (!hits.length) html += `<div class="label">Stations</div><div class="empty">${loading ? 'Searching…' : 'No station found.'}</div>`;
       if (loading && hits.length) html += `<p class="note" style="text-align:center">Still searching: ${prefetchState.done} of ${prefetchState.total} countries</p>`;
     }
     $('home-lists').innerHTML = html || '<div class="empty">Nothing found.</div>';
     shown = hits.concat(favs, rec, recent, starters);
-    if (!term && returning) getNews(mine).then((n) => {
+    if (!term) getNews(mine).then((n) => {
       const box = $('home-news');
       if (box && route.code === null) box.innerHTML = n.length ? '<div class="label">News</div>' + n.slice(0, 2).map(newsRow).join('') : '';
     });
@@ -633,6 +710,7 @@ async function renderHome() {
   q.addEventListener('input', () => { if (q.value.trim().length >= 2) prefetchAll(() => { if (q.isConnected && q.value.trim().length >= 2) draw(); }); draw(); });
   q.addEventListener('focus', () => prefetchAll(() => { if (q.isConnected && q.value.trim().length >= 2) draw(); }), { once: true });
   draw();
+  paneStation(null);
   window.scrollTo(0, 0);
 }
 
@@ -660,6 +738,7 @@ async function renderCountry(code) {
   // Browsers block old http streams on a secure page, so only https stations are listed here (all of them play in the apps).
   const appOnly = stations.filter((s) => !s.stream.url.startsWith('https:')).length;
   stations = stations.filter((s) => s.stream.url.startsWith('https:'));
+  paneStation(stations[0]);
   const cats = ['all', 'fav', ...Object.keys(CATEGORY).filter((k) => stations.some((s) => s.category === k))];
   function radioTab() {
   $('ctab').innerHTML = `<div class="search">${ICON.search}<input id="q" type="search" placeholder="Search stations" autocomplete="off" aria-label="Search stations" value="${esc(listState.q)}"></div><div class="chips" id="chips"></div><div id="stations"></div>`;

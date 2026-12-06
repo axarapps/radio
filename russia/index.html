@@ -11,8 +11,8 @@
 })();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Radio Russia: listen to 121 live stations online | TUNO</title>
-<meta name="description" content="Listen to 121 live radio stations from Russia online, free and without ads. Music, news, talk and sports: search, tap and play.">
+<title>Radio Russia: listen to 164 live stations online | TUNO</title>
+<meta name="description" content="Listen to 164 live radio stations from Russia online, free and without ads. Music, news, talk and sports: search, tap and play.">
 <meta name="theme-color" content="#0A1020">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="canonical" href="https://axarapps.github.io/radio/russia/">
@@ -22,8 +22,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="TUNO">
-<meta property="og:title" content="Radio Russia: listen to 121 live stations online | TUNO">
-<meta property="og:description" content="Listen to 121 live radio stations from Russia online, free and without ads. Music, news, talk and sports: search, tap and play.">
+<meta property="og:title" content="Radio Russia: listen to 164 live stations online | TUNO">
+<meta property="og:description" content="Listen to 164 live radio stations from Russia online, free and without ads. Music, news, talk and sports: search, tap and play.">
 <meta property="og:image" content="https://axarapps.github.io/radio/icons/og.png">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://axarapps.github.io/radio/russia/">
@@ -299,12 +299,13 @@
   .pempty b { font: 700 20px 'Sora', sans-serif; color: var(--text); }
   .pempty .tmark { transform: scale(2.4); margin: 0 0 10px; }
   @media (min-width: 900px) {
-    .wrap { max-width: none; margin: 0; width: 56%; }
-    .pview { left: 56%; z-index: 5; transform: none; visibility: visible; border-left: 1px solid var(--border); background: transparent; }
+    .wrap { max-width: none; margin: 0; width: 54%; }
+    .pview { left: 54%; z-index: 5; transform: none; visibility: visible; border-left: 1px solid var(--border); background: transparent; }
     .player { display: none !important; }
     body:has(#player.show) .wrap { padding-bottom: calc(20px + env(safe-area-inset-bottom)); }
     .pv-back { display: none !important; }
-    .pbgfade { background: linear-gradient(rgba(10,16,32,.5), rgba(10,16,32,.92)); }
+    /* the details pane continues the page background, like the tablet app (no blurred cover) */
+    .pbgimg, .pbgfade { display: none; }
   }
   @media (min-width: 600px) and (max-width: 899px) and (orientation: portrait) {
     /* portrait tablet: the list on top, the player as a strip at the bottom (cover on the left) */
@@ -322,6 +323,36 @@
     .pvlogo .tmark { transform: scale(1.3); }
     .pempty { grid-column: 1 / 3; }
   }
+  /* merged home: the search bar starts with the country chip */
+  .search.merged { display: flex; align-items: center; height: 50px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); padding: 0 6px; }
+  .search.merged:focus-within { border-color: var(--accent); }
+  .search.merged input { flex: 1; min-width: 0; height: 100%; border: 0; border-radius: 0; background: transparent; padding: 0 16px 0 12px; outline: 0; }
+  .cchip { all: unset; cursor: pointer; display: flex; align-items: center; gap: 6px; height: 38px; padding: 0 8px 0 4px; border-radius: 999px; background: var(--chip); flex: none; }
+  .cchip img { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; }
+  .cchip svg { position: static; width: 16px; height: 16px; color: var(--muted); }
+  .cchip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .sdiv { width: 1px; height: 24px; background: var(--border); margin-left: 8px; flex: none; }
+  .tlogo { position: relative; display: block; width: calc(var(--s) * 1px); height: calc(var(--s) * 1px); }
+  .tlogo .logo { width: 100%; height: 100%; }
+  .tlogo .fb { position: absolute; top: -4px; right: -4px; width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--bg); object-fit: cover; background: var(--tile); }
+  .label small { text-transform: none; letter-spacing: 0; font-weight: 600; color: var(--dim); margin-left: 8px; }
+  .labrow { display: flex; align-items: baseline; justify-content: space-between; }
+  .labrow .label small { text-transform: none; letter-spacing: 0; font-weight: 600; color: var(--dim); margin-left: 8px; }
+  .labrow a { color: var(--accent); font: 700 14px 'Figtree', sans-serif; text-decoration: none; margin-top: 22px; }
+  .csheet { position: fixed; inset: 0; z-index: 60; display: none; background: rgba(5,8,18,.62); }
+  .csheet.show { display: flex; align-items: flex-end; justify-content: center; }
+  .csheet .card { width: 100%; max-width: 560px; max-height: 86vh; display: flex; flex-direction: column; background: var(--bg); border: 1px solid var(--border); border-radius: 28px 28px 0 0; padding: 18px 16px 0; }
+  .csheet h3 { margin: 0 0 12px; font-size: 20px; }
+  .csheet .csearch { height: 46px; width: 100%; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text); padding: 0 16px; font: inherit; outline: 0; margin-bottom: 8px; }
+  .csheet .csearch:focus { border-color: var(--accent); }
+  .csheet .clist { overflow-y: auto; margin: 0 -8px; padding: 0 8px 16px; }
+  .crow { all: unset; cursor: pointer; display: flex; align-items: center; gap: 12px; width: 100%; box-sizing: border-box; padding: 9px 8px; border-radius: 14px; }
+  .crow:hover, .crow:focus-visible { background: var(--chip); }
+  .crow img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; flex: none; }
+  .crow b { flex: 1; font-weight: 700; }
+  .crow small { color: var(--dim); }
+  .crow.on b { color: var(--accent); }
+  @media (min-width: 600px) { .csheet.show { align-items: center; } .csheet .card { border-radius: 28px; max-height: 80vh; } }
   .btn.play { display: flex; align-items: center; justify-content: center; gap: 8px; background: var(--chip); }
   .btn.play svg { width: 18px; height: 18px; flex: none; }
   .shim { background: linear-gradient(90deg, rgba(255,255,255,.06), rgba(255,255,255,.15), rgba(255,255,255,.06)); background-size: 200% 100%; animation: shim 1.3s linear infinite; border-radius: 14px; }
@@ -334,11 +365,11 @@
   .toast.show { opacity: 1; }
   @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TUNO", "item": "https://axarapps.github.io/radio/"}, {"@type": "ListItem", "position": 2, "name": "Radio Russia", "item": "https://axarapps.github.io/radio/russia/"}]}, {"@type": "ItemList", "name": "Radio stations in Russia", "numberOfItems": 100, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Anon.FM"}, {"@type": "ListItem", "position": 2, "name": "Relax FM Chillout"}, {"@type": "ListItem", "position": 3, "name": "DFM Дискач 90-х"}, {"@type": "ListItem", "position": 4, "name": "DFM RUSSIAN DANCE"}, {"@type": "ListItem", "position": 5, "name": "Mixadance FM"}, {"@type": "ListItem", "position": 6, "name": "Соловьёв LIVE"}, {"@type": "ListItem", "position": 7, "name": "Radio Record - Russian Gold"}, {"@type": "ListItem", "position": 8, "name": "BEST DEEP FM"}, {"@type": "ListItem", "position": 9, "name": "Radio Caprice - Drum n Bass"}, {"@type": "ListItem", "position": 10, "name": "Radio Record - Russian Mix"}, {"@type": "ListItem", "position": 11, "name": "Радио Sputnik (новости) / Radio Sputnik (news)"}, {"@type": "ListItem", "position": 12, "name": "Radio record - Main Channel"}, {"@type": "ListItem", "position": 13, "name": "Вести FM (AAC)"}, {"@type": "ListItem", "position": 14, "name": "Коммерсантъ FM 93.6"}, {"@type": "ListItem", "position": 15, "name": "DEEP IN SPACE"}, {"@type": "ListItem", "position": 16, "name": "Breaking Bass Air"}, {"@type": "ListItem", "position": 17, "name": "Instrumental Jazz"}, {"@type": "ListItem", "position": 18, "name": "Radio Caprice - Classical Guitar"}, {"@type": "ListItem", "position": 19, "name": "ДИСКОТЕКА 90-Х"}, {"@type": "ListItem", "position": 20, "name": "DNB FM"}, {"@type": "ListItem", "position": 21, "name": "1000 HITS RADIO"}, {"@type": "ListItem", "position": 22, "name": "Echo ЭХО Online"}, {"@type": "ListItem", "position": 23, "name": "Armin van Buuren (Record)"}, {"@type": "ListItem", "position": 24, "name": "Disco House Radio"}, {"@type": "ListItem", "position": 25, "name": "Radio Record Trancehouse"}, {"@type": "ListItem", "position": 26, "name": "HIT FM"}, {"@type": "ListItem", "position": 27, "name": "Radio Record - Rap Classics"}, {"@type": "ListItem", "position": 28, "name": "Relax FM Nature"}, {"@type": "ListItem", "position": 29, "name": "ABBA Radio"}, {"@type": "ListItem", "position": 30, "name": "DFM - Vocal Trance"}, {"@type": "ListItem", "position": 31, "name": "Radio Gameplay"}, {"@type": "ListItem", "position": 32, "name": "Deep One"}, {"@type": "ListItem", "position": 33, "name": "Anima Amoris Dub Techno"}, {"@type": "ListItem", "position": 34, "name": "DFM"}, {"@type": "ListItem", "position": 35, "name": "Dance FM Россия"}, {"@type": "ListItem", "position": 36, "name": "MonteCarlo Nights"}, {"@type": "ListItem", "position": 37, "name": "seva ru"}, {"@type": "ListItem", "position": 38, "name": "Дядя Ваня на даче (18+)"}, {"@type": "ListItem", "position": 39, "name": "Deep House Mix"}, {"@type": "ListItem", "position": 40, "name": "Cassiopeia Station (Наука)"}, {"@type": "ListItem", "position": 41, "name": "Record Hard Bass"}, {"@type": "ListItem", "position": 42, "name": "DFM DANCE GOLD 2000s"}, {"@type": "ListItem", "position": 43, "name": "Radio Record Megamix"}, {"@type": "ListItem", "position": 44, "name": "A State of Trance - Record"}, {"@type": "ListItem", "position": 45, "name": "DFM - Insomnia"}, {"@type": "ListItem", "position": 46, "name": "Диско-радио SOVA"}, {"@type": "ListItem", "position": 47, "name": "Musical Decadence Radio"}, {"@type": "ListItem", "position": 48, "name": "Радио JAZZ 89.1 256kbps"}, {"@type": "ListItem", "position": 49, "name": "101.ru Sandra"}, {"@type": "ListItem", "position": 50, "name": "Дискотека 80-х & 90-х"}, {"@type": "ListItem", "position": 51, "name": "Dorozhnoe Radio"}, {"@type": "ListItem", "position": 52, "name": "Маятник Фуко (Record)"}, {"@type": "ListItem", "position": 53, "name": "Звезда 95.6 FM"}, {"@type": "ListItem", "position": 54, "name": "Sputnik News Belarussian"}, {"@type": "ListItem", "position": 55, "name": "Радио Maximum"}, {"@type": "ListItem", "position": 56, "name": "Monte Carlo"}, {"@type": "ListItem", "position": 57, "name": "Business FM"}, {"@type": "ListItem", "position": 58, "name": "Coffee Jazz"}, {"@type": "ListItem", "position": 59, "name": "Nightwave Plaza"}, {"@type": "ListItem", "position": 60, "name": "Metaradio"}, {"@type": "ListItem", "position": 61, "name": "drumfunk.ru"}, {"@type": "ListItem", "position": 62, "name": "DFM - Tech House"}, {"@type": "ListItem", "position": 63, "name": "Женский Stand Up"}, {"@type": "ListItem", "position": 64, "name": "Radio of Russia - Moscow"}, {"@type": "ListItem", "position": 65, "name": "DFM - Gangsta Deep"}, {"@type": "ListItem", "position": 66, "name": "Авторадио 107.7 FM"}, {"@type": "ListItem", "position": 67, "name": "DFM - Slap Bass"}, {"@type": "ListItem", "position": 68, "name": "Coffee FM"}, {"@type": "ListItem", "position": 69, "name": "Эхо online"}, {"@type": "ListItem", "position": 70, "name": "DFM THE PRODIGY"}, {"@type": "ListItem", "position": 71, "name": "MCM"}, {"@type": "ListItem", "position": 72, "name": "DFM Trap"}, {"@type": "ListItem", "position": 73, "name": "101.ru ДДТ"}, {"@type": "ListItem", "position": 74, "name": "NRJ Russia"}, {"@type": "ListItem", "position": 75, "name": "Радио Sputnik (Россия) 256 кбит/с"}, {"@type": "ListItem", "position": 76, "name": "Nostalgie Russia"}, {"@type": "ListItem", "position": 77, "name": "Radio Record - Summer Dance"}, {"@type": "ListItem", "position": 78, "name": "Soloviev FM"}, {"@type": "ListItem", "position": 79, "name": "Relax FM Smooth Jazz"}, {"@type": "ListItem", "position": 80, "name": "SpaceSynth.Ru Online Radio"}, {"@type": "ListItem", "position": 81, "name": "Radio Record Bass House"}, {"@type": "ListItem", "position": 82, "name": "Радио Монте Карло - Wonderful Blues"}, {"@type": "ListItem", "position": 83, "name": "Anima Amoris ambient"}, {"@type": "ListItem", "position": 84, "name": "Anima Amoris Techno"}, {"@type": "ListItem", "position": 85, "name": "Radio Maximum - Rammstein"}, {"@type": "ListItem", "position": 86, "name": "Europa Plus K-Pop"}, {"@type": "ListItem", "position": 87, "name": "Record Trancemission"}, {"@type": "ListItem", "position": 88, "name": "Maximum - Metallica (Максимум)"}, {"@type": "ListItem", "position": 89, "name": "Radio Record Liquid Funk"}, {"@type": "ListItem", "position": 90, "name": "L-radio"}, {"@type": "ListItem", "position": 91, "name": "Maximum 90 е"}, {"@type": "ListItem", "position": 92, "name": "DFM - Organic House"}, {"@type": "ListItem", "position": 93, "name": "Radiorecord.RU /techno"}, {"@type": "ListItem", "position": 94, "name": "Kommersant FM"}, {"@type": "ListItem", "position": 95, "name": "Fitness Mixadance"}, {"@type": "ListItem", "position": 96, "name": "Biker FM"}, {"@type": "ListItem", "position": 97, "name": "DFM Vocal Drum"}, {"@type": "ListItem", "position": 98, "name": "Relax Life"}, {"@type": "ListItem", "position": 99, "name": "Comedy радио Сыктывкар 100.8 FM"}, {"@type": "ListItem", "position": 100, "name": "Radio M00 Dark Ambient"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TUNO", "item": "https://axarapps.github.io/radio/"}, {"@type": "ListItem", "position": 2, "name": "Radio Russia", "item": "https://axarapps.github.io/radio/russia/"}]}, {"@type": "ItemList", "name": "Radio stations in Russia", "numberOfItems": 100, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DFM RUSSIAN DANCE"}, {"@type": "ListItem", "position": 2, "name": "Вести FM (AAC)"}, {"@type": "ListItem", "position": 3, "name": "101.RU - Дискотека СССР"}, {"@type": "ListItem", "position": 4, "name": "DEEP IN SPACE"}, {"@type": "ListItem", "position": 5, "name": "ДИСКОТЕКА 90-Х"}, {"@type": "ListItem", "position": 6, "name": "ABBA Radio"}, {"@type": "ListItem", "position": 7, "name": "Relax FM Chillout"}, {"@type": "ListItem", "position": 8, "name": "Breaking Bass Air"}, {"@type": "ListItem", "position": 9, "name": "Armin van Buuren (Record)"}, {"@type": "ListItem", "position": 10, "name": "Club Hits 2000s"}, {"@type": "ListItem", "position": 11, "name": "101.ru Michael Jackson"}, {"@type": "ListItem", "position": 12, "name": "Ретро FM 80e"}, {"@type": "ListItem", "position": 13, "name": "DFM"}, {"@type": "ListItem", "position": 14, "name": "Relax FM Smooth Jazz"}, {"@type": "ListItem", "position": 15, "name": "1000 HITS RADIO"}, {"@type": "ListItem", "position": 16, "name": "Radio of Russia - Moscow"}, {"@type": "ListItem", "position": 17, "name": "Russian Lounge"}, {"@type": "ListItem", "position": 18, "name": "Radio Record - Russian Hits"}, {"@type": "ListItem", "position": 19, "name": "СИБИРСКАЯ СТАНЦИЯ 2.0"}, {"@type": "ListItem", "position": 20, "name": "Коммерсантъ FM 93.6"}, {"@type": "ListItem", "position": 21, "name": "Russian Rock - РУССКИЙ РОК - AMG Radio"}, {"@type": "ListItem", "position": 22, "name": "[GTA IV] Vice City FM [GTARadio.net]"}, {"@type": "ListItem", "position": 23, "name": "Radio Record - Russian Gold"}, {"@type": "ListItem", "position": 24, "name": "Radio Record Electro"}, {"@type": "ListItem", "position": 25, "name": "Eurodance 90's"}, {"@type": "ListItem", "position": 26, "name": "Sputnik News Belarussian"}, {"@type": "ListItem", "position": 27, "name": "Radio Gameplay"}, {"@type": "ListItem", "position": 28, "name": "Deep FM"}, {"@type": "ListItem", "position": 29, "name": "Disco Magic"}, {"@type": "ListItem", "position": 30, "name": "Radio Record Hardstyle"}, {"@type": "ListItem", "position": 31, "name": "NRJ Russia"}, {"@type": "ListItem", "position": 32, "name": "Radio Record Trancehouse"}, {"@type": "ListItem", "position": 33, "name": "BFM.ru"}, {"@type": "ListItem", "position": 34, "name": "DFM - Vocal Trance"}, {"@type": "ListItem", "position": 35, "name": "Звезда 95.6 FM"}, {"@type": "ListItem", "position": 36, "name": "Radio 7 Moscow"}, {"@type": "ListItem", "position": 37, "name": "REPLAY NEWS - Русский"}, {"@type": "ListItem", "position": 38, "name": "101.ru Italo Disco"}, {"@type": "ListItem", "position": 39, "name": "Musical Decadence Radio"}, {"@type": "ListItem", "position": 40, "name": "Радио Sputnik (Россия) 256 кбит/с"}, {"@type": "ListItem", "position": 41, "name": "Relax FM Instrumental"}, {"@type": "ListItem", "position": 42, "name": "Дядя Ваня на даче (18+)"}, {"@type": "ListItem", "position": 43, "name": "Disco Magic - Eurodance"}, {"@type": "ListItem", "position": 44, "name": "[GTA:III] Chatterbox FM [GTARadio.net]"}, {"@type": "ListItem", "position": 45, "name": "101.ru Enigma"}, {"@type": "ListItem", "position": 46, "name": "Deep One"}, {"@type": "ListItem", "position": 47, "name": "HIP HOP RADIO"}, {"@type": "ListItem", "position": 48, "name": "101.ru Modern Talking"}, {"@type": "ListItem", "position": 49, "name": "Женский Stand Up"}, {"@type": "ListItem", "position": 50, "name": "Radio Monte Carlo - Bossa Nova"}, {"@type": "ListItem", "position": 51, "name": "DFM Russian Gold"}, {"@type": "ListItem", "position": 52, "name": "Radio Record Lo-Fi"}, {"@type": "ListItem", "position": 53, "name": "rock.irk.ru :: main-mix"}, {"@type": "ListItem", "position": 54, "name": "Megapolis Samara"}, {"@type": "ListItem", "position": 55, "name": "Radiorecord.RU /techno"}, {"@type": "ListItem", "position": 56, "name": "DFM DANCE GOLD 2000s"}, {"@type": "ListItem", "position": 57, "name": "Nightwave Plaza"}, {"@type": "ListItem", "position": 58, "name": "Детское радио (ДетиFM) - Detskoye Radio"}, {"@type": "ListItem", "position": 59, "name": "Monte Carlo"}, {"@type": "ListItem", "position": 60, "name": "Radio Maximum - Heavy 80s"}, {"@type": "ListItem", "position": 61, "name": "Kinozal.TV"}, {"@type": "ListItem", "position": 62, "name": "Europa Plus K-Pop"}, {"@type": "ListItem", "position": 63, "name": "ART City Radio"}, {"@type": "ListItem", "position": 64, "name": "Radio Record VIP House"}, {"@type": "ListItem", "position": 65, "name": "A State of Trance - Record"}, {"@type": "ListItem", "position": 66, "name": "Deep Dub Tech radio"}, {"@type": "ListItem", "position": 67, "name": "Radio Maximum - Rammstein"}, {"@type": "ListItem", "position": 68, "name": "DNB FM"}, {"@type": "ListItem", "position": 69, "name": "Радио JAZZ 89.1 256kbps"}, {"@type": "ListItem", "position": 70, "name": "Sputnik Arabic"}, {"@type": "ListItem", "position": 71, "name": "YouRitmix"}, {"@type": "ListItem", "position": 72, "name": "[GTA IV] International Funk 99 [GTARadio.net]"}, {"@type": "ListItem", "position": 73, "name": "[GTA IV] Jazz Nation Radio 108.5 [GTARadio.net]"}, {"@type": "ListItem", "position": 74, "name": "[GTA IV] Fusion FM [GTARadio.net]"}, {"@type": "ListItem", "position": 75, "name": "Bad Boys Blue"}, {"@type": "ListItem", "position": 76, "name": "C. C. Catch"}, {"@type": "ListItem", "position": 77, "name": "Disco House Radio"}, {"@type": "ListItem", "position": 78, "name": "Radio AnimKLATU"}, {"@type": "ListItem", "position": 79, "name": "Эхо online"}, {"@type": "ListItem", "position": 80, "name": "Comedy Radio Irkutsk"}, {"@type": "ListItem", "position": 81, "name": "Discothec 80-90"}, {"@type": "ListItem", "position": 82, "name": "[GTA:III] Game Radio [GTARadio.net]"}, {"@type": "ListItem", "position": 83, "name": "Radio Rekord"}, {"@type": "ListItem", "position": 84, "name": "Радио Монте Карло - Wonderful Blues"}, {"@type": "ListItem", "position": 85, "name": "Radio Medved"}, {"@type": "ListItem", "position": 86, "name": "MonteCarlo Chill-Lounge"}, {"@type": "ListItem", "position": 87, "name": "Radio Record Breaks"}, {"@type": "ListItem", "position": 88, "name": "Anima Amoris Dub Techno"}, {"@type": "ListItem", "position": 89, "name": "POPFM Ретро"}, {"@type": "ListItem", "position": 90, "name": "get.radio — Джаз (Русский)"}, {"@type": "ListItem", "position": 91, "name": "Cassiopeia Station (Наука)"}, {"@type": "ListItem", "position": 92, "name": "DFM - Tech House"}, {"@type": "ListItem", "position": 93, "name": "Nui Radio"}, {"@type": "ListItem", "position": 94, "name": "RTFM.fm"}, {"@type": "ListItem", "position": 95, "name": "Relax FM christmas"}, {"@type": "ListItem", "position": 96, "name": "JAZZ 89.1 FM"}, {"@type": "ListItem", "position": 97, "name": "Бизнес FM —  Business Fm (Moscow)"}, {"@type": "ListItem", "position": 98, "name": "Synthradio"}, {"@type": "ListItem", "position": 99, "name": "DFM Dance FM Moscow"}, {"@type": "ListItem", "position": 100, "name": "DFM - Party"}]}]}</script>
 </head>
 <body>
 <div id="glow" aria-hidden="true"></div>
-<div class="wrap" id="view"><!--prerender--><div class="prerender"><h1>Radio Russia</h1><p>121 live radio stations from Russia, free and without ads. <a href="./">All countries</a></p><ul><li>Anon.FM · music</li><li>Relax FM Chillout · music</li><li>DFM Дискач 90-х · music</li><li>DFM RUSSIAN DANCE · music</li><li>Mixadance FM · music</li><li>Соловьёв LIVE · news</li><li>Radio Record - Russian Gold · music</li><li>BEST DEEP FM · music</li><li>Radio Caprice - Drum n Bass · music</li><li>Radio Record - Russian Mix · music</li><li>Радио Sputnik (новости) / Radio Sputnik (news) · news</li><li>Radio record - Main Channel · news</li><li>Вести FM (AAC) · news</li><li>Коммерсантъ FM 93.6 · news</li><li>DEEP IN SPACE · music</li><li>Breaking Bass Air · music</li><li>Instrumental Jazz · music</li><li>Radio Caprice - Classical Guitar · music</li><li>ДИСКОТЕКА 90-Х · music</li><li>DNB FM · music</li><li>1000 HITS RADIO · music</li><li>Echo ЭХО Online · news</li><li>Armin van Buuren (Record) · music</li><li>Disco House Radio · music</li><li>Radio Record Trancehouse · music</li><li>HIT FM · music</li><li>Radio Record - Rap Classics · music</li><li>Relax FM Nature · music</li><li>ABBA Radio · music</li><li>DFM - Vocal Trance · music</li><li>Radio Gameplay · music</li><li>Deep One · music</li><li>Anima Amoris Dub Techno · music</li><li>DFM · music</li><li>Dance FM Россия · music</li><li>MonteCarlo Nights · music</li><li>seva ru · music</li><li>Дядя Ваня на даче (18+) · music</li><li>Deep House Mix · music</li><li>Cassiopeia Station (Наука) · music</li><li>Record Hard Bass · music</li><li>DFM DANCE GOLD 2000s · music</li><li>Radio Record Megamix · music</li><li>A State of Trance - Record · music</li><li>DFM - Insomnia · music</li><li>Диско-радио SOVA · music</li><li>Musical Decadence Radio · music</li><li>Радио JAZZ 89.1 256kbps · music</li><li>101.ru Sandra · music</li><li>Дискотека 80-х &amp; 90-х · music</li><li>Dorozhnoe Radio · music</li><li>Маятник Фуко (Record) · music</li><li>Звезда 95.6 FM · news</li><li>Sputnik News Belarussian · news</li><li>Радио Maximum · music</li><li>Monte Carlo · music</li><li>Business FM · music</li><li>Coffee Jazz · music</li><li>Nightwave Plaza · music</li><li>Metaradio · music</li><li>drumfunk.ru · music</li><li>DFM - Tech House · music</li><li>Женский Stand Up · music</li><li>Radio of Russia - Moscow · news</li><li>DFM - Gangsta Deep · music</li><li>Авторадио 107.7 FM · music</li><li>DFM - Slap Bass · music</li><li>Coffee FM · music</li><li>Эхо online · talk</li><li>DFM THE PRODIGY · music</li><li>MCM · music</li><li>DFM Trap · music</li><li>101.ru ДДТ · music</li><li>NRJ Russia · music</li><li>Радио Sputnik (Россия) 256 кбит/с · music</li><li>Nostalgie Russia · music</li><li>Radio Record - Summer Dance · music</li><li>Soloviev FM · news</li><li>Relax FM Smooth Jazz · music</li><li>SpaceSynth.Ru Online Radio · music</li><li>Radio Record Bass House · music</li><li>Радио Монте Карло - Wonderful Blues · music</li><li>Anima Amoris ambient · music</li><li>Anima Amoris Techno · music</li><li>Radio Maximum - Rammstein · music</li><li>Europa Plus K-Pop · music</li><li>Record Trancemission · music</li><li>Maximum - Metallica (Максимум) · music</li><li>Radio Record Liquid Funk · music</li><li>L-radio · music</li><li>Maximum 90 е · music</li><li>DFM - Organic House · music</li><li>Radiorecord.RU /techno · music</li><li>Kommersant FM · music</li><li>Fitness Mixadance · music</li><li>Biker FM · music</li><li>DFM Vocal Drum · music</li><li>Relax Life · music</li><li>Comedy радио Сыктывкар 100.8 FM · music</li><li>Radio M00 Dark Ambient · music</li><li>Wow Gold · music</li><li>Russian Rock - РУССКИЙ РОК - AMG Radio · music</li><li>Радио Монте Карло - Covers · music</li><li>Monsters of Rock USSR · music</li><li>Radio Maximum - Depeche Mode · music</li><li>Deep Dub Tech radio · music</li><li>Radio Kamchatka Live House · music</li><li>DFM DANCE GOLD 1990s · music</li><li>Cовременная зарубежная музыка в стиле House, Trance, Chillout и Lounge · music</li><li>Радио Орфей (Radio Orpheus) · music</li><li>Club Hits 2000s · music</li><li>Anima Amoris - Goa Psy Trance · music</li><li>Relax FM Instrumental · music</li><li>Monte Carlo Gold Collection · music</li><li>RT Español · music</li><li>Voices of the Univerce · music</li><li>DevZen Podcast · talk</li><li>Radio Sputnik Volgograd 105.1FM · talk</li><li>M.Deep Radio · music</li><li>Enigmatic 3 Magnetic Chill out (256 kbps) · music</li><li>REPLAY NEWS - Русский · news</li></ul></div><!--/prerender--></div>
+<div class="wrap" id="view"><!--prerender--><div class="prerender"><h1>Radio Russia</h1><p>164 live radio stations from Russia, free and without ads. <a href="./">All countries</a></p><ul><li>DFM RUSSIAN DANCE · music</li><li>Вести FM (AAC) · news</li><li>101.RU - Дискотека СССР · music</li><li>DEEP IN SPACE · music</li><li>ДИСКОТЕКА 90-Х · music</li><li>ABBA Radio · music</li><li>Relax FM Chillout · music</li><li>Breaking Bass Air · music</li><li>Armin van Buuren (Record) · music</li><li>Club Hits 2000s · music</li><li>101.ru Michael Jackson · music</li><li>Ретро FM 80e · music</li><li>DFM · music</li><li>Relax FM Smooth Jazz · music</li><li>1000 HITS RADIO · music</li><li>Radio of Russia - Moscow · news</li><li>Russian Lounge · music</li><li>Radio Record - Russian Hits · music</li><li>СИБИРСКАЯ СТАНЦИЯ 2.0 · music</li><li>Коммерсантъ FM 93.6 · news</li><li>Russian Rock - РУССКИЙ РОК - AMG Radio · music</li><li>[GTA IV] Vice City FM [GTARadio.net] · music</li><li>Radio Record - Russian Gold · music</li><li>Radio Record Electro · music</li><li>Eurodance 90&#x27;s · music</li><li>Sputnik News Belarussian · news</li><li>Radio Gameplay · music</li><li>Deep FM · music</li><li>Disco Magic · music</li><li>Radio Record Hardstyle · music</li><li>NRJ Russia · music</li><li>Radio Record Trancehouse · music</li><li>BFM.ru · news</li><li>DFM - Vocal Trance · music</li><li>Звезда 95.6 FM · news</li><li>Radio 7 Moscow · music</li><li>REPLAY NEWS - Русский · news</li><li>101.ru Italo Disco · music</li><li>Musical Decadence Radio · music</li><li>Радио Sputnik (Россия) 256 кбит/с · music</li><li>Relax FM Instrumental · music</li><li>Дядя Ваня на даче (18+) · music</li><li>Disco Magic - Eurodance · music</li><li>[GTA:III] Chatterbox FM [GTARadio.net] · talk</li><li>101.ru Enigma · music</li><li>Deep One · music</li><li>HIP HOP RADIO · music</li><li>101.ru Modern Talking · music</li><li>Женский Stand Up · music</li><li>Radio Monte Carlo - Bossa Nova · music</li><li>DFM Russian Gold · music</li><li>Radio Record Lo-Fi · music</li><li>rock.irk.ru :: main-mix · music</li><li>Megapolis Samara · music</li><li>Radiorecord.RU /techno · music</li><li>DFM DANCE GOLD 2000s · music</li><li>Nightwave Plaza · music</li><li>Детское радио (ДетиFM) - Detskoye Radio · music</li><li>Monte Carlo · music</li><li>Radio Maximum - Heavy 80s · music</li><li>Kinozal.TV · music</li><li>Europa Plus K-Pop · music</li><li>ART City Radio · music</li><li>Radio Record VIP House · music</li><li>A State of Trance - Record · music</li><li>Deep Dub Tech radio · music</li><li>Radio Maximum - Rammstein · music</li><li>DNB FM · music</li><li>Радио JAZZ 89.1 256kbps · music</li><li>Sputnik Arabic · music</li><li>YouRitmix · music</li><li>[GTA IV] International Funk 99 [GTARadio.net] · music</li><li>[GTA IV] Jazz Nation Radio 108.5 [GTARadio.net] · music</li><li>[GTA IV] Fusion FM [GTARadio.net] · music</li><li>Bad Boys Blue · music</li><li>C. C. Catch · music</li><li>Disco House Radio · music</li><li>Radio AnimKLATU · music</li><li>Эхо online · talk</li><li>Comedy Radio Irkutsk · music</li><li>Discothec 80-90 · music</li><li>[GTA:III] Game Radio [GTARadio.net] · music</li><li>Radio Rekord · music</li><li>Радио Монте Карло - Wonderful Blues · music</li><li>Radio Medved · music</li><li>MonteCarlo Chill-Lounge · music</li><li>Radio Record Breaks · music</li><li>Anima Amoris Dub Techno · music</li><li>POPFM Ретро · music</li><li>get.radio — Джаз (Русский) · music</li><li>Cassiopeia Station (Наука) · music</li><li>DFM - Tech House · music</li><li>Nui Radio · music</li><li>RTFM.fm · music</li><li>Relax FM christmas · music</li><li>JAZZ 89.1 FM · music</li><li>Бизнес FM —  Business Fm (Moscow) · news</li><li>Synthradio · music</li><li>DFM Dance FM Moscow · music</li><li>DFM - Party · music</li><li>Radio Record - Remix · music</li><li>Comedy радио Сыктывкар 100.8 FM · music</li><li>101.ru ABBA · music</li><li>Радио Эрмитаж Санкт-Петербург 90.1 FM · music</li><li>[GTA IV] Liberty City Hardcore [GTARadio.net] · music</li><li>Monsters of Rock USSR · music</li><li>Dance FM Россия · music</li><li>Ретро FM 90e (Retro FM) · music</li><li>101.ru Sandra · music</li><li>Karasevuy radio · music</li><li>Культура (AAC+) · news</li><li>Сектор Газа (PCRadio) · music</li><li>ретро фм 96.4 FM · music</li><li>Biker FM · music</li><li>record rock · music</li><li>101.ru Madonna · music</li><li>Disco Magic - Italo Disco · music</li><li>Made In Russia Dance Radio · music</li><li>101.ru Ennio Morricone · music</li><li>Radio M00 Dark Ambient · music</li><li>Record Piratestation · music</li><li>EuropaRussia · music</li><li>Radio Record - Rap Classics · music</li><li>Авторадио 107.7 FM · music</li><li>Avtoradio - Saratov · music</li><li>РУССКАЯ ВОЛНА - Russian Wave · music</li><li>Enigmatic Sunshine · music</li><li>Говорит Москва - Govorit Moskva · news</li><li>Radio Record HQ · music</li><li>CAPITAL FM Москва · music</li><li>Monte Carlo Gold Collection · music</li><li>Wow Русское · music</li><li>MOYGID TV — audio guide radio (moygid.online/en) · talk</li><li>Fitness Mixadance · music</li><li>Chill Russia · music</li><li>Radio Record - Megamix · music</li><li>rockfm.ru heavy · music</li><li>[GTA:III] Flashback 95.6 [GTARadio.net] · music</li><li>Радио Образ / Radio Obraz - FM 98.0 · talk</li><li>Hit Fm Mosow · music</li><li>[GTA IV] Electro Choc [GTARadio.net] · music</li><li>Zaycev.FM Relax · music</li><li>ABBA · music</li><li>BleepLove Chiptune Radio · music</li><li>101.ru Mylene Farmer · music</li><li>Record Minimal · music</li><li>ASMR · music</li><li>DevZen Podcast · talk</li><li>Radio Record Live DJ-sets · music</li><li>Aplus.FM Deep · music</li></ul></div><!--/prerender--></div>
 
 <div class="player" id="player" aria-live="polite">
   <div class="in">
@@ -557,9 +588,49 @@ function ago(ms) {
 }
 ICON.news = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 9v11"/></svg>';
 const newsRow = (h) => `<a class="nrow" href="${esc(h.url)}" target="_blank" rel="noopener noreferrer"><span class="ni">${ICON.news}</span><span class="nt"><b>${esc(h.title)}</b><small>${esc(h.source || '')}${h.publishedAtEpochMillis ? ' · ' + ago(h.publishedAtEpochMillis) : ''}</small></span></a>`;
-const tile = (s, size) => `<button type="button" class="tile${current && current.id === s.id ? ' on' : ''}" data-id="${esc(s.id)}" data-size="${size}" style="--s:${size}">${logoHtml(s)}<b>${esc(s.name)}</b></button>`;
+const badge = (s) => s.country ? `<img class="fb" src="${flagUrl(s.country)}" alt="" width="24" height="24" loading="lazy">` : '';
+const tile = (s, size) => `<button type="button" class="tile${current && current.id === s.id ? ' on' : ''}" data-id="${esc(s.id)}" data-size="${size}" style="--s:${size}"><span class="tlogo" style="--s:${size}">${logoHtml(s)}${badge(s)}</span><b>${esc(s.name)}</b></button>`;
 const slot = (s) => `<button type="button" class="slot${current && current.id === s.id ? ' on' : ''}" data-id="${esc(s.id)}">${logoHtml(s)}<b>${esc(s.name)}</b>${ICON.play}</button>`;
 const yourCountry = (code) => `<a class="yourc" data-code="${code}" href="${slugOf(code)}/"><img class="flag" src="${flagUrl(code)}" alt="" width="56" height="56"><span class="tx"><small>Your country</small><b>${esc(countryName(code))}</b><em>Radio and news</em></span><span class="go">Open</span></a>`;
+
+let myCountry = load('radio.country', null);
+const wide = () => matchMedia('(min-width: 900px)').matches;
+
+/** On wide screens the details pane is never empty: it opens on the last played station, else the country's top one (not started). */
+function paneStation(fallback) {
+  if (current || !wide()) return;
+  const st = recent[0] || fallback;
+  if (!st) return;
+  current = st;
+  computeNeighbors(st);
+  renderPv();
+}
+
+const CHEV_DOWN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
+function openCountrySheet(onPick) {
+  let box = $('csheet');
+  if (!box) { box = document.createElement('div'); box.id = 'csheet'; box.className = 'csheet'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Choose a country'); document.body.appendChild(box); }
+  const list = COUNTRIES.map((c) => ({ code: c.code, name: countryName(c.code), n: (app(c.code) || {}).stations })).sort((a, b) => a.name.localeCompare(b.name));
+  box.innerHTML = '<div class="card"><h3>Choose a country</h3><input class="csearch" type="search" placeholder="Search countries" autocomplete="off" aria-label="Search countries"><div class="clist"></div></div>';
+  const q = box.querySelector('.csearch');
+  const out = box.querySelector('.clist');
+  const draw = () => {
+    const t = q.value.trim().toLowerCase();
+    const m = list.filter((c) => !t || c.name.toLowerCase().includes(t) || c.code.toLowerCase() === t);
+    out.innerHTML = m.map((c) => `<button type="button" class="crow${c.code === myCountry ? ' on' : ''}" data-code="${c.code}"><img src="${flagUrl(c.code)}" alt="" loading="lazy" width="34" height="34"><b>${esc(c.name)}</b><small>${c.n ?? ''}</small></button>`).join('') || '<div class="empty">No country found.</div>';
+  };
+  const close = () => { box.classList.remove('show'); document.removeEventListener('keydown', onKey); };
+  const onKey = (e) => { if (e.key === 'Escape') close(); };
+  box.onclick = (e) => {
+    const r = e.target.closest('.crow');
+    if (r) { close(); onPick(r.dataset.code); } else if (e.target === box) close();
+  };
+  document.addEventListener('keydown', onKey);
+  q.addEventListener('input', draw);
+  draw();
+  box.classList.add('show');
+  q.focus();
+}
 
 async function renderHome() {
   route = { code: null };
@@ -568,63 +639,69 @@ async function renderHome() {
   view.innerHTML = `
     <div class="top">${LOGO}<h1>TUNO</h1><a class="iconbtn about-btn" href="about.html" aria-label="About TUNO"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5.5M12 7.6v.1"/></svg></a></div>
     <div class="fixed">${supportHtml()}
-      <div class="search">${ICON.search}<input id="q" type="search" placeholder="Search a country or station" autocomplete="off" aria-label="Search a country or station"></div></div>
+      <div class="search merged"><button type="button" class="cchip" id="cchip" aria-label="Choose a country"></button><span class="sdiv"></span><input id="q" type="search" placeholder="Search stations or countries" autocomplete="off" aria-label="Search stations or countries"></div></div>
     <div id="home-lists"><div class="empty">Loading…</div></div>
     <footer><span>© aXar</span><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="https://axarapps.github.io/games/">Games</a><a href="mailto:akarafilovski@gmail.com">Contact</a></footer>`;
   wireSupport();
   await Promise.all([getIndex(), getCountries()]);
   if (route.code !== null) return;   // the user already moved on while this loaded
-  const mine = await detectCountry();
+  let mine = myCountry || await detectCountry();
   if (route.code !== null) return;
+  myCountry = mine;
   let starters = [];
   let startersLoaded = false;
-  getCountry(mine).then((l) => {
-    starters = l.filter((st) => st.stream.url.startsWith('https:')).slice(0, 6);
-  }).catch(() => {}).finally(() => { startersLoaded = true; if (route.code === null && homeDraw) homeDraw(); });
+  const chip = $('cchip');
+  const drawChip = () => { chip.innerHTML = `<img src="${flagUrl(mine)}" alt="" width="30" height="30">${CHEV_DOWN}`; chip.title = countryName(mine); };
+  const loadStarters = () => {
+    startersLoaded = false;
+    const code = mine;
+    getCountry(code).then((l) => {
+      if (code !== mine) return;
+      starters = l.filter((st) => st.stream.url.startsWith('https:')).slice(0, 8);
+      paneStation(starters[0]);
+    }).catch(() => { starters = []; }).finally(() => { if (code === mine) { startersLoaded = true; if (route.code === null && homeDraw) homeDraw(); } });
+  };
+  drawChip();
+  loadStarters();
+  chip.addEventListener('click', () => openCountrySheet((code) => {
+    mine = code; myCountry = code; save('radio.country', code);
+    drawChip(); loadStarters(); draw();
+  }));
   const q = $('q');
   const list = COUNTRIES.map((c) => app(c.code)).sort((a, b) => a.name.localeCompare(b.name));
   const card = (a) => `<a class="app" data-code="${a.code}" href="${slugOf(a.code)}/" style="--a:${a.accent}">
         <img class="flag" src="${flagUrl(a.code)}" alt="" loading="lazy" width="44" height="44"><b>${esc(a.name.replace(/^Radio /, ''))}</b><small>${a.stations}</small></a>`;
   const draw = () => {
     const term = q.value.trim().toLowerCase();
-    const match = (a) => !term || a.name.toLowerCase().includes(term) || countryName(a.code).toLowerCase().includes(term) || a.code.toLowerCase() === term;
-    const m = list.filter(match);
-    const rec = recent.filter((r) => !isFav(r.id)).slice(0, 8);
-    const returning = favs.length > 0 || recent.length > 0 || recentCountries.length > 0;
+    const match = (a) => a.name.toLowerCase().includes(term) || countryName(a.code).toLowerCase().includes(term) || a.code.toLowerCase() === term;
+    const rec = recent.filter((r) => !isFav(r.id)).slice(0, 10);
     const sk = '<div class="skslots">' + '<div class="shim"></div>'.repeat(6) + '</div>';
-    const start = !recent.length && (starters.length || !startersLoaded) ? `<div class="label">Start listening</div>` + (starters.length ? `<div class="slots">${starters.map(slot).join('')}</div>` : sk) : '';
     let html = '';
     if (!term) {
-      if (!returning) html += yourCountry(mine) + start;
-      html += `<div class="label">Favorites</div>`;
-      html += favs.length ? `<div class="tiles">${favs.map((f) => tile(f, 84)).join('')}</div>`
-        : returning ? '' : `<div class="favempty"><span>${ICON.star}</span><p>Your favorite stations will be here.<br>Tap the star next to a station to add it.</p></div>`;
-      if (returning && !favs.length) html = html.replace('<div class="label">Favorites</div>', '');
-      if (rec.length) html += `<div class="label">Recent</div><div class="tiles">${rec.map((r) => tile(r, 72)).join('')}</div>`;
-      // discovery (start listening, news) steps aside once you have played something and have your own content
-      const discovery = !(recent.length > 0 && (favs.length > 0 || rec.length > 0));
-      if (returning && discovery) html += start + '<div id="home-news"><div class="label">News</div>' + '<div class="sknews"><div class="shim"></div><div><div class="shim"></div><div class="shim"></div></div></div>'.repeat(2) + '</div>';
+      if (favs.length) html += `<div class="label">Favorites<small>all countries</small></div><div class="tiles">${favs.map((f) => tile(f, 84)).join('')}</div>`;
+      if (rec.length) html += `<div class="label">Recently played</div><div class="tiles">${rec.map((r) => tile(r, 72)).join('')}</div>`;
+      html += `<div class="labrow"><div class="label">Radio in ${esc(countryName(mine))}</div><a href="${slugOf(mine)}/" data-code="${mine}">See all</a></div>`;
+      html += starters.length ? `<div class="slots">${starters.map(slot).join('')}</div>` : startersLoaded ? '<div class="empty">No stations for this country yet.</div>' : sk;
+      html += '<div id="home-news"></div>';
+      if (TUNO.live) html += tunoCard();
+    } else {
+      const m = list.filter(match);
+      if (m.length) html += '<div class="label">Countries</div><div class="apps">' + m.map(card).join('') + '</div>';
     }
-    if (m.length) {
-      if (term) html += '<div class="label">Countries</div>';
-      else html += `<button type="button" class="label fold${countriesOpen ? ' open' : ''}" data-toggle="countries" aria-expanded="${countriesOpen}">Countries<span>${m.length}</span>${ICON.chev}</button>`;
-      if (term || countriesOpen) html += `<div class="apps">${m.map(card).join('')}</div>`;
-      else {
-        const quick = [...new Set([mine, ...recentCountries])].slice(0, 6).map((c) => list.find((x) => x.code === c)).filter(Boolean);
-        html += `<div class="quick">${quick.map(card).join('')}</div>`;
-      }
-    }
-    if (!term && TUNO.live) html += tunoCard();
     let hits = [];
     if (term.length >= 2) {
       hits = searchStations(term);
       const loading = prefetchState.done < prefetchState.total;
-      html += `<div class="label">Stations</div>` + (hits.length ? `<div class="list">${hits.map(stationRow).join('')}</div>` : `<div class="empty">${loading ? 'Searching…' : 'No station found.'}</div>`);
+      const mineHits = hits.filter((h) => h.country === mine);
+      const otherHits = hits.filter((h) => h.country !== mine);
+      if (mineHits.length) html += `<div class="label">In ${esc(countryName(mine))}</div><div class="list">${mineHits.map(stationRow).join('')}</div>`;
+      if (otherHits.length) html += `<div class="label">Other countries</div><div class="list">${otherHits.map(stationRow).join('')}</div>`;
+      if (!hits.length) html += `<div class="label">Stations</div><div class="empty">${loading ? 'Searching…' : 'No station found.'}</div>`;
       if (loading && hits.length) html += `<p class="note" style="text-align:center">Still searching: ${prefetchState.done} of ${prefetchState.total} countries</p>`;
     }
     $('home-lists').innerHTML = html || '<div class="empty">Nothing found.</div>';
     shown = hits.concat(favs, rec, recent, starters);
-    if (!term && returning) getNews(mine).then((n) => {
+    if (!term) getNews(mine).then((n) => {
       const box = $('home-news');
       if (box && route.code === null) box.innerHTML = n.length ? '<div class="label">News</div>' + n.slice(0, 2).map(newsRow).join('') : '';
     });
@@ -633,6 +710,7 @@ async function renderHome() {
   q.addEventListener('input', () => { if (q.value.trim().length >= 2) prefetchAll(() => { if (q.isConnected && q.value.trim().length >= 2) draw(); }); draw(); });
   q.addEventListener('focus', () => prefetchAll(() => { if (q.isConnected && q.value.trim().length >= 2) draw(); }), { once: true });
   draw();
+  paneStation(null);
   window.scrollTo(0, 0);
 }
 
@@ -660,6 +738,7 @@ async function renderCountry(code) {
   // Browsers block old http streams on a secure page, so only https stations are listed here (all of them play in the apps).
   const appOnly = stations.filter((s) => !s.stream.url.startsWith('https:')).length;
   stations = stations.filter((s) => s.stream.url.startsWith('https:'));
+  paneStation(stations[0]);
   const cats = ['all', 'fav', ...Object.keys(CATEGORY).filter((k) => stations.some((s) => s.category === k))];
   function radioTab() {
   $('ctab').innerHTML = `<div class="search">${ICON.search}<input id="q" type="search" placeholder="Search stations" autocomplete="off" aria-label="Search stations" value="${esc(listState.q)}"></div><div class="chips" id="chips"></div><div id="stations"></div>`;

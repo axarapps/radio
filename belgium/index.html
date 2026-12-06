@@ -11,8 +11,8 @@
 })();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Radio Belgium: listen to 151 live stations online | TUNO</title>
-<meta name="description" content="Listen to 151 live radio stations from Belgium online, free and without ads. Music, news, talk and sports: search, tap and play.">
+<title>Radio Belgium: listen to 191 live stations online | TUNO</title>
+<meta name="description" content="Listen to 191 live radio stations from Belgium online, free and without ads. Music, news, talk and sports: search, tap and play.">
 <meta name="theme-color" content="#0A1020">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="canonical" href="https://axarapps.github.io/radio/belgium/">
@@ -22,8 +22,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="TUNO">
-<meta property="og:title" content="Radio Belgium: listen to 151 live stations online | TUNO">
-<meta property="og:description" content="Listen to 151 live radio stations from Belgium online, free and without ads. Music, news, talk and sports: search, tap and play.">
+<meta property="og:title" content="Radio Belgium: listen to 191 live stations online | TUNO">
+<meta property="og:description" content="Listen to 191 live radio stations from Belgium online, free and without ads. Music, news, talk and sports: search, tap and play.">
 <meta property="og:image" content="https://axarapps.github.io/radio/icons/og.png">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://axarapps.github.io/radio/belgium/">
@@ -299,12 +299,13 @@
   .pempty b { font: 700 20px 'Sora', sans-serif; color: var(--text); }
   .pempty .tmark { transform: scale(2.4); margin: 0 0 10px; }
   @media (min-width: 900px) {
-    .wrap { max-width: none; margin: 0; width: 56%; }
-    .pview { left: 56%; z-index: 5; transform: none; visibility: visible; border-left: 1px solid var(--border); background: transparent; }
+    .wrap { max-width: none; margin: 0; width: 54%; }
+    .pview { left: 54%; z-index: 5; transform: none; visibility: visible; border-left: 1px solid var(--border); background: transparent; }
     .player { display: none !important; }
     body:has(#player.show) .wrap { padding-bottom: calc(20px + env(safe-area-inset-bottom)); }
     .pv-back { display: none !important; }
-    .pbgfade { background: linear-gradient(rgba(10,16,32,.5), rgba(10,16,32,.92)); }
+    /* the details pane continues the page background, like the tablet app (no blurred cover) */
+    .pbgimg, .pbgfade { display: none; }
   }
   @media (min-width: 600px) and (max-width: 899px) and (orientation: portrait) {
     /* portrait tablet: the list on top, the player as a strip at the bottom (cover on the left) */
@@ -322,6 +323,36 @@
     .pvlogo .tmark { transform: scale(1.3); }
     .pempty { grid-column: 1 / 3; }
   }
+  /* merged home: the search bar starts with the country chip */
+  .search.merged { display: flex; align-items: center; height: 50px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); padding: 0 6px; }
+  .search.merged:focus-within { border-color: var(--accent); }
+  .search.merged input { flex: 1; min-width: 0; height: 100%; border: 0; border-radius: 0; background: transparent; padding: 0 16px 0 12px; outline: 0; }
+  .cchip { all: unset; cursor: pointer; display: flex; align-items: center; gap: 6px; height: 38px; padding: 0 8px 0 4px; border-radius: 999px; background: var(--chip); flex: none; }
+  .cchip img { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; }
+  .cchip svg { position: static; width: 16px; height: 16px; color: var(--muted); }
+  .cchip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .sdiv { width: 1px; height: 24px; background: var(--border); margin-left: 8px; flex: none; }
+  .tlogo { position: relative; display: block; width: calc(var(--s) * 1px); height: calc(var(--s) * 1px); }
+  .tlogo .logo { width: 100%; height: 100%; }
+  .tlogo .fb { position: absolute; top: -4px; right: -4px; width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--bg); object-fit: cover; background: var(--tile); }
+  .label small { text-transform: none; letter-spacing: 0; font-weight: 600; color: var(--dim); margin-left: 8px; }
+  .labrow { display: flex; align-items: baseline; justify-content: space-between; }
+  .labrow .label small { text-transform: none; letter-spacing: 0; font-weight: 600; color: var(--dim); margin-left: 8px; }
+  .labrow a { color: var(--accent); font: 700 14px 'Figtree', sans-serif; text-decoration: none; margin-top: 22px; }
+  .csheet { position: fixed; inset: 0; z-index: 60; display: none; background: rgba(5,8,18,.62); }
+  .csheet.show { display: flex; align-items: flex-end; justify-content: center; }
+  .csheet .card { width: 100%; max-width: 560px; max-height: 86vh; display: flex; flex-direction: column; background: var(--bg); border: 1px solid var(--border); border-radius: 28px 28px 0 0; padding: 18px 16px 0; }
+  .csheet h3 { margin: 0 0 12px; font-size: 20px; }
+  .csheet .csearch { height: 46px; width: 100%; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text); padding: 0 16px; font: inherit; outline: 0; margin-bottom: 8px; }
+  .csheet .csearch:focus { border-color: var(--accent); }
+  .csheet .clist { overflow-y: auto; margin: 0 -8px; padding: 0 8px 16px; }
+  .crow { all: unset; cursor: pointer; display: flex; align-items: center; gap: 12px; width: 100%; box-sizing: border-box; padding: 9px 8px; border-radius: 14px; }
+  .crow:hover, .crow:focus-visible { background: var(--chip); }
+  .crow img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; flex: none; }
+  .crow b { flex: 1; font-weight: 700; }
+  .crow small { color: var(--dim); }
+  .crow.on b { color: var(--accent); }
+  @media (min-width: 600px) { .csheet.show { align-items: center; } .csheet .card { border-radius: 28px; max-height: 80vh; } }
   .btn.play { display: flex; align-items: center; justify-content: center; gap: 8px; background: var(--chip); }
   .btn.play svg { width: 18px; height: 18px; flex: none; }
   .shim { background: linear-gradient(90deg, rgba(255,255,255,.06), rgba(255,255,255,.15), rgba(255,255,255,.06)); background-size: 200% 100%; animation: shim 1.3s linear infinite; border-radius: 14px; }
@@ -334,11 +365,11 @@
   .toast.show { opacity: 1; }
   @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TUNO", "item": "https://axarapps.github.io/radio/"}, {"@type": "ListItem", "position": 2, "name": "Radio Belgium", "item": "https://axarapps.github.io/radio/belgium/"}]}, {"@type": "ItemList", "name": "Radio stations in Belgium", "numberOfItems": 100, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Qmusic Belgium"}, {"@type": "ListItem", "position": 2, "name": "JOE"}, {"@type": "ListItem", "position": 3, "name": "Tomorrowland One World Radio"}, {"@type": "ListItem", "position": 4, "name": "Nostalgie Vlaanderen"}, {"@type": "ListItem", "position": 5, "name": "Willy"}, {"@type": "ListItem", "position": 6, "name": "RTBF La Première"}, {"@type": "ListItem", "position": 7, "name": "Tipik"}, {"@type": "ListItem", "position": 8, "name": "joe easy"}, {"@type": "ListItem", "position": 9, "name": "Joe 80's & 90's"}, {"@type": "ListItem", "position": 10, "name": "Classic 21 80's New Wave"}, {"@type": "ListItem", "position": 11, "name": "RTBF VivaCité Bruxelles"}, {"@type": "ListItem", "position": 12, "name": "Q-music België"}, {"@type": "ListItem", "position": 13, "name": "Contact MAX"}, {"@type": "ListItem", "position": 14, "name": "Qmusic"}, {"@type": "ListItem", "position": 15, "name": "Nostalgie Belgique"}, {"@type": "ListItem", "position": 16, "name": "Kiosk Radio"}, {"@type": "ListItem", "position": 17, "name": "100% Retro"}, {"@type": "ListItem", "position": 18, "name": "Joe - All the way"}, {"@type": "ListItem", "position": 19, "name": "Nostalgie 80's"}, {"@type": "ListItem", "position": 20, "name": "Willy Class X"}, {"@type": "ListItem", "position": 21, "name": "Fun Radio"}, {"@type": "ListItem", "position": 22, "name": "RTBF VivaCité Liège"}, {"@type": "ListItem", "position": 23, "name": "Mint"}, {"@type": "ListItem", "position": 24, "name": "Nostalgie Extra (What a Feeling)"}, {"@type": "ListItem", "position": 25, "name": "RTBF VivaCité Charleroi"}, {"@type": "ListItem", "position": 26, "name": "Q-Foute Radio"}, {"@type": "ListItem", "position": 27, "name": "RADIO 2"}, {"@type": "ListItem", "position": 28, "name": "NRJ Belgique"}, {"@type": "ListItem", "position": 29, "name": "RTBF Musiq3"}, {"@type": "ListItem", "position": 30, "name": "FM Goud Tenerife"}, {"@type": "ListItem", "position": 31, "name": "Topradio TopRetroArena"}, {"@type": "ListItem", "position": 32, "name": "Topradio TopBam"}, {"@type": "ListItem", "position": 33, "name": "Instrumentals Forever [AAC 64 kbit]"}, {"@type": "ListItem", "position": 34, "name": "RTBF Viva+"}, {"@type": "ListItem", "position": 35, "name": "Musiq3 Baroque"}, {"@type": "ListItem", "position": 36, "name": "MyNoise Pure Nature"}, {"@type": "ListItem", "position": 37, "name": "RTBF Classic 21 - Route 66"}, {"@type": "ListItem", "position": 38, "name": "FM Goud Limburg"}, {"@type": "ListItem", "position": 39, "name": "Oilsjt Mjoezik"}, {"@type": "ListItem", "position": 40, "name": "depechemode.be"}, {"@type": "ListItem", "position": 41, "name": "RTBF VivaCité Hainaut"}, {"@type": "ListItem", "position": 42, "name": "Fiësta Radio"}, {"@type": "ListItem", "position": 43, "name": "Joe Gold"}, {"@type": "ListItem", "position": 44, "name": "Radio Panik"}, {"@type": "ListItem", "position": 45, "name": "Smart Radio City"}, {"@type": "ListItem", "position": 46, "name": "Top 2"}, {"@type": "ListItem", "position": 47, "name": "VRT NWS HQ"}, {"@type": "ListItem", "position": 48, "name": "Radio Campus BXL 92.1 [Ogg HQ]"}, {"@type": "ListItem", "position": 49, "name": "BEST OLDIES RADIO (BOR)"}, {"@type": "ListItem", "position": 50, "name": "Radio Nova"}, {"@type": "ListItem", "position": 51, "name": "Goeiedag Radio"}, {"@type": "ListItem", "position": 52, "name": "RTBF Classic 21 - Underground"}, {"@type": "ListItem", "position": 53, "name": "Qmusic Maximum Hits"}, {"@type": "ListItem", "position": 54, "name": "RGR Classic Hits"}, {"@type": "ListItem", "position": 55, "name": "RTBF Classic 21 - 80's"}, {"@type": "ListItem", "position": 56, "name": "RTBF Classic 21 - 60's"}, {"@type": "ListItem", "position": 57, "name": "Bruzz"}, {"@type": "ListItem", "position": 58, "name": "RTBF Classic 21 - 90's"}, {"@type": "ListItem", "position": 59, "name": "Vlaamse Wonderjaren"}, {"@type": "ListItem", "position": 60, "name": "PINK!"}, {"@type": "ListItem", "position": 61, "name": "'t Is Vloms - Affligem,. be (n.s.)"}, {"@type": "ListItem", "position": 62, "name": "Joe - Top 2000"}, {"@type": "ListItem", "position": 63, "name": "Musiq3 Jazz RTBF"}, {"@type": "ListItem", "position": 64, "name": "RadioSpinner - Atmospheric Breaks"}, {"@type": "ListItem", "position": 65, "name": "Top Retro"}, {"@type": "ListItem", "position": 66, "name": "CK Radio"}, {"@type": "ListItem", "position": 67, "name": "La Cible"}, {"@type": "ListItem", "position": 68, "name": "Chérie Belgique"}, {"@type": "ListItem", "position": 69, "name": "Topradio retro"}, {"@type": "ListItem", "position": 70, "name": "Radio FG Antwerpen"}, {"@type": "ListItem", "position": 71, "name": "Sport FM Hoeselt"}, {"@type": "ListItem", "position": 72, "name": "Tomorrowland One World Radio - Anthems"}, {"@type": "ListItem", "position": 73, "name": "Nostalgie Love1"}, {"@type": "ListItem", "position": 74, "name": "NRJ België"}, {"@type": "ListItem", "position": 75, "name": "2dance"}, {"@type": "ListItem", "position": 76, "name": "RTBF Jam."}, {"@type": "ListItem", "position": 77, "name": "RTBF Tarmac"}, {"@type": "ListItem", "position": 78, "name": "Ajoin Music"}, {"@type": "ListItem", "position": 79, "name": "Classic 21 80’s Hits"}, {"@type": "ListItem", "position": 80, "name": "Willy Radio"}, {"@type": "ListItem", "position": 81, "name": "Joe Lage Landen"}, {"@type": "ListItem", "position": 82, "name": "Afrikana Radio – Live African"}, {"@type": "ListItem", "position": 83, "name": "Nostalgie New Wave"}, {"@type": "ListItem", "position": 84, "name": "BRF2 Radio"}, {"@type": "ListItem", "position": 85, "name": "Radio Victoria"}, {"@type": "ListItem", "position": 86, "name": "Radio Paradise"}, {"@type": "ListItem", "position": 87, "name": "Radio Ninove"}, {"@type": "ListItem", "position": 88, "name": "Radio Parkies - Meise, be"}, {"@type": "ListItem", "position": 89, "name": "Radio Vintage Plus"}, {"@type": "ListItem", "position": 90, "name": "Radio Ninove Classic Hits"}, {"@type": "ListItem", "position": 91, "name": "Radio Ninove Non-Stop Hits"}, {"@type": "ListItem", "position": 92, "name": "Nostalgie Italia"}, {"@type": "ListItem", "position": 93, "name": "Radio 700"}, {"@type": "ListItem", "position": 94, "name": "Toptechno"}, {"@type": "ListItem", "position": 95, "name": "Qmusic Foute Radio"}, {"@type": "ListItem", "position": 96, "name": "Belgian Dance Radio"}, {"@type": "ListItem", "position": 97, "name": "FM Goud Maasland"}, {"@type": "ListItem", "position": 98, "name": "TOPschaamteloos"}, {"@type": "ListItem", "position": 99, "name": "Radio Valencia 105 FM - Meer, Be"}, {"@type": "ListItem", "position": 100, "name": "Radio Opsinjoor"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TUNO", "item": "https://axarapps.github.io/radio/"}, {"@type": "ListItem", "position": 2, "name": "Radio Belgium", "item": "https://axarapps.github.io/radio/belgium/"}]}, {"@type": "ItemList", "name": "Radio stations in Belgium", "numberOfItems": 100, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "RTBF La Première"}, {"@type": "ListItem", "position": 2, "name": "Nostalgie Vlaanderen"}, {"@type": "ListItem", "position": 3, "name": "Qmusic BE"}, {"@type": "ListItem", "position": 4, "name": "Joe"}, {"@type": "ListItem", "position": 5, "name": "JOE BE"}, {"@type": "ListItem", "position": 6, "name": "Qmusic"}, {"@type": "ListItem", "position": 7, "name": "MyNoise Pure Nature"}, {"@type": "ListItem", "position": 8, "name": "Tomorrowland One World Radio - Anthems"}, {"@type": "ListItem", "position": 9, "name": "Nostalgie Belgique"}, {"@type": "ListItem", "position": 10, "name": "Willy Radio"}, {"@type": "ListItem", "position": 11, "name": "joe easy"}, {"@type": "ListItem", "position": 12, "name": "JOE Christmas"}, {"@type": "ListItem", "position": 13, "name": "Nostalgie 80's"}, {"@type": "ListItem", "position": 14, "name": "NRJ Belgique"}, {"@type": "ListItem", "position": 15, "name": "Topradio TopRetroArena"}, {"@type": "ListItem", "position": 16, "name": "Willy - aac"}, {"@type": "ListItem", "position": 17, "name": "VRT Studio Brussel"}, {"@type": "ListItem", "position": 18, "name": "RTBF VivaCité Bruxelles"}, {"@type": "ListItem", "position": 19, "name": "JOE Gold"}, {"@type": "ListItem", "position": 20, "name": "RTBF Classic 21"}, {"@type": "ListItem", "position": 21, "name": "Q Music België"}, {"@type": "ListItem", "position": 22, "name": "Fun Radio"}, {"@type": "ListItem", "position": 23, "name": "Kiosk Radio"}, {"@type": "ListItem", "position": 24, "name": "Radio Paradise"}, {"@type": "ListItem", "position": 25, "name": "VRT Klara"}, {"@type": "ListItem", "position": 26, "name": "RTBF - Musiq3 Baroque"}, {"@type": "ListItem", "position": 27, "name": "RTBF Tipik"}, {"@type": "ListItem", "position": 28, "name": "BRF2 Radio"}, {"@type": "ListItem", "position": 29, "name": "VRT NWS HQ"}, {"@type": "ListItem", "position": 30, "name": "VRT Klara Continuo"}, {"@type": "ListItem", "position": 31, "name": "Sinterklaasradio"}, {"@type": "ListItem", "position": 32, "name": "’t Is Vloms"}, {"@type": "ListItem", "position": 33, "name": "Joe - Top 2000"}, {"@type": "ListItem", "position": 34, "name": "JOE 80's & 90's"}, {"@type": "ListItem", "position": 35, "name": "Classic 21 80's New Wave"}, {"@type": "ListItem", "position": 36, "name": "Instrumentals Forever [AAC 64 kbit]"}, {"@type": "ListItem", "position": 37, "name": "RTBF VivaCité Charleroi"}, {"@type": "ListItem", "position": 38, "name": "Toptechno"}, {"@type": "ListItem", "position": 39, "name": "Tip!k"}, {"@type": "ListItem", "position": 40, "name": "RadioSpinner - Atmospheric Breaks"}, {"@type": "ListItem", "position": 41, "name": "Joe - All the way"}, {"@type": "ListItem", "position": 42, "name": "Star FM Belgium"}, {"@type": "ListItem", "position": 43, "name": "Top100 Germany"}, {"@type": "ListItem", "position": 44, "name": "Top Retro"}, {"@type": "ListItem", "position": 45, "name": "Nostalgie Plus"}, {"@type": "ListItem", "position": 46, "name": "Qmusic Q-Allstars"}, {"@type": "ListItem", "position": 47, "name": "NRJ België"}, {"@type": "ListItem", "position": 48, "name": "Radio Panik"}, {"@type": "ListItem", "position": 49, "name": "RTBF VivaCité Liège"}, {"@type": "ListItem", "position": 50, "name": "Ajoin Music"}, {"@type": "ListItem", "position": 51, "name": "VRT MNM"}, {"@type": "ListItem", "position": 52, "name": "Afrikana Radio – Live African"}, {"@type": "ListItem", "position": 53, "name": "Nostalgie New Wave"}, {"@type": "ListItem", "position": 54, "name": "Qmusic Maximum Hits"}, {"@type": "ListItem", "position": 55, "name": "RGR Classic Hits"}, {"@type": "ListItem", "position": 56, "name": "RTBF Classic 21 - 60's"}, {"@type": "ListItem", "position": 57, "name": "Willy Class X"}, {"@type": "ListItem", "position": 58, "name": "RTBF Musiq 3"}, {"@type": "ListItem", "position": 59, "name": "Tomorrowland OWL"}, {"@type": "ListItem", "position": 60, "name": "Nostalgie Belgique Live"}, {"@type": "ListItem", "position": 61, "name": "RTBF Tarmac"}, {"@type": "ListItem", "position": 62, "name": "AraBel"}, {"@type": "ListItem", "position": 63, "name": "Classic 21 80’s Hits"}, {"@type": "ListItem", "position": 64, "name": "Radio Alpine Belgium"}, {"@type": "ListItem", "position": 65, "name": "Nostalgie Extra (What a Feeling)"}, {"@type": "ListItem", "position": 66, "name": "RTBF VivaCité Luxembourg"}, {"@type": "ListItem", "position": 67, "name": "Qmusic Foute Radio"}, {"@type": "ListItem", "position": 68, "name": "Q-Foute Radio BE"}, {"@type": "ListItem", "position": 69, "name": "RTBF Classic 21 - Route 66"}, {"@type": "ListItem", "position": 70, "name": "Willy Classix"}, {"@type": "ListItem", "position": 71, "name": "RTBF Classic 21 - 90's"}, {"@type": "ListItem", "position": 72, "name": "TO Dance Station"}, {"@type": "ListItem", "position": 73, "name": "YOUFM"}, {"@type": "ListItem", "position": 74, "name": "Versuz"}, {"@type": "ListItem", "position": 75, "name": "Vlaamse Wonderjaren"}, {"@type": "ListItem", "position": 76, "name": "c-dance retro"}, {"@type": "ListItem", "position": 77, "name": "Studio Jessa"}, {"@type": "ListItem", "position": 78, "name": "Mint Radio"}, {"@type": "ListItem", "position": 79, "name": "depechemode.be"}, {"@type": "ListItem", "position": 80, "name": "RTBF VivaCité Hainaut"}, {"@type": "ListItem", "position": 81, "name": "Chérie Belgique"}, {"@type": "ListItem", "position": 82, "name": "RTBF VivaCité Namur & Brabant Wallon"}, {"@type": "ListItem", "position": 83, "name": "Ketnet Hits"}, {"@type": "ListItem", "position": 84, "name": "TOPradio TOPschaamteloos"}, {"@type": "ListItem", "position": 85, "name": "BNL"}, {"@type": "ListItem", "position": 86, "name": "Radio Sunshine 97,5 Ostbelgien"}, {"@type": "ListItem", "position": 87, "name": "RTBF Classic 21 - Soul Power"}, {"@type": "ListItem", "position": 88, "name": "Radio Campus BXL 92.1 [Ogg HQ]"}, {"@type": "ListItem", "position": 89, "name": "PowerTürk FM"}, {"@type": "ListItem", "position": 90, "name": "100% Retro Starradio"}, {"@type": "ListItem", "position": 91, "name": "Radio Extremix"}, {"@type": "ListItem", "position": 92, "name": "BEST OLDIES RADIO (BOR)"}, {"@type": "ListItem", "position": 93, "name": "Joe Lage Landen"}, {"@type": "ListItem", "position": 94, "name": "Radio BOO"}, {"@type": "ListItem", "position": 95, "name": "Radio Stad"}, {"@type": "ListItem", "position": 96, "name": "Q-Allstars"}, {"@type": "ListItem", "position": 97, "name": "RADIO 2"}, {"@type": "ListItem", "position": 98, "name": "Sea Fun"}, {"@type": "ListItem", "position": 99, "name": "Q-Foute Radio"}, {"@type": "ListItem", "position": 100, "name": "SEVEN RADIO"}]}]}</script>
 </head>
 <body>
 <div id="glow" aria-hidden="true"></div>
-<div class="wrap" id="view"><!--prerender--><div class="prerender"><h1>Radio Belgium</h1><p>151 live radio stations from Belgium, free and without ads. <a href="./">All countries</a></p><ul><li>Qmusic Belgium · music</li><li>JOE · music</li><li>Tomorrowland One World Radio · music</li><li>Nostalgie Vlaanderen · music</li><li>Willy · music</li><li>RTBF La Première · news</li><li>Tipik · music</li><li>joe easy · music</li><li>Joe 80&#x27;s &amp; 90&#x27;s · music</li><li>Classic 21 80&#x27;s New Wave · music</li><li>RTBF VivaCité Bruxelles · music</li><li>Q-music België · music</li><li>Contact MAX · music</li><li>Qmusic · music</li><li>Nostalgie Belgique · music</li><li>Kiosk Radio · music</li><li>100% Retro · music</li><li>Joe - All the way · music</li><li>Nostalgie 80&#x27;s · music</li><li>Willy Class X · music</li><li>Fun Radio · music</li><li>RTBF VivaCité Liège · music</li><li>Mint · music</li><li>Nostalgie Extra (What a Feeling) · music</li><li>RTBF VivaCité Charleroi · music</li><li>Q-Foute Radio · music</li><li>RADIO 2 · music</li><li>NRJ Belgique · music</li><li>RTBF Musiq3 · music</li><li>FM Goud Tenerife · music</li><li>Topradio TopRetroArena · music</li><li>Topradio TopBam · music</li><li>Instrumentals Forever [AAC 64 kbit] · music</li><li>RTBF Viva+ · music</li><li>Musiq3 Baroque · music</li><li>MyNoise Pure Nature · music</li><li>RTBF Classic 21 - Route 66 · music</li><li>FM Goud Limburg · music</li><li>Oilsjt Mjoezik · music</li><li>depechemode.be · music</li><li>RTBF VivaCité Hainaut · music</li><li>Fiësta Radio · music</li><li>Joe Gold · music</li><li>Radio Panik · music</li><li>Smart Radio City · music</li><li>Top 2 · music</li><li>VRT NWS HQ · news</li><li>Radio Campus BXL 92.1 [Ogg HQ] · music</li><li>BEST OLDIES RADIO (BOR) · music</li><li>Radio Nova · music</li><li>Goeiedag Radio · music</li><li>RTBF Classic 21 - Underground · music</li><li>Qmusic Maximum Hits · music</li><li>RGR Classic Hits · music</li><li>RTBF Classic 21 - 80&#x27;s · music</li><li>RTBF Classic 21 - 60&#x27;s · music</li><li>Bruzz · music</li><li>RTBF Classic 21 - 90&#x27;s · music</li><li>Vlaamse Wonderjaren · music</li><li>PINK! · music</li><li>&#x27;t Is Vloms - Affligem,. be (n.s.) · music</li><li>Joe - Top 2000 · music</li><li>Musiq3 Jazz RTBF · music</li><li>RadioSpinner - Atmospheric Breaks · music</li><li>Top Retro · music</li><li>CK Radio · music</li><li>La Cible · music</li><li>Chérie Belgique · music</li><li>Topradio retro · music</li><li>Radio FG Antwerpen · music</li><li>Sport FM Hoeselt · music</li><li>Tomorrowland One World Radio - Anthems · music</li><li>Nostalgie Love1 · music</li><li>NRJ België · music</li><li>2dance · music</li><li>RTBF Jam. · music</li><li>RTBF Tarmac · music</li><li>Ajoin Music · music</li><li>Classic 21 80’s Hits · music</li><li>Willy Radio · music</li><li>Joe Lage Landen · music</li><li>Afrikana Radio – Live African · music</li><li>Nostalgie New Wave · music</li><li>BRF2 Radio · music</li><li>Radio Victoria · music</li><li>Radio Paradise · music</li><li>Radio Ninove · music</li><li>Radio Parkies - Meise, be · music</li><li>Radio Vintage Plus · music</li><li>Radio Ninove Classic Hits · music</li><li>Radio Ninove Non-Stop Hits · music</li><li>Nostalgie Italia · music</li><li>Radio 700 · music</li><li>Toptechno · music</li><li>Qmusic Foute Radio · music</li><li>Belgian Dance Radio · music</li><li>FM Goud Maasland · music</li><li>TOPschaamteloos · music</li><li>Radio Valencia 105 FM - Meer, Be · music</li><li>Radio Opsinjoor · music</li><li>RTBF Classic 21 · music</li><li>Willy Classix · music</li><li>Grandprix Radio - BE · news</li><li>Impact FM · music</li><li>BUZZ RADIO · music</li><li>RTBF Classic 21 - 70&#x27;s · music</li><li>XBeat · music</li><li>GRK · sports</li><li>Radio Chevaucoir · music</li><li>Radio Mol · music</li><li>Radio Accent · music</li><li>RBS gold radio · music</li><li>Opsinjoor Volksradio · music</li><li>Radio RGR Dance Rotselaar, Be · music</li><li>GOLD FM · music</li><li>Nostalgie Belgique Live · music</li><li>Rowyna Music (nw.strm) · music</li><li>Nostalgie Plus · music</li><li>Studio Grensstad · music</li><li>Qmusic Q-Allstars · music</li><li>scorpio · music</li><li>Zen Garden (myNoise Radio) · music</li><li>RTBF Pure FM · music</li><li>Radio Campus BXL 92.1 [AAC+] · music</li><li>Radio Lorali · music</li><li>Radio Oost-West · music</li><li>Ketnet Hits · music</li><li>K I F · music</li><li>TOPradio TOPschaamteloos · music</li><li>TradCan · music</li><li>48FM · music</li><li>Dmusic · music</li><li>Grand Prix Radio · music</li><li>RADIO 4910 · music</li><li>ONIB Dj RADIO · music</li><li>ZOE.radio · music</li><li>RTBF Classic 21 - Metal · music</li><li>Radio Wfm 105.4 - Westerlo, be · music</li><li>Stadsradio Halle · music</li><li>CK RADIO Belgique · music</li><li>Radio De Musketiers - Limburg, be · music</li><li>Radio Apollo · music</li><li>Radio Zuidrand - Hove, be · news</li><li>Radio BOO · news</li><li>Radio LRL · music</li><li>Radio Demerstad · music</li><li>CK Deejay · music</li><li>Candie · music</li><li>Q-Allstars · music</li><li>Vienna FM · music</li></ul></div><!--/prerender--></div>
+<div class="wrap" id="view"><!--prerender--><div class="prerender"><h1>Radio Belgium</h1><p>191 live radio stations from Belgium, free and without ads. <a href="./">All countries</a></p><ul><li>RTBF La Première · news</li><li>Nostalgie Vlaanderen · music</li><li>Qmusic BE · music</li><li>Joe · music</li><li>JOE BE · music</li><li>Qmusic · music</li><li>MyNoise Pure Nature · music</li><li>Tomorrowland One World Radio - Anthems · music</li><li>Nostalgie Belgique · music</li><li>Willy Radio · music</li><li>joe easy · music</li><li>JOE Christmas · music</li><li>Nostalgie 80&#x27;s · music</li><li>NRJ Belgique · music</li><li>Topradio TopRetroArena · music</li><li>Willy - aac · music</li><li>VRT Studio Brussel · music</li><li>RTBF VivaCité Bruxelles · music</li><li>JOE Gold · music</li><li>RTBF Classic 21 · music</li><li>Q Music België · music</li><li>Fun Radio · music</li><li>Kiosk Radio · music</li><li>Radio Paradise · music</li><li>VRT Klara · music</li><li>RTBF - Musiq3 Baroque · music</li><li>RTBF Tipik · music</li><li>BRF2 Radio · music</li><li>VRT NWS HQ · news</li><li>VRT Klara Continuo · music</li><li>Sinterklaasradio · music</li><li>’t Is Vloms · music</li><li>Joe - Top 2000 · music</li><li>JOE 80&#x27;s &amp; 90&#x27;s · music</li><li>Classic 21 80&#x27;s New Wave · music</li><li>Instrumentals Forever [AAC 64 kbit] · music</li><li>RTBF VivaCité Charleroi · music</li><li>Toptechno · music</li><li>Tip!k · music</li><li>RadioSpinner - Atmospheric Breaks · music</li><li>Joe - All the way · music</li><li>Star FM Belgium · music</li><li>Top100 Germany · music</li><li>Top Retro · music</li><li>Nostalgie Plus · music</li><li>Qmusic Q-Allstars · music</li><li>NRJ België · music</li><li>Radio Panik · music</li><li>RTBF VivaCité Liège · music</li><li>Ajoin Music · music</li><li>VRT MNM · music</li><li>Afrikana Radio – Live African · music</li><li>Nostalgie New Wave · music</li><li>Qmusic Maximum Hits · music</li><li>RGR Classic Hits · music</li><li>RTBF Classic 21 - 60&#x27;s · music</li><li>Willy Class X · music</li><li>RTBF Musiq 3 · music</li><li>Tomorrowland OWL · music</li><li>Nostalgie Belgique Live · music</li><li>RTBF Tarmac · music</li><li>AraBel · music</li><li>Classic 21 80’s Hits · music</li><li>Radio Alpine Belgium · music</li><li>Nostalgie Extra (What a Feeling) · music</li><li>RTBF VivaCité Luxembourg · music</li><li>Qmusic Foute Radio · music</li><li>Q-Foute Radio BE · music</li><li>RTBF Classic 21 - Route 66 · music</li><li>Willy Classix · music</li><li>RTBF Classic 21 - 90&#x27;s · music</li><li>TO Dance Station · music</li><li>YOUFM · music</li><li>Versuz · music</li><li>Vlaamse Wonderjaren · music</li><li>c-dance retro · music</li><li>Studio Jessa · music</li><li>Mint Radio · music</li><li>depechemode.be · music</li><li>RTBF VivaCité Hainaut · music</li><li>Chérie Belgique · music</li><li>RTBF VivaCité Namur &amp; Brabant Wallon · music</li><li>Ketnet Hits · music</li><li>TOPradio TOPschaamteloos · music</li><li>BNL · music</li><li>Radio Sunshine 97,5 Ostbelgien · music</li><li>RTBF Classic 21 - Soul Power · music</li><li>Radio Campus BXL 92.1 [Ogg HQ] · music</li><li>PowerTürk FM · music</li><li>100% Retro Starradio · music</li><li>Radio Extremix · music</li><li>BEST OLDIES RADIO (BOR) · music</li><li>Joe Lage Landen · music</li><li>Radio BOO · news</li><li>Radio Stad · music</li><li>Q-Allstars · music</li><li>RADIO 2 · music</li><li>Sea Fun · music</li><li>Q-Foute Radio · music</li><li>SEVEN RADIO · music</li><li>Stereo Fm · music</li><li>Studio Neau · music</li><li>Sunset Radio · music</li><li>The world for Jesus Christ · music</li><li>Tophitradio · music</li><li>Total Dj Radio Belgique · music</li><li>UNDR · music</li><li>VBRO2 · music</li><li>ZZRock · music</li><li>VRT De Tijdloze · music</li><li>Warm FM · music</li><li>RTBF Classic 21 - 80&#x27;s · music</li><li>TopBam · music</li><li>Enjoy · music</li><li>Oilsjt Mjoezik · music</li><li>RTBF Classic 21 - Reggae · music</li><li>AudioDrama Radio · music</li><li>FM Goud Tenerife · music</li><li>Radio 4910 · news</li><li>Radio Bonheur (BE) · music</li><li>Bruce-Radio · music</li><li>Nostalgie Cinema · music</li><li>Aseda Radio · music</li><li>Equinoxe, La Radio Découverte · talk</li><li>48FM · music</li><li>Top 2 · music</li><li>Radio Ninove · music</li><li>RCF Liège · music</li><li>MIG · music</li><li>Radio Parkies - Meise, be · music</li><li>Nostalgie 60 · music</li><li>ZOE.radio · music</li><li>Nostalgie 90 · music</li><li>R-TeamRadio · music</li><li>Nostalgie Italia · music</li><li>Radio Dendria · music</li><li>RTBF Viva+ · music</li><li>Radio Don Quichotte · music</li><li>Stadsradio Halle · music</li><li>De Goeie Ouwe Tijd · music</li><li>Radio Golden Flash · music</li><li>Radio 700 · music</li><li>Goeiedag Radio · music</li><li>Radio Land Van Waas · music</li><li>Radio De Musketiers - Limburg, be · music</li><li>RTBF Classic 21 - Underground · music</li><li>Radio Ludo · music</li><li>Radio RGR 2 · music</li><li>Radio LRL · music</li><li>Radio Stars FM &amp; DAB+ · music</li></ul></div><!--/prerender--></div>
 
 <div class="player" id="player" aria-live="polite">
   <div class="in">
@@ -557,9 +588,49 @@ function ago(ms) {
 }
 ICON.news = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 9v11"/></svg>';
 const newsRow = (h) => `<a class="nrow" href="${esc(h.url)}" target="_blank" rel="noopener noreferrer"><span class="ni">${ICON.news}</span><span class="nt"><b>${esc(h.title)}</b><small>${esc(h.source || '')}${h.publishedAtEpochMillis ? ' · ' + ago(h.publishedAtEpochMillis) : ''}</small></span></a>`;
-const tile = (s, size) => `<button type="button" class="tile${current && current.id === s.id ? ' on' : ''}" data-id="${esc(s.id)}" data-size="${size}" style="--s:${size}">${logoHtml(s)}<b>${esc(s.name)}</b></button>`;
+const badge = (s) => s.country ? `<img class="fb" src="${flagUrl(s.country)}" alt="" width="24" height="24" loading="lazy">` : '';
+const tile = (s, size) => `<button type="button" class="tile${current && current.id === s.id ? ' on' : ''}" data-id="${esc(s.id)}" data-size="${size}" style="--s:${size}"><span class="tlogo" style="--s:${size}">${logoHtml(s)}${badge(s)}</span><b>${esc(s.name)}</b></button>`;
 const slot = (s) => `<button type="button" class="slot${current && current.id === s.id ? ' on' : ''}" data-id="${esc(s.id)}">${logoHtml(s)}<b>${esc(s.name)}</b>${ICON.play}</button>`;
 const yourCountry = (code) => `<a class="yourc" data-code="${code}" href="${slugOf(code)}/"><img class="flag" src="${flagUrl(code)}" alt="" width="56" height="56"><span class="tx"><small>Your country</small><b>${esc(countryName(code))}</b><em>Radio and news</em></span><span class="go">Open</span></a>`;
+
+let myCountry = load('radio.country', null);
+const wide = () => matchMedia('(min-width: 900px)').matches;
+
+/** On wide screens the details pane is never empty: it opens on the last played station, else the country's top one (not started). */
+function paneStation(fallback) {
+  if (current || !wide()) return;
+  const st = recent[0] || fallback;
+  if (!st) return;
+  current = st;
+  computeNeighbors(st);
+  renderPv();
+}
+
+const CHEV_DOWN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
+function openCountrySheet(onPick) {
+  let box = $('csheet');
+  if (!box) { box = document.createElement('div'); box.id = 'csheet'; box.className = 'csheet'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Choose a country'); document.body.appendChild(box); }
+  const list = COUNTRIES.map((c) => ({ code: c.code, name: countryName(c.code), n: (app(c.code) || {}).stations })).sort((a, b) => a.name.localeCompare(b.name));
+  box.innerHTML = '<div class="card"><h3>Choose a country</h3><input class="csearch" type="search" placeholder="Search countries" autocomplete="off" aria-label="Search countries"><div class="clist"></div></div>';
+  const q = box.querySelector('.csearch');
+  const out = box.querySelector('.clist');
+  const draw = () => {
+    const t = q.value.trim().toLowerCase();
+    const m = list.filter((c) => !t || c.name.toLowerCase().includes(t) || c.code.toLowerCase() === t);
+    out.innerHTML = m.map((c) => `<button type="button" class="crow${c.code === myCountry ? ' on' : ''}" data-code="${c.code}"><img src="${flagUrl(c.code)}" alt="" loading="lazy" width="34" height="34"><b>${esc(c.name)}</b><small>${c.n ?? ''}</small></button>`).join('') || '<div class="empty">No country found.</div>';
+  };
+  const close = () => { box.classList.remove('show'); document.removeEventListener('keydown', onKey); };
+  const onKey = (e) => { if (e.key === 'Escape') close(); };
+  box.onclick = (e) => {
+    const r = e.target.closest('.crow');
+    if (r) { close(); onPick(r.dataset.code); } else if (e.target === box) close();
+  };
+  document.addEventListener('keydown', onKey);
+  q.addEventListener('input', draw);
+  draw();
+  box.classList.add('show');
+  q.focus();
+}
 
 async function renderHome() {
   route = { code: null };
@@ -568,63 +639,69 @@ async function renderHome() {
   view.innerHTML = `
     <div class="top">${LOGO}<h1>TUNO</h1><a class="iconbtn about-btn" href="about.html" aria-label="About TUNO"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5.5M12 7.6v.1"/></svg></a></div>
     <div class="fixed">${supportHtml()}
-      <div class="search">${ICON.search}<input id="q" type="search" placeholder="Search a country or station" autocomplete="off" aria-label="Search a country or station"></div></div>
+      <div class="search merged"><button type="button" class="cchip" id="cchip" aria-label="Choose a country"></button><span class="sdiv"></span><input id="q" type="search" placeholder="Search stations or countries" autocomplete="off" aria-label="Search stations or countries"></div></div>
     <div id="home-lists"><div class="empty">Loading…</div></div>
     <footer><span>© aXar</span><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="https://axarapps.github.io/games/">Games</a><a href="mailto:akarafilovski@gmail.com">Contact</a></footer>`;
   wireSupport();
   await Promise.all([getIndex(), getCountries()]);
   if (route.code !== null) return;   // the user already moved on while this loaded
-  const mine = await detectCountry();
+  let mine = myCountry || await detectCountry();
   if (route.code !== null) return;
+  myCountry = mine;
   let starters = [];
   let startersLoaded = false;
-  getCountry(mine).then((l) => {
-    starters = l.filter((st) => st.stream.url.startsWith('https:')).slice(0, 6);
-  }).catch(() => {}).finally(() => { startersLoaded = true; if (route.code === null && homeDraw) homeDraw(); });
+  const chip = $('cchip');
+  const drawChip = () => { chip.innerHTML = `<img src="${flagUrl(mine)}" alt="" width="30" height="30">${CHEV_DOWN}`; chip.title = countryName(mine); };
+  const loadStarters = () => {
+    startersLoaded = false;
+    const code = mine;
+    getCountry(code).then((l) => {
+      if (code !== mine) return;
+      starters = l.filter((st) => st.stream.url.startsWith('https:')).slice(0, 8);
+      paneStation(starters[0]);
+    }).catch(() => { starters = []; }).finally(() => { if (code === mine) { startersLoaded = true; if (route.code === null && homeDraw) homeDraw(); } });
+  };
+  drawChip();
+  loadStarters();
+  chip.addEventListener('click', () => openCountrySheet((code) => {
+    mine = code; myCountry = code; save('radio.country', code);
+    drawChip(); loadStarters(); draw();
+  }));
   const q = $('q');
   const list = COUNTRIES.map((c) => app(c.code)).sort((a, b) => a.name.localeCompare(b.name));
   const card = (a) => `<a class="app" data-code="${a.code}" href="${slugOf(a.code)}/" style="--a:${a.accent}">
         <img class="flag" src="${flagUrl(a.code)}" alt="" loading="lazy" width="44" height="44"><b>${esc(a.name.replace(/^Radio /, ''))}</b><small>${a.stations}</small></a>`;
   const draw = () => {
     const term = q.value.trim().toLowerCase();
-    const match = (a) => !term || a.name.toLowerCase().includes(term) || countryName(a.code).toLowerCase().includes(term) || a.code.toLowerCase() === term;
-    const m = list.filter(match);
-    const rec = recent.filter((r) => !isFav(r.id)).slice(0, 8);
-    const returning = favs.length > 0 || recent.length > 0 || recentCountries.length > 0;
+    const match = (a) => a.name.toLowerCase().includes(term) || countryName(a.code).toLowerCase().includes(term) || a.code.toLowerCase() === term;
+    const rec = recent.filter((r) => !isFav(r.id)).slice(0, 10);
     const sk = '<div class="skslots">' + '<div class="shim"></div>'.repeat(6) + '</div>';
-    const start = !recent.length && (starters.length || !startersLoaded) ? `<div class="label">Start listening</div>` + (starters.length ? `<div class="slots">${starters.map(slot).join('')}</div>` : sk) : '';
     let html = '';
     if (!term) {
-      if (!returning) html += yourCountry(mine) + start;
-      html += `<div class="label">Favorites</div>`;
-      html += favs.length ? `<div class="tiles">${favs.map((f) => tile(f, 84)).join('')}</div>`
-        : returning ? '' : `<div class="favempty"><span>${ICON.star}</span><p>Your favorite stations will be here.<br>Tap the star next to a station to add it.</p></div>`;
-      if (returning && !favs.length) html = html.replace('<div class="label">Favorites</div>', '');
-      if (rec.length) html += `<div class="label">Recent</div><div class="tiles">${rec.map((r) => tile(r, 72)).join('')}</div>`;
-      // discovery (start listening, news) steps aside once you have played something and have your own content
-      const discovery = !(recent.length > 0 && (favs.length > 0 || rec.length > 0));
-      if (returning && discovery) html += start + '<div id="home-news"><div class="label">News</div>' + '<div class="sknews"><div class="shim"></div><div><div class="shim"></div><div class="shim"></div></div></div>'.repeat(2) + '</div>';
+      if (favs.length) html += `<div class="label">Favorites<small>all countries</small></div><div class="tiles">${favs.map((f) => tile(f, 84)).join('')}</div>`;
+      if (rec.length) html += `<div class="label">Recently played</div><div class="tiles">${rec.map((r) => tile(r, 72)).join('')}</div>`;
+      html += `<div class="labrow"><div class="label">Radio in ${esc(countryName(mine))}</div><a href="${slugOf(mine)}/" data-code="${mine}">See all</a></div>`;
+      html += starters.length ? `<div class="slots">${starters.map(slot).join('')}</div>` : startersLoaded ? '<div class="empty">No stations for this country yet.</div>' : sk;
+      html += '<div id="home-news"></div>';
+      if (TUNO.live) html += tunoCard();
+    } else {
+      const m = list.filter(match);
+      if (m.length) html += '<div class="label">Countries</div><div class="apps">' + m.map(card).join('') + '</div>';
     }
-    if (m.length) {
-      if (term) html += '<div class="label">Countries</div>';
-      else html += `<button type="button" class="label fold${countriesOpen ? ' open' : ''}" data-toggle="countries" aria-expanded="${countriesOpen}">Countries<span>${m.length}</span>${ICON.chev}</button>`;
-      if (term || countriesOpen) html += `<div class="apps">${m.map(card).join('')}</div>`;
-      else {
-        const quick = [...new Set([mine, ...recentCountries])].slice(0, 6).map((c) => list.find((x) => x.code === c)).filter(Boolean);
-        html += `<div class="quick">${quick.map(card).join('')}</div>`;
-      }
-    }
-    if (!term && TUNO.live) html += tunoCard();
     let hits = [];
     if (term.length >= 2) {
       hits = searchStations(term);
       const loading = prefetchState.done < prefetchState.total;
-      html += `<div class="label">Stations</div>` + (hits.length ? `<div class="list">${hits.map(stationRow).join('')}</div>` : `<div class="empty">${loading ? 'Searching…' : 'No station found.'}</div>`);
+      const mineHits = hits.filter((h) => h.country === mine);
+      const otherHits = hits.filter((h) => h.country !== mine);
+      if (mineHits.length) html += `<div class="label">In ${esc(countryName(mine))}</div><div class="list">${mineHits.map(stationRow).join('')}</div>`;
+      if (otherHits.length) html += `<div class="label">Other countries</div><div class="list">${otherHits.map(stationRow).join('')}</div>`;
+      if (!hits.length) html += `<div class="label">Stations</div><div class="empty">${loading ? 'Searching…' : 'No station found.'}</div>`;
       if (loading && hits.length) html += `<p class="note" style="text-align:center">Still searching: ${prefetchState.done} of ${prefetchState.total} countries</p>`;
     }
     $('home-lists').innerHTML = html || '<div class="empty">Nothing found.</div>';
     shown = hits.concat(favs, rec, recent, starters);
-    if (!term && returning) getNews(mine).then((n) => {
+    if (!term) getNews(mine).then((n) => {
       const box = $('home-news');
       if (box && route.code === null) box.innerHTML = n.length ? '<div class="label">News</div>' + n.slice(0, 2).map(newsRow).join('') : '';
     });
@@ -633,6 +710,7 @@ async function renderHome() {
   q.addEventListener('input', () => { if (q.value.trim().length >= 2) prefetchAll(() => { if (q.isConnected && q.value.trim().length >= 2) draw(); }); draw(); });
   q.addEventListener('focus', () => prefetchAll(() => { if (q.isConnected && q.value.trim().length >= 2) draw(); }), { once: true });
   draw();
+  paneStation(null);
   window.scrollTo(0, 0);
 }
 
@@ -660,6 +738,7 @@ async function renderCountry(code) {
   // Browsers block old http streams on a secure page, so only https stations are listed here (all of them play in the apps).
   const appOnly = stations.filter((s) => !s.stream.url.startsWith('https:')).length;
   stations = stations.filter((s) => s.stream.url.startsWith('https:'));
+  paneStation(stations[0]);
   const cats = ['all', 'fav', ...Object.keys(CATEGORY).filter((k) => stations.some((s) => s.category === k))];
   function radioTab() {
   $('ctab').innerHTML = `<div class="search">${ICON.search}<input id="q" type="search" placeholder="Search stations" autocomplete="off" aria-label="Search stations" value="${esc(listState.q)}"></div><div class="chips" id="chips"></div><div id="stations"></div>`;
