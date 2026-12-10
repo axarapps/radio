@@ -33,14 +33,14 @@
 <style>
   :root {
     --bg: #0A1020; --surface: #131C32; --tile: #131C32; --border: rgba(130,160,255,.14); --chip: rgba(255,255,255,.10);
-    --text: #EEF1F8; --muted: #B5BDD3; --dim: #6B7592; --accent: #FF8A3D; --on-accent: #000; --bad: #FF6B6B;
+    --glass: rgba(255,255,255,.055); --glass-edge: rgba(255,255,255,.09); --text: #EEF1F8; --muted: #B5BDD3; --dim: #6B7592; --accent: #FF8A3D; --on-accent: #000; --bad: #FF6B6B;
   }
   /* plain-text copy for search engines and screen readers; the app replaces it as soon as it starts, so it is never shown */
   .prerender { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
   html, body { height: 100%; }
-  body { margin: 0; background: var(--bg); color: var(--text); font: 400 16px/1.45 'Figtree', system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
+  body { margin: 0; background: radial-gradient(55% 40% at 100% 100%, rgba(255,150,100,.14), transparent 70%), var(--bg); background-attachment: fixed; color: var(--text); font: 400 16px/1.45 'Figtree', system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
   button { font: inherit; color: inherit; }
   .wrap { max-width: 860px; margin: 0 auto; min-height: 100%; display: flex; flex-direction: column; padding: max(14px, env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom)); }
   body:has(#player.show) .wrap { padding-bottom: calc(110px + env(safe-area-inset-bottom)); }
@@ -79,7 +79,8 @@
   .app img { width: 44px; height: 44px; border-radius: 12px; box-shadow: 0 5px 14px rgba(0,0,0,.45); }
   .app b { font: 700 10.5px/1.25 'Sora', sans-serif; letter-spacing: -0.2px; width: 100%; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; min-height: 2.4em; }
   .app small { color: var(--muted); font-size: 11px; line-height: 1; }
-  .fixed { position: sticky; top: 0; z-index: 15; margin: 0 -16px; padding: max(8px, env(safe-area-inset-top)) 16px 10px; background: rgba(10,16,32,.72); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+  .fixed { position: sticky; top: 0; z-index: 15; margin: 0 -16px; padding: max(8px, env(safe-area-inset-top)) 16px 10px; background: var(--glass); backdrop-filter: blur(22px) saturate(1.3); -webkit-backdrop-filter: blur(22px) saturate(1.3); }
+  .fixed .top { padding: 4px 0 8px; }
   .fixed .search { margin: 8px 0 0; }
   .fixed .support { margin: 0; }
   .lead { color: var(--muted); margin: -6px 0 16px; }
@@ -113,8 +114,8 @@
   .empty { text-align: center; color: var(--muted); padding: 40px 16px; }
   .more { all: unset; cursor: pointer; display: block; margin: 14px auto; padding: 10px 18px; border-radius: 999px; background: var(--chip); font-weight: 700; font-size: 14px; }
 
-  .player { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: rgba(22,22,22,.92);
-    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-top: 1px solid var(--border); display: none; }
+  .player { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: rgba(24,32,58,.62);
+    backdrop-filter: blur(22px) saturate(1.3); -webkit-backdrop-filter: blur(22px) saturate(1.3); border-top: 1px solid var(--glass-edge); display: none; }
   .player.show { display: block; }
   .player .in { max-width: 860px; margin: 0 auto; display: flex; align-items: center; gap: 12px; }
   .player .t { flex: 1; min-width: 0; }
@@ -299,8 +300,8 @@
   .pempty b { font: 700 20px 'Sora', sans-serif; color: var(--text); }
   .pempty .tmark { transform: scale(2.4); margin: 0 0 10px; }
   @media (min-width: 900px) {
-    .wrap { max-width: none; margin: 0; width: 54%; }
-    .pview { left: 54%; z-index: 5; transform: none; visibility: visible; border-left: 1px solid var(--border); background: transparent; }
+    .wrap { max-width: none; margin: 0; width: 54%; padding-top: 0; }
+    .pview { left: 54%; z-index: 5; transform: none; visibility: visible; border-left: 0; background: var(--glass); backdrop-filter: blur(22px) saturate(1.3); -webkit-backdrop-filter: blur(22px) saturate(1.3); }
     .player { display: none !important; }
     body:has(#player.show) .wrap { padding-bottom: calc(20px + env(safe-area-inset-bottom)); }
     /* the details pane continues the page background, like the tablet app (no blurred cover) */
@@ -308,7 +309,6 @@
     /* both panels share one flat background (no page glow, no orange hero glow) */
     #glow { display: none; }
     .hero { background: none; }
-    .pview { background: var(--bg); }
   }
   @media (min-width: 600px) and (max-width: 899px) and (orientation: portrait) {
     /* portrait tablet: the list on top, the player as a strip at the bottom (cover on the left) */
@@ -633,8 +633,9 @@ async function renderHome() {
   document.title = 'TUNO';
   setAccent('#FF8A3D');
   view.innerHTML = `
+    <div class="fixed">
     <div class="top">${LOGO}<h1>TUNO</h1><a class="iconbtn about-btn" href="about.html" aria-label="About TUNO"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5.5M12 7.6v.1"/></svg></a></div>
-    <div class="fixed">${supportHtml()}
+      ${supportHtml()}
       <div class="search merged"><button type="button" class="cchip" id="cchip" aria-label="Choose a country"></button><span class="sdiv"></span><input id="q" type="search" placeholder="Search stations or countries" autocomplete="off" aria-label="Search stations or countries"></div></div>
     <div id="home-lists"><div class="empty">Loading…</div></div>
     <footer><span>© aXar</span><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="https://axarapps.github.io/games/">Games</a><a href="mailto:akarafilovski@gmail.com">Contact</a></footer>`;
