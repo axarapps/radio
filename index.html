@@ -33,7 +33,7 @@
 <style>
   :root {
     --bg: #0A1020; --surface: #131C32; --tile: #131C32; --border: rgba(130,160,255,.14); --chip: rgba(255,255,255,.10);
-    --glass: rgba(255,255,255,.055); --glass-edge: rgba(255,255,255,.09); --text: #EEF1F8; --muted: #B5BDD3; --dim: #6B7592; --accent: #FF8A3D; --on-accent: #000; --bad: #FF6B6B;
+    --peach: #FFB68A; --glass: rgba(255,255,255,.055); --glass-edge: rgba(255,255,255,.09); --text: #EEF1F8; --muted: #B5BDD3; --dim: #6B7592; --accent: #FF8A3D; --on-accent: #000; --bad: #FF6B6B;
   }
   /* plain-text copy for search engines and screen readers; the app replaces it as soon as it starts, so it is never shown */
   .prerender { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -291,11 +291,6 @@
   .pbig .spin { border-color: rgba(10,16,32,.25); border-top-color: #0A1020; }
   .pvlogo { margin-top: 30px; }
   .pvlogo .tmark { transform: scale(1.8); transform-origin: center; margin: 0; }
-  .pvsleep { position: absolute; left: 50%; bottom: calc(100% - 38px); transform: translateX(-50%); z-index: 3; background: #222226; border: 1px solid var(--border); border-radius: 16px; padding: 8px; display: grid; gap: 2px; width: 190px; box-shadow: 0 14px 40px rgba(0,0,0,.6); }
-  .pvsleep b { padding: 6px 10px; font-size: 13px; color: var(--muted); }
-  .pvsleep button { all: unset; cursor: pointer; padding: 9px 10px; border-radius: 10px; font-weight: 600; }
-  .pvsleep button:hover { background: var(--chip); }
-  .pvsleep .off { color: var(--bad); }
   .pempty { margin: auto; text-align: center; color: var(--muted); display: grid; justify-items: center; gap: 14px; }
   .pempty b { font: 700 20px 'Sora', sans-serif; color: var(--text); }
   .pempty .tmark { transform: scale(2.4); margin: 0 0 10px; }
@@ -341,19 +336,43 @@
   .labrow { display: flex; align-items: baseline; justify-content: space-between; }
   .labrow .label small { text-transform: none; letter-spacing: 0; font-weight: 600; color: var(--dim); margin-left: 8px; }
   .labrow a { color: var(--accent); font: 700 14px 'Figtree', sans-serif; text-decoration: none; margin-top: 22px; }
-  .csheet { position: fixed; inset: 0; z-index: 60; display: none; background: rgba(5,8,18,.62); }
+  .csheet { position: fixed; inset: 0; z-index: 60; display: none; background: rgba(3,6,14,.6); }
   .csheet.show { display: flex; align-items: flex-end; justify-content: center; }
-  .csheet .card { width: 100%; max-width: 560px; max-height: 86vh; display: flex; flex-direction: column; background: var(--bg); border: 1px solid var(--border); border-radius: 28px 28px 0 0; padding: 18px 16px 0; }
-  .csheet h3 { margin: 0 0 12px; font-size: 20px; }
-  .csheet .csearch { height: 46px; width: 100%; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text); padding: 0 16px; font: inherit; outline: 0; margin-bottom: 8px; }
-  .csheet .csearch:focus { border-color: var(--accent); }
-  .csheet .clist { overflow-y: auto; margin: 0 -8px; padding: 0 8px 16px; }
-  .crow { all: unset; cursor: pointer; display: flex; align-items: center; gap: 12px; width: 100%; box-sizing: border-box; padding: 9px 8px; border-radius: 14px; }
-  .crow:hover, .crow:focus-visible { background: var(--chip); }
-  .crow img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; flex: none; }
-  .crow b { flex: 1; font-weight: 700; }
-  .crow small { color: var(--dim); }
-  .crow.on b { color: var(--accent); }
+  .csheet .card { width: 100%; max-width: 560px; max-height: 92vh; display: flex; flex-direction: column; background: rgba(19,28,50,.92); backdrop-filter: blur(24px) saturate(1.3); -webkit-backdrop-filter: blur(24px) saturate(1.3); border: 1px solid var(--glass-edge); border-bottom: 0; border-radius: 28px 28px 0 0; padding: 10px 16px calc(14px + env(safe-area-inset-bottom)); }
+  .csheet .handle { align-self: center; width: 42px; height: 4px; border-radius: 4px; background: rgba(255,255,255,.28); margin: 0 0 14px; }
+  .csheet h3 { margin: 0; font-size: 20px; }
+  .csearchbox { display: flex; align-items: center; gap: 12px; height: 52px; border-radius: 999px; border: 1px solid transparent; background: rgba(255,255,255,.07); padding: 0 18px; color: var(--muted); margin-bottom: 8px; }
+  .csearchbox:focus-within { border-color: var(--peach); outline: 0; }
+  .csearchbox .csearch:focus-visible { outline: 0; }
+  .csearchbox svg { width: 22px; height: 22px; flex: none; }
+  .csheet .csearch { all: unset; flex: 1; min-width: 0; color: var(--text); font: 500 16px 'Figtree', sans-serif; }
+  .csheet .csearch::placeholder { color: var(--muted); }
+  .csheet .clist { overflow-y: auto; min-height: 0; padding: 0 0 10px; }
+  .crow { all: unset; cursor: pointer; display: flex; align-items: center; gap: 16px; width: 100%; box-sizing: border-box; padding: 12px 2px; border-bottom: 1px solid rgba(255,255,255,.07); }
+  .crow:hover, .crow:focus-visible { background: rgba(255,255,255,.05); }
+  .crow img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; flex: none; }
+  .crow b { flex: 1; font-weight: 700; font-size: 18px; }
+  .crow small { color: var(--muted); font-size: 15px; }
+  .crow.on b { color: var(--peach); }
+  .crow.on svg { width: 26px; height: 26px; color: var(--peach); }
+  .sleepcard .shead { display: flex; align-items: center; gap: 14px; margin-bottom: 6px; }
+  .sleepcard .moonbox { width: 52px; height: 52px; border-radius: 16px; background: rgba(255,255,255,.07); display: grid; place-items: center; color: var(--peach); }
+  .sleepcard .moonbox svg { width: 26px; height: 26px; }
+  .ring { position: relative; width: min(300px, 74vw); margin: 4px auto 6px; }
+  .ring svg { width: 100%; display: block; }
+  .ring .trk { fill: none; stroke: rgba(255,255,255,.1); stroke-width: 16; }
+  .ring .arc { fill: none; stroke: var(--peach); stroke-width: 16; stroke-linecap: round; transition: stroke-dashoffset .25s; }
+  .ring .knob { fill: #fff; stroke: var(--peach); stroke-width: 5; }
+  .ring .mid { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 2px; }
+  .ring .mid b { font: 700 56px/1 'Sora', sans-serif; }
+  .ring .mid span { color: var(--muted); }
+  .ring .mid em { font-style: normal; font-weight: 700; font-size: 14px; margin-top: 8px; padding: 6px 14px; border-radius: 999px; background: rgba(255,255,255,.08); color: var(--muted); }
+  .steps { display: flex; justify-content: space-between; margin: 6px 0 14px; }
+  .steps button { all: unset; cursor: pointer; flex: 1; text-align: center; padding: 10px 0; font-weight: 700; color: var(--muted); }
+  .steps button.on { color: var(--peach); }
+  .startbtn { all: unset; cursor: pointer; box-sizing: border-box; width: 100%; text-align: center; height: 56px; line-height: 56px; border-radius: 999px; background: var(--peach); color: #1a1208; font-weight: 700; font-size: 17px; }
+  .cancelbtn { all: unset; cursor: pointer; box-sizing: border-box; width: 100%; text-align: center; height: 52px; line-height: 52px; color: var(--peach); font-weight: 700; }
+  .cancelbtn.off { color: var(--bad); }
   @media (min-width: 600px) { .csheet.show { align-items: center; } .csheet .card { border-radius: 28px; max-height: 80vh; } }
   .btn.play { display: flex; align-items: center; justify-content: center; gap: 8px; background: var(--chip); }
   .btn.play svg { width: 18px; height: 18px; flex: none; }
@@ -602,29 +621,50 @@ function paneStation(fallback) {
   renderPv();
 }
 
+// ---------- sheets: Back closes the sheet instead of leaving the app ----------
+let sheetClose = null;
+function openSheet(box, onClose) {
+  sheetClose = () => { box.classList.remove('show'); document.removeEventListener('keydown', onSheetKey); if (onClose) onClose(); };
+  history.pushState({ app: 1, sheet: 1 }, '', location.href);
+  document.addEventListener('keydown', onSheetKey);
+  box.classList.add('show');
+}
+function onSheetKey(e) { if (e.key === 'Escape') dismissSheet(); }
+// Closes through history, so that the entry opened with the sheet is used up; `then` runs once the sheet is gone.
+function dismissSheet(then) {
+  if (!sheetClose) { if (then) then(); return; }
+  const close = sheetClose;
+  sheetClose = () => { close(); if (then) then(); };
+  history.back();
+}
+function sheetBox(id, label) {
+  let box = $(id);
+  if (!box) { box = document.createElement('div'); box.id = id; box.className = 'csheet'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', label); document.body.appendChild(box); }
+  return box;
+}
+const SEARCH_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>';
+const CHECK_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
 const CHEV_DOWN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
 function openCountrySheet(onPick) {
-  let box = $('csheet');
-  if (!box) { box = document.createElement('div'); box.id = 'csheet'; box.className = 'csheet'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Choose a country'); document.body.appendChild(box); }
+  const box = sheetBox('csheet', 'Choose a country');
   const list = COUNTRIES.map((c) => ({ code: c.code, name: countryName(c.code), n: (app(c.code) || {}).stations })).sort((a, b) => a.name.localeCompare(b.name));
-  box.innerHTML = '<div class="card"><h3>Choose a country</h3><input class="csearch" type="search" placeholder="Search countries" autocomplete="off" aria-label="Search countries"><div class="clist"></div></div>';
+  box.innerHTML = `<div class="card"><i class="handle"></i><label class="csearchbox">${SEARCH_ICON}<input class="csearch" type="search" placeholder="Search a country" autocomplete="off" aria-label="Search countries"></label><div class="clist"></div></div>`;
   const q = box.querySelector('.csearch');
   const out = box.querySelector('.clist');
   const draw = () => {
     const t = q.value.trim().toLowerCase();
     const m = list.filter((c) => !t || c.name.toLowerCase().includes(t) || c.code.toLowerCase() === t);
-    out.innerHTML = m.map((c) => `<button type="button" class="crow${c.code === myCountry ? ' on' : ''}" data-code="${c.code}"><img src="${flagUrl(c.code)}" alt="" loading="lazy" width="34" height="34"><b>${esc(c.name)}</b><small>${c.n ?? ''}</small></button>`).join('') || '<div class="empty">No country found.</div>';
+    // the chosen country first, like the app
+    m.sort((a, b) => (b.code === myCountry) - (a.code === myCountry));
+    out.innerHTML = m.map((c) => `<button type="button" class="crow${c.code === myCountry ? ' on' : ''}" data-code="${c.code}"><img src="${flagUrl(c.code)}" alt="" loading="lazy" width="48" height="48"><b>${esc(c.name)}</b>${c.code === myCountry ? CHECK_ICON : `<small>${c.n ? c.n + ' stations' : ''}</small>`}</button>`).join('') || '<div class="empty">No country found</div>';
   };
-  const close = () => { box.classList.remove('show'); document.removeEventListener('keydown', onKey); };
-  const onKey = (e) => { if (e.key === 'Escape') close(); };
   box.onclick = (e) => {
     const r = e.target.closest('.crow');
-    if (r) { close(); onPick(r.dataset.code); } else if (e.target === box) close();
+    if (r) dismissSheet(() => onPick(r.dataset.code)); else if (e.target === box) dismissSheet();
   };
-  document.addEventListener('keydown', onKey);
   q.addEventListener('input', draw);
   draw();
-  box.classList.add('show');
+  openSheet(box);
   q.focus();
 }
 
@@ -952,42 +992,66 @@ function setSleep(min) {
   closeMore();
 }
 // ---------- the player bar's menu: favorite, sleep timer, share, website (the same items as the Android app) ----------
-let moreView = 'main';
 function renderMore() {
   const st = current;
   if (!st) return;
   const row = (act, icon, text) => `<button type="button" role="menuitem" data-act="${act}">${icon}<span>${text}</span></button>`;
-  if (moreView === 'sleep') {
-    $('moremenu').innerHTML = '<b>Sleep timer</b>' + [15, 30, 45, 60, 90].map((m) => `<button type="button" data-min="${m}"><span>${m === 60 ? '1 hour' : m + ' minutes'}</span></button>`).join('')
-      + '<button type="button" data-min="0" class="off"><span>Turn off</span></button>';
-    return;
-  }
   const left = sleepEnd ? ' · ' + Math.ceil((sleepEnd - Date.now()) / 60000) + ' min' : '';
   $('moremenu').innerHTML = row('fav', HEART(isFav(st.id)), isFav(st.id) ? 'Remove from favorites' : 'Add to favorites')
     + row('sleep', MOON, 'Sleep timer' + left) + row('share', SHARE, 'Share')
     + (st.website ? `<a role="menuitem" href="${esc(st.website)}" target="_blank" rel="noopener noreferrer">${LINK}<span>Website</span></a>` : '');
 }
+// The sleep timer sheet, like the app: a ring with the minutes, the five steps, Start timer.
+const SLEEP_STEPS = [15, 30, 45, 60, 90];
+function openSleepSheet() {
+  const box = sheetBox('ssheet', 'Sleep timer');
+  const R = 84, C = 2 * Math.PI * R;
+  let min = 45;
+  box.innerHTML = `<div class="card sleepcard"><i class="handle"></i>
+    <div class="shead"><span class="moonbox">${MOON}</span><h3>Sleep timer</h3></div>
+    <div class="ring"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="${R}" class="trk"/><circle cx="100" cy="100" r="${R}" class="arc" stroke-dasharray="${C}" transform="rotate(-90 100 100)"/><circle r="11" class="knob"/></svg>
+      <div class="mid"><b></b><span>minutes</span><em></em></div></div>
+    <div class="steps">${SLEEP_STEPS.map((m) => `<button type="button" data-m="${m}">${m}m</button>`).join('')}</div>
+    <button type="button" class="startbtn">Start timer</button>
+    ${sleepEnd ? '<button type="button" class="cancelbtn off">Turn off timer</button>' : ''}<button type="button" class="cancelbtn">Cancel</button></div>`;
+  const draw = () => {
+    const f = min / 90, ang = f * 2 * Math.PI;
+    box.querySelector('.arc').style.strokeDashoffset = String(C * (1 - f));
+    const knob = box.querySelector('.knob');
+    knob.setAttribute('cx', String(100 + R * Math.sin(ang)));
+    knob.setAttribute('cy', String(100 - R * Math.cos(ang)));
+    box.querySelector('.mid b').textContent = String(min);
+    const end = new Date(Date.now() + min * 60000);
+    box.querySelector('.mid em').textContent = 'Ends at ' + end.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    box.querySelectorAll('.steps button').forEach((b) => b.classList.toggle('on', Number(b.dataset.m) === min));
+  };
+  box.onclick = (e) => {
+    const step = e.target.closest('[data-m]');
+    if (step) { min = Number(step.dataset.m); draw(); return; }
+    if (e.target.closest('.startbtn')) dismissSheet(() => setSleep(min));
+    else if (e.target.closest('.cancelbtn.off')) dismissSheet(() => setSleep(0));
+    else if (e.target.closest('.cancelbtn') || e.target === box) dismissSheet();
+  };
+  draw();
+  openSheet(box);
+}
 function closeMore() {
   $('moremenu').hidden = true;
   $('p-more').setAttribute('aria-expanded', 'false');
-  moreView = 'main';
 }
 $('p-more').addEventListener('click', (e) => {
   e.stopPropagation();
   const menu = $('moremenu');
   if (!menu.hidden) { closeMore(); return; }
-  moreView = 'main';
   renderMore();
   menu.hidden = false;
   $('p-more').setAttribute('aria-expanded', 'true');
 });
 $('moremenu').addEventListener('click', (e) => {
   e.stopPropagation();
-  const min = e.target.closest('[data-min]');
-  if (min) { setSleep(Number(min.dataset.min)); return; }
   const act = e.target.closest('[data-act]');
   if (!act) { if (e.target.closest('a')) closeMore(); return; }
-  if (act.dataset.act === 'sleep') { moreView = 'sleep'; renderMore(); return; }
+  if (act.dataset.act === 'sleep') { closeMore(); openSleepSheet(); return; }
   if (act.dataset.act === 'fav' && current) toggleFavCurrent();
   else if (act.dataset.act === 'share' && current) shareStation(current);
   closeMore();
@@ -1008,7 +1072,6 @@ function mediaSession(s) {
 
 // ---------- player view ----------
 let nbr = { prev: null, next: null };
-let pvSleepOpen = false;
 async function computeNeighbors(st) {
   nbr = { prev: null, next: null };
   try {
@@ -1049,14 +1112,13 @@ function renderPv() {
     : '<span class="pchip" style="cursor:default"></span>';
   const playing = btnState === 'pause';
   const bigIcon = btnState === 'loading' ? '<span class="spin"></span>' : playing ? ICON.pause : ICON.play;
-  const sleepMenu = pvSleepOpen ? `<div class="pvsleep" id="pv-sleepmenu"><b>Sleep timer</b>${[15, 30, 45, 60, 90].map((m) => `<button type="button" data-min="${m}">${m === 60 ? '1 hour' : m + ' minutes'}</button>`).join('')}<button type="button" class="off" data-min="0">Turn off</button></div>` : '';
   el.innerHTML = `${bg}<div class="pbgfade"></div><div class="pscroll"><div class="pin">
     <div class="ptopr">
       <div class="grp"><button class="pbtn" type="button" data-pv="share" aria-label="Share">${SHARE}</button>${st.website ? `<a class="pbtn" href="${esc(st.website)}" target="_blank" rel="noopener noreferrer" aria-label="Website">${LINK}</a>` : ''}</div></div>
     <div class="pcov">${cover}</div>
     <h2 class="pname">${esc(st.name)}</h2>
     <div class="pchips">${st.region ? `<span>${esc(st.region)}</span>` : ''}<span class="live">● LIVE</span></div>
-    <div class="pctlwrap">${sleepMenu}
+    <div class="pctlwrap">
       <div class="picons"><button class="pib fav${isFav(st.id) ? ' on' : ''}" type="button" data-pv="fav" aria-label="${isFav(st.id) ? 'Remove from favorites' : 'Add to favorites'}">${HEART(isFav(st.id))}</button>
         <button class="pib timer${sleepEnd ? ' on' : ''}" id="pv-timer" type="button" data-pv="timer" aria-label="Sleep timer">${MOON}</button></div>
       <div class="pctl">${chip(nbr.prev, false)}<button class="pbig" type="button" data-pv="play" aria-label="${playing ? 'Pause' : 'Play'}">${bigIcon}</button>${chip(nbr.next, true)}</div></div>
@@ -1070,16 +1132,14 @@ function shareStation(st) {
   else { try { navigator.clipboard.writeText(url); } catch (e) {} toast('Link copied'); }
 }
 $('pview').addEventListener('click', (e) => {
-  const m = e.target.closest('[data-min]');
-  if (m) { pvSleepOpen = false; setSleep(Number(m.dataset.min)); renderPv(); return; }
   const b = e.target.closest('[data-pv]');
-  if (!b) { if (pvSleepOpen) { pvSleepOpen = false; renderPv(); } return; }
+  if (!b) return;
   const act = b.dataset.pv;
   if (act === 'play') togglePlay();
   else if (act === 'prev' && nbr.prev) play(nbr.prev);
   else if (act === 'next' && nbr.next) play(nbr.next);
   else if (act === 'share' && current) shareStation(current);
-  else if (act === 'timer') { pvSleepOpen = !pvSleepOpen; renderPv(); }
+  else if (act === 'timer') openSleepSheet();
   else if (act === 'fav' && current) toggleFavCurrent();
 });
 renderPv();
@@ -1174,7 +1234,10 @@ async function routeNow() {
   const c = slug && COUNTRIES.find((x) => x.slug === slug);
   if (c) renderCountry(c.code); else renderHome();
 }
-window.addEventListener('popstate', routeNow);
+window.addEventListener('popstate', () => {
+  if (sheetClose) { const close = sheetClose; sheetClose = null; close(); return; }
+  routeNow();
+});
 routeNow();
 
 // ---------- install ----------
