@@ -34,7 +34,7 @@
   .csheet .card { width: 100%; max-width: 560px; max-height: 92vh; display: flex; flex-direction: column; background: var(--sheet); backdrop-filter: blur(34px) saturate(1.6); -webkit-backdrop-filter: blur(34px) saturate(1.6); border: 1px solid var(--border); border-bottom: 0; border-radius: 28px 28px 0 0; padding: 10px 16px calc(14px + env(safe-area-inset-bottom)); }
   .csheet .handle { align-self: center; width: 42px; height: 4px; border-radius: 4px; background: var(--chip); margin: 0 0 14px; }
   .csheet h3 { margin: 0; font-size: 20px; }
-  .csearchbox { display: flex; align-items: center; gap: 12px; height: 52px; border-radius: 999px; border: 1px solid transparent; background: var(--chip); padding: 0 18px; color: var(--muted); margin-bottom: 8px; }
+  .csearchbox { flex: none; display: flex; align-items: center; gap: 12px; height: 52px; border-radius: 999px; border: 1px solid transparent; background: var(--chip); padding: 0 18px; color: var(--muted); margin-bottom: 8px; }
   .csearchbox:focus-within { border-color: var(--peach); outline: 0; }
   .csearchbox .csearch:focus-visible { outline: 0; }
   .csearchbox svg { width: 22px; height: 22px; flex: none; }
@@ -52,7 +52,7 @@
   .sleepcard .moonbox { width: 52px; height: 52px; border-radius: 16px; background: var(--chip); display: grid; place-items: center; color: var(--peach); }
   .sleepcard .moonbox svg { width: 26px; height: 26px; }
   .ring { position: relative; width: min(300px, 74vw); margin: 4px auto 6px; }
-  .ring svg { width: 100%; display: block; }
+  .ring svg { width: 100%; height: auto; aspect-ratio: 1; display: block; }
   .ring .trk { fill: none; stroke: var(--chip); stroke-width: 16; }
   .ring .arc { fill: none; stroke: var(--peach); stroke-width: 16; stroke-linecap: round; transition: stroke-dashoffset .25s; }
   .ring .knob { fill: #fff; stroke: var(--peach); stroke-width: 5; }
