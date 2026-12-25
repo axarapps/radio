@@ -6,15 +6,16 @@ Live: https://axarapps.github.io/radio/
 
 Only https streams are listed (browsers block http streams on a secure page); the rest play in the Android apps.
 
-## Layout (follows the redesigned Android app)
+## Layout (the same screens and flows as the Android app)
 
-- **Home:** search bar with a country chip (flag) that opens a country sheet; Favorites and Recently played from all
-  countries with a small flag badge on each tile; "Radio in <country>" with See all; search results grouped
-  "In <country>" first, then other countries. The chosen country is kept in `localStorage` (`radio.country`).
-- **Screens 900 px and wider (tablet landscape design):** two flat panes with a thin divider, list on the left and the
-  station details on the right, both on the same flat background (no page glow). The pane opens on the last played
-  station, or the country's top station, without starting playback. Phones keep one column and have no details page: tapping a station plays it in the mini player, whose ⋮ menu holds Add/Remove favorite, Sleep timer, Share and Website (same as the Android app).
-- **After editing `index.html`:** run `python tools/build_country_pages.py` (regenerates the 191 country pages) and raise
-  the `CACHE` version in `sw.js` so returning visitors get the new page. `tools/patch_redesign.py` is the one-off patch
-  that introduced this layout (kept for history; do not re-run).
+- **Tabs:** Home, Radio, TV, News; Settings (top right of Home) with More from us and Support.
+- **Home:** search with a country chip, Favorites, Recently played, six top stations of the chosen country.
+- **Radio and TV:** search, filter chips, favorites first; list or grid (Settings). TV opens full screen.
+- **Phones:** radio plays in the mini player. **Wide screens:** a side rail and a player pane.
+- **Back:** from a tab returns to Home; it also closes sheets and the TV player.
 
+## Code
+
+`index.html` is only the shell. `js/` has one file per job (data, screens, player, routing), `css/` the styles.
+After editing `index.html` run `python tools/build_country_pages.py` (regenerates the country pages). Raise the `CACHE`
+version in `sw.js` after any change.
