@@ -19,3 +19,16 @@ Only https streams are listed (browsers block http streams on a secure page); th
 `index.html` is only the shell. `js/` has one file per job (data, screens, player, routing), `css/` the styles.
 After editing `index.html` run `python tools/build_country_pages.py` (regenerates the country pages). Raise the `CACHE`
 version in `sw.js` after any change.
+
+## Checking a change
+
+Look at every screen and sheet, not only that the buttons work: the sleep timer once passed the flow test while its
+ring was squashed. Check in Chrome and in WebKit (the iPhone's browser engine) at 375 and 402 px wide.
+`css/theme.css` sizes every `svg` to 24 px, so a larger drawing must set both its width and its height.
+
+The `tools/check_*.py` and `tools/patch_*.py` scripts were written for the earlier single-file page and no longer apply.
+
+## What is not the same as the app
+
+- Fewer stations and channels: some streams do not play in a browser.
+- Favorites and Recently played are saved per device, not shared with the phone app.
